@@ -6,41 +6,56 @@ A refined Flutter shopping demo with a Bangladeshi cycle-vendor identity, quiet 
 
 Use Flutter 3.47.7 / Dart 3.13.5 and Java 21. Run `flutter pub get`, `flutter analyze`, `flutter test`, then `flutter run`.
 
-The catalogue ships with the app; product photos need internet. Start the backend (below) for real accounts, synced carts and server-side orders; without it the app still works on the device alone. Order tracking and payment methods are demonstrations: no money is charged.
+The catalogue ships with the app; product photos need internet. Accounts, carts, wishlists and orders are stored in Google Firebase (below); without internet the app still works on the device and syncs later. Payment methods are demonstrations: no money is charged.
 
-## Backend
+## Backend (Firebase)
 
-`server/` is a Dart REST API (shelf + shelf_router) the app talks to with Dio.
+The app uses the Firebase project `feriwala-g10-shop` (Firestore in Mumbai, asia-south1):
 
-```
-cd server
-dart pub get
-dart run bin/server.dart          # http://localhost:8090, data saved in server/data/db.json
-dart test                         # 16 API tests
-```
-
-The app finds it at `localhost:8090` (web and desktop) or `10.0.2.2:8090` (Android emulator). For a phone on Wi-Fi, use `flutter run --dart-define=API_URL=http://<computer-ip>:8090`. `API_URL=off` runs without a server.
-
-| Endpoint | What it does |
+| Firebase | What it holds |
 |---|---|
-| `POST /auth/register`, `/auth/login`, `/auth/logout` | Accounts by email or BD mobile number. Passwords hashed with PBKDF2-SHA256; 30-day bearer tokens; 5 wrong passwords lock sign-in for a minute |
-| `GET /me`, `PATCH /me` | Profile and delivery address |
-| `GET /categories`, `/products`, `/products/:id` | Catalogue with `category`, `q`, `ids`, `sort`, `page`, `limit`; live stock |
-| `GET/PUT /cart`, `/cart/items/:id`, `/cart/coupon` | Saved cart with price quote: delivery ৳60, free from ৳2,000; FERIWALA10 takes 10% off, at most ৳1,500 |
-| `GET/PUT /wishlist`, `/wishlist/:id` | Saved wishlist |
-| `GET/POST /orders`, `/orders/:id` | Server checks stock, prices the order, takes the units out of stock and empties the cart |
+| Authentication (email/password) | Shopper accounts. Mobile numbers sign in as `<01XXXXXXXXX>@phone.feriwala.app` behind the scenes |
+| `products/{id}` | Catalogue with live stock and sold counts (seeded from `assets/data/products.json`) |
+| `users/{uid}` | Profile, delivery address, saved cart, voucher and wishlist |
+| `users/{uid}/orders/{FWxxxxxxxx}` | Orders with status: placed → confirmed → shipped → delivered, or cancelled |
+| `admins/{uid}` | Who may use the admin dashboard (the owner account always may) |
 
-The app stays offline-first: changes show at once and are saved on the device, then a signed-in account sends its cart, voucher and wishlist to the server. Signing in on a new device merges both sides. If the server is down, sign-in and checkout fall back to the device and the account screen shows the sync state.
+Checkout runs in one Firestore transaction: it checks stock, writes the order, lowers stock and empties the cart. `firestore.rules` lets shoppers touch only their own data, lets a checkout only lower stock, and lets only admins change an order's status or edit products. The app stays offline-first: changes show at once, are saved on the device, and sync when there is a connection.
+
+`--dart-define=BACKEND=firebase` is the default; `BACKEND=rest` uses the Dart REST server in `server/` (`dart run bin/server.dart`, port 8090, set `API_URL` for a phone) and `BACKEND=off` keeps everything on the device.
+
+### Admin dashboard
+
+A separate Flutter web app (`lib/admin/`) for the shop team, live at **https://feriwala-admin.web.app**:
+
+- **Overview**: revenue, orders waiting for confirmation, customers, low stock, 14-day revenue chart, orders by status.
+- **Orders**: every shopper's orders live, filter and search, open one to confirm, ship, deliver or cancel it (cancelling puts the stock back). The shopper's Orders screen shows the new status.
+- **Products**: search, add, edit price/discount/stock/photo, delete.
+- **Customers**: accounts with orders and spend; "Make admin".
+- **Admins**: who has access; remove access.
+
+Sign in with the owner account `catalogue-admin@feriwala.app` (its password is in `../keys/firebase-catalogue-admin.txt`, outside Git), then make team members admins from the Customers page after they sign up in the app.
+
+### Set up and deploy
+
+```
+firebase login
+node tool/seed_firestore.mjs                 # creates the owner account, uploads missing products (--reset rewrites all)
+./scripts/deploy_firebase.ps1                # builds the web shop + admin, deploys rules, indexes, auth and hosting
+./scripts/deploy_firebase.ps1 -Only admin    # just the dashboard
+```
+
+The web shop is served at https://feriwala-g10-shop.web.app. `lib/firebase_options.dart` and `android/app/google-services.json` hold the public client config (safe to commit; access is controlled by the rules).
 
 ## Google Play
 
 The default build is the Google Play build: no self-updater, no install-packages permission, https only, signed with the upload key in `android/key.properties` (kept out of Git; see `store/PLAY_STORE.md`).
 
 ```
-./scripts/build_play.ps1 -ApiUrl https://your-api.example.com
+./scripts/build_play.ps1
 ```
 
-It writes a verified `.aab` to `release/play/`. `store/PLAY_STORE.md` has the listing text, Data safety and content-rating answers, screenshots, feature graphic and icon, plus how to host the backend. The privacy policy and account-deletion pages live in `docs/` (GitHub Pages); the app shows the same policy under Account → Privacy policy and deletes accounts under Account → Delete account.
+It writes a verified `.aab` to `release/play/`. `store/PLAY_STORE.md` has the listing text, Data safety and content-rating answers, screenshots, feature graphic and icon. The privacy policy and account-deletion pages live in `docs/` (GitHub Pages); the app shows the same policy under Account → Privacy policy and deletes accounts under Account → Delete account.
 
 ## Build a signed APK (direct download)
 
@@ -83,12 +98,16 @@ Physical-device checks are still needed for sustained 120 fps and installation t
 lib/
   main.dart, app.dart   entry point and MaterialApp
   core/                 brand config, theme, validators, formatters, services
-  data/api/             Dio client and typed API calls
+  data/api/             ShopBackend interface, REST client (Dio)
+  data/firebase/        Firebase backend (Auth + Firestore)
   data/models/          Product, Review, Category, CartItem, Order
-  data/state/           Shop — all app state (Provider + shared_preferences + server sync)
+  data/state/           Shop — all app state (Provider + shared_preferences + backend sync)
+  admin/                admin dashboard web app (admin_main.dart, pages/, data/)
   features/<name>/      one folder per screen group
   shared/widgets/       reusable glass, product, logo and background widgets
-server/                 REST backend (bin/server.dart, lib/src/, test/)
+server/                 optional REST backend (bin/server.dart, lib/src/, test/)
+firestore.rules, firestore.indexes.json, firebase.json   Firebase security rules and deploy config
+tool/seed_firestore.mjs  uploads the catalogue to Firestore
 ```
 
 Every Dart file opens with a `/// MODULE:` header naming the module and its classes.

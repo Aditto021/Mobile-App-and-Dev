@@ -1,5 +1,5 @@
-/// MODULE: Orders screen — Order history with a live (simulated) tracking
-/// timeline for each order.
+/// MODULE: Orders screen — order history with a tracking timeline for each
+/// order: the status the shop sets, or a simulated one for offline orders.
 ///
 /// Contains: OrdersScreen, _OrdersScreenState, _OrderCard.
 library;
@@ -32,8 +32,15 @@ class _OrdersScreenState extends State<OrdersScreen> {
   @override
   void initState() {
     super.initState();
-    // Order status advances with time — refresh so tracking feels live.
-    _tick = Timer.periodic(const Duration(seconds: 10), (_) => setState(() {}));
+    // Fetch the shop's latest status now and every 30 s while open (the
+    // simulated status of offline orders moves on with the clock).
+    final shop = context.read<Shop>();
+    if (shop.hasAccount) unawaited(shop.refresh());
+    var ticks = 0;
+    _tick = Timer.periodic(const Duration(seconds: 10), (_) {
+      if (++ticks % 3 == 0 && shop.hasAccount) unawaited(shop.refresh());
+      setState(() {});
+    });
   }
 
   @override
@@ -80,14 +87,19 @@ class _OrderCard extends StatelessWidget {
 
   static const _steps = [
     (Iconsax.receipt_item, 'Placed'),
-    (Iconsax.box, 'Packed'),
+    (Iconsax.box, 'Confirmed'),
     (Iconsax.truck_fast, 'Shipped'),
     (Iconsax.home_2, 'Delivered'),
   ];
 
   @override
   Widget build(BuildContext context) {
-    final s = o.status.index;
+    final cancelled = o.status == OrderStatus.cancelled;
+    // Step reached in the timeline (-1 when cancelled: nothing lit).
+    final s = cancelled ? -1 : o.status.index;
+    final badge = cancelled
+        ? AppColors.rose
+        : (s == 3 ? AppColors.mint : AppColors.violetLight);
     return Padding(
       padding: const EdgeInsets.only(bottom: 14),
       child: Glass(
@@ -106,16 +118,15 @@ class _OrderCard extends StatelessWidget {
                     vertical: 4,
                   ),
                   decoration: BoxDecoration(
-                    color: (s == 3 ? AppColors.mint : AppColors.violetLight)
-                        .withValues(alpha: 0.18),
+                    color: badge.withValues(alpha: 0.18),
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Text(
-                    _steps[s].$2,
+                    o.status.label,
                     style: TextStyle(
                       fontSize: 11.5,
                       fontWeight: FontWeight.w700,
-                      color: s == 3 ? AppColors.mint : AppColors.violetLight,
+                      color: badge,
                     ),
                   ),
                 ),
@@ -227,7 +238,7 @@ class _OrderCard extends StatelessWidget {
                 ],
               ],
             ),
-            if (s < 3)
+            if (!o.isTracked && s < 3)
               Padding(
                 padding: const EdgeInsets.only(top: 10),
                 child: Text(

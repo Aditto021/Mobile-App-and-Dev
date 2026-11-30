@@ -1,6 +1,6 @@
 # Google Play build: a signed Android App Bundle (.aab) ready to upload.
-#   ./scripts/build_play.ps1 -ApiUrl https://your-api.example.com
-# Without -ApiUrl the app runs without a server (accounts stay on the phone).
+#   ./scripts/build_play.ps1                      # Firebase backend (default)
+#   ./scripts/build_play.ps1 -ApiUrl https://...   # the optional REST server instead
 param([string]$ApiUrl, [switch]$SkipChecks)
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path)
@@ -11,9 +11,6 @@ try {
     }
     if ($ApiUrl -and $ApiUrl -notmatch '^https://') {
         throw 'Store builds only talk to the server over https://.'
-    }
-    if (-not $ApiUrl) {
-        Write-Warning 'No -ApiUrl given: this build runs without a server.'
     }
     $version = [regex]::Match((Get-Content 'pubspec.yaml' -Raw), '(?m)^version:\s*([^\s+]+)\+(\d+)')
     if (-not $version.Success) { throw 'Set versionName+buildNumber in pubspec.yaml first.' }
@@ -33,7 +30,7 @@ try {
         if ($LASTEXITCODE -ne 0) { throw 'Tests failed.' }
     }
     $buildArgs = @('build', 'appbundle', '--release')
-    if ($ApiUrl) { $buildArgs += "--dart-define=API_URL=$ApiUrl" }
+    if ($ApiUrl) { $buildArgs += '--dart-define=BACKEND=rest', "--dart-define=API_URL=$ApiUrl" }
     flutter @buildArgs
     if ($LASTEXITCODE -ne 0) { throw 'App bundle build failed.' }
 

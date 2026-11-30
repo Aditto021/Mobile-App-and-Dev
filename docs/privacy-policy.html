@@ -9,13 +9,13 @@
 <body>
 <main>
 <h1>Privacy policy</h1>
-<p class="updated">feriWala for Android · Updated 12 November 2026</p>
+<p class="updated">feriWala for Android · Updated 25 November 2026</p>
 
 <h2>Who we are</h2>
 <p>feriWala is a shopping app made by Group G-10 for the CSE 464 course at Independent University, Bangladesh. Contact us at <a href="mailto:support@feriwala.com">support@feriwala.com</a>.</p>
 
 <h2>What we collect</h2>
-<p>If you create an account: your name, your email address or mobile number, your password (kept only as a salted hash, never as text) and your delivery address.</p>
+<p>If you create an account: your name, your email address or mobile number, your password (kept only as a salted hash by Firebase Authentication, never as text) and your delivery address.</p>
 <p>While you shop: your cart, voucher, wishlist and orders (items, prices, payment method name and delivery address).</p>
 <p>As a guest, all of this stays on your phone and is never sent to us.</p>
 
@@ -26,13 +26,13 @@
 <p>Only to run your account: sign you in, keep your cart and wishlist the same on every device, and record your orders. We never sell your data or share it for advertising.</p>
 
 <h2>Others who see some data</h2>
-<p>Product photos are loaded from the image servers they are published on. Like any website, those servers receive your IP address when a photo loads.</p>
+<p>Accounts and shopping data are stored for us by Google Firebase (Firebase Authentication and Cloud Firestore), which processes them only to run the app. Product photos are loaded from the image servers they are published on. Like any website, those servers receive your IP address when a photo loads.</p>
 
 <h2>Security</h2>
-<p>The app talks to our server over HTTPS. Passwords are hashed with PBKDF2-SHA256 and a random salt, and sign-ins expire after 30 days.</p>
+<p>All data travels over encrypted connections (HTTPS). Passwords are checked and hashed by Firebase Authentication and are never visible to us. Security rules let each account read and change only its own profile, cart, wishlist and orders.</p>
 
 <h2>Keeping and deleting your data</h2>
-<p>We keep your account until you delete it. <strong>Account → Delete account</strong> in the app removes your account, cart, wishlist and order history from our server at once, and from your phone. You can also <a href="delete-account.html">ask us to delete it</a>.</p>
+<p>We keep your account until you delete it. <strong>Account → Delete account</strong> in the app removes your account, cart, wishlist and order history from Firebase at once, and from your phone. You can also <a href="delete-account.html">ask us to delete it</a>.</p>
 
 <h2>Children</h2>
 <p>The app is not meant for children under 13, and we do not knowingly collect their data.</p>

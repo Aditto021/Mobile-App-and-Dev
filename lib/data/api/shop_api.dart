@@ -1,19 +1,18 @@
-/// MODULE: Shop API — one typed method per server endpoint the app uses,
-/// turning JSON into the app's models.
+/// MODULE: Shop API (REST) — the ShopBackend for the self-hosted Dart
+/// server: one typed method per endpoint, turning JSON into the app's models.
 ///
-/// Contains: ApiUser, ApiSession, RemoteCart, ShopApi.
+/// Contains: ShopApi.
 library;
 
 import 'package:dio/dio.dart';
 
 import '../models/models.dart';
 import 'api_client.dart';
+import 'shop_backend.dart';
 
-typedef ApiUser = ({String name, String email, String address});
-typedef ApiSession = ({String token, ApiUser user});
-typedef RemoteCart = ({Map<int, int> items, String? coupon});
+export 'shop_backend.dart';
 
-class ShopApi {
+class ShopApi implements ShopBackend {
   final ApiClient client;
   ShopApi(String baseUrl, {HttpClientAdapter? adapter})
     : client = ApiClient(baseUrl, adapter: adapter);
@@ -24,10 +23,12 @@ class ShopApi {
     return url == null ? null : ShopApi(url);
   }
 
+  @override
   set token(String? t) => client.token = t;
 
   // ---- Catalogue ----
 
+  @override
   Future<List<Product>> products() async {
     final data = await client.get('/products', query: {'limit': 500});
     return [
@@ -47,6 +48,7 @@ class ShopApi {
   static ApiSession _session(dynamic j) =>
       (token: j['token'] as String, user: _user(j['user']));
 
+  @override
   Future<ApiSession> register(
     String name,
     String email,
@@ -59,24 +61,29 @@ class ShopApi {
     }),
   );
 
+  @override
   Future<ApiSession> login(String email, String password) async => _session(
     await client.post('/auth/login', {'email': email, 'password': password}),
   );
 
   /// Ends [token]'s session on the server.
+  @override
   Future<void> logout(String token) => client.post(
     '/auth/logout',
     null,
     Options(headers: {'authorization': 'Bearer $token'}),
   );
 
+  @override
   Future<ApiUser> me() async => _user(await client.get('/me'));
 
+  @override
   Future<ApiUser> updateMe({String? name, String? address}) async =>
       _user(await client.patch('/me', {'name': ?name, 'address': ?address}));
 
   /// Deletes the signed-in account and all its data on the server.
-  Future<void> deleteAccount() => client.delete('/me');
+  @override
+  Future<void> deleteAccount({String? password}) => client.delete('/me');
 
   // ---- Cart & wishlist ----
 
@@ -88,9 +95,11 @@ class ShopApi {
     coupon: j['coupon'] as String?,
   );
 
+  @override
   Future<RemoteCart> cart() async => _cart(await client.get('/cart'));
 
   /// Replaces the saved cart with [items] (productId → qty) and [coupon].
+  @override
   Future<RemoteCart> putCart(Map<int, int> items, String? coupon) async =>
       _cart(
         await client.put('/cart', {
@@ -101,15 +110,18 @@ class ShopApi {
         }),
       );
 
+  @override
   Future<List<int>> wishlist() async =>
       ((await client.get('/wishlist'))['ids'] as List).cast<int>();
 
+  @override
   Future<List<int>> putWishlist(Iterable<int> ids) async =>
       ((await client.put('/wishlist', {'ids': ids.toList()}))['ids'] as List)
           .cast<int>();
 
   // ---- Orders ----
 
+  @override
   Future<List<Order>> orders() async => [
     for (final o in ((await client.get('/orders'))['items'] as List))
       Order.fromJson(o as Map<String, dynamic>),
@@ -117,6 +129,7 @@ class ShopApi {
 
   /// Places an order for exactly these lines; the server checks stock and
   /// works out the total.
+  @override
   Future<Order> placeOrder({
     required Map<int, int> items,
     required String? coupon,

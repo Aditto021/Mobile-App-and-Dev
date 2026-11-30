@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1073468852161",
+    "project_id": "feriwala-g10-shop",
+    "storage_bucket": "feriwala-g10-shop.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1073468852161:android:d844e22cf3b3179b815140",
+        "android_client_info": {
+          "package_name": "com.feriwala.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBOXuBSaDY8UjgqXzXtsqDl5WBvsc_BAOY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

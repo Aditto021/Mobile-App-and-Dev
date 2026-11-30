@@ -62,3 +62,6 @@ build/
 
 # Saved Daraz replies used by tool/build_catalogue.mjs
 .catalogue-cache/
+
+# Firebase CLI deploy cache
+.firebase/

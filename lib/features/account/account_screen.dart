@@ -368,18 +368,37 @@ class AccountScreen extends StatelessWidget {
 
   /// Asks first, then deletes the account on the server and the phone.
   Future<void> _deleteAccount(BuildContext context, Shop shop) async {
+    final password = TextEditingController();
     final sure = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: AppColors.void2,
         title: const Text('Delete your account?'),
-        content: Text(
-          shop.hasAccount
-              ? 'Your account, cart, wishlist and order history will be '
-                    'deleted from FeriWala for good. This cannot be undone.'
-              : 'Your profile, cart, wishlist and orders will be removed '
-                    'from this phone. This cannot be undone.',
-          style: const TextStyle(color: AppColors.textDim),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              shop.hasAccount
+                  ? 'Your account, cart, wishlist and order history will be '
+                        'deleted from FeriWala for good. This cannot be undone.'
+                  : 'Your profile, cart, wishlist and orders will be removed '
+                        'from this phone. This cannot be undone.',
+              style: const TextStyle(color: AppColors.textDim),
+            ),
+            if (shop.hasAccount) ...[
+              const SizedBox(height: 14),
+              TextField(
+                controller: password,
+                obscureText: true,
+                autofocus: true,
+                decoration: const InputDecoration(
+                  labelText: 'Password',
+                  helperText: 'Confirm it is you',
+                ),
+              ),
+            ],
+          ],
         ),
         actions: [
           TextButton(
@@ -396,9 +415,11 @@ class AccountScreen extends StatelessWidget {
         ],
       ),
     );
+    // Not disposed here: the dialog may still be closing with it.
+    final typed = password.text;
     if (sure != true || !context.mounted) return;
     try {
-      await shop.deleteAccount();
+      await shop.deleteAccount(password: typed.isEmpty ? null : typed);
     } on ApiException catch (e) {
       if (context.mounted) toast(context, e.message, icon: Iconsax.warning_2);
       return;

@@ -33,7 +33,7 @@ class Shop extends ChangeNotifier {
   Shop({this.api});
 
   /// The server, or null to run on the device only (tests, `API_URL=off`).
-  final ShopApi? api;
+  final ShopBackend? api;
 
   /// Sign-in token for the server account, if signed in to one.
   String? _token;
@@ -196,7 +196,7 @@ class Shop extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> _refreshCatalogue(ShopApi api) async {
+  Future<void> _refreshCatalogue(ShopBackend api) async {
     final fresh = await api.products();
     if (fresh.isEmpty) return;
     products = fresh;
@@ -215,7 +215,7 @@ class Shop extends ChangeNotifier {
   /// Merges the server account into the device: profile from the server,
   /// cart and wishlist joined (nothing added on either side is lost), all
   /// orders. Then sends the merged cart and wishlist back.
-  Future<void> _pullAccount(ShopApi api) async {
+  Future<void> _pullAccount(ShopBackend api) async {
     final me = await api.me();
     userName = me.name;
     userEmail = me.email;
@@ -278,7 +278,7 @@ class Shop extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> _push(ShopApi api) async {
+  Future<void> _push(ShopBackend api) async {
     await api.putCart({
       for (final c in _cart.values) c.product.id: c.qty,
     }, couponCode);
@@ -509,7 +509,7 @@ class Shop extends ChangeNotifier {
       );
 
   Future<AuthResult> _authenticate(
-    Future<ApiSession> Function(ShopApi api) call, {
+    Future<ApiSession> Function(ShopBackend api) call, {
     required String offlineName,
     required String email,
   }) async {
@@ -569,9 +569,11 @@ class Shop extends ChangeNotifier {
   /// Deletes the account: on the server (when signed in to one — a
   /// failure throws an [ApiException] and nothing is removed), then every
   /// trace of it on this device.
-  Future<void> deleteAccount() async {
+  Future<void> deleteAccount({String? password}) async {
     final api = this.api;
-    if (api != null && _token != null) await api.deleteAccount();
+    if (api != null && _token != null) {
+      await api.deleteAccount(password: password);
+    }
     _pushTimer?.cancel();
     _pushTimer = null;
     _token = null;

@@ -10,7 +10,7 @@ import 'package:flutter/material.dart';
 import '../../core/config/brand_config.dart';
 import '../../core/theme/app_theme.dart';
 
-const privacyPolicyUpdated = '12 November 2026';
+const privacyPolicyUpdated = '25 November 2026';
 
 /// (heading, text) pairs.
 const privacyPolicy = <(String, String)>[
@@ -23,8 +23,8 @@ const privacyPolicy = <(String, String)>[
   (
     'What we collect',
     'If you create an account: your name, your email address or mobile '
-        'number, your password (kept only as a salted hash, never as '
-        'text) and your delivery address.\n'
+        'number, your password (kept only as a salted hash by Firebase '
+        'Authentication, never as text) and your delivery address.\n'
         'While you shop: your cart, voucher, wishlist and orders (items, '
         'prices, payment method name and delivery address).\n'
         'As a guest, all of this stays on your phone and is never sent to us.',
@@ -45,20 +45,24 @@ const privacyPolicy = <(String, String)>[
   ),
   (
     'Others who see some data',
-    'Product photos are loaded from the image servers they are published '
-        'on. Like any website, those servers receive your IP address when '
-        'a photo loads.',
+    'Accounts and shopping data are stored for us by Google Firebase '
+        '(Firebase Authentication and Cloud Firestore), which processes '
+        'them only to run the app. Product photos are loaded from the image '
+        'servers they are published on. Like any website, those servers '
+        'receive your IP address when a photo loads.',
   ),
   (
     'Security',
-    'The app talks to our server over HTTPS. Passwords are hashed with '
-        'PBKDF2-SHA256 and a random salt, and sign-ins expire after 30 days.',
+    'All data travels over encrypted connections (HTTPS). Passwords are '
+        'checked and hashed by Firebase Authentication and are never visible '
+        'to us. Security rules let each account read and change only its '
+        'own profile, cart, wishlist and orders.',
   ),
   (
     'Keeping and deleting your data',
     'We keep your account until you delete it. Account → Delete account '
-        'removes your account, cart, wishlist and order history from our '
-        'server at once, and from your phone. You can also ask us to delete '
+        'removes your account, cart, wishlist and order history from '
+        'Firebase at once, and from your phone. You can also ask us to delete '
         'it by emailing ${Brand.supportEmail} from your account email.',
   ),
   (

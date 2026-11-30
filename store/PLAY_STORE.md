@@ -11,13 +11,13 @@ Everything Play Console asks for, in the order it asks. Files in this folder:
 
 ## 1. Build the bundle
 
-1. Host the backend (section 7) and note its `https://` address.
+1. Make sure the Firebase backend is deployed (README: Backend). The app talks to Firebase over https.
 2. From the app folder:
    ```
-   ./scripts/build_play.ps1 -ApiUrl https://your-api.example.com
+   ./scripts/build_play.ps1
    ```
    The script runs analyze and tests, builds the `.aab`, and refuses to finish if the bundle is debug-signed, asks to install packages, or allows plain http.
-   Without `-ApiUrl` the app runs on the phone only (guest-style accounts, no sync).
+   `-ApiUrl https://...` builds against the optional REST server (section 7) instead of Firebase.
 3. For every new upload, raise both parts of `version:` in `pubspec.yaml` (e.g. `1.2.1+5`). Play rejects a version code it has seen before.
 
 **Upload key:** `FINAL PROJECT/keys/feriwala-upload.jks`, with its password in `app/android/key.properties` (backup: `keys/key.properties.backup`). Neither is in Git. Keep a copy somewhere safe (USB / Drive). On the first upload, accept **Play App Signing**: Google keeps the real app-signing key, so a lost upload key can be reset through Play support.
@@ -66,7 +66,7 @@ Everything Play Console asks for, in the order it asks. Files in this folder:
 
 **News app** — No. **Government app** — No. **Financial features** — *My app doesn't provide any financial features.* **Health** — None.
 
-**Data safety** — for a build with `-ApiUrl` (server accounts):
+**Data safety** — the store build keeps accounts in Google Firebase (Authentication + Cloud Firestore), which processes data on the shop's behalf:
 
 | Question | Answer |
 |---|---|
@@ -81,9 +81,7 @@ Everything Play Console asks for, in the order it asks. Files in this folder:
 | App activity → Other user-generated content / in-app actions (cart, wishlist) | Collected, optional, *App functionality* |
 | Everything else (location, contacts, photos, device IDs, payment info, analytics) | **Not collected** |
 
-Data is not processed ephemerally (it is saved), it is not used for ads or analytics, and nothing is shared with third parties.
-
-For a build **without** `-ApiUrl`, nothing leaves the phone: answer *No data collected*.
+Data is not processed ephemerally (it is saved), it is not used for ads or analytics, and nothing is shared with third parties. Google Firebase stores it as a service provider, which Play does not count as sharing.
 
 **Account deletion URL** (asked separately): `https://aditto021.github.io/Mobile-App-and-Dev/delete-account.html`
 
@@ -95,10 +93,12 @@ New personal developer accounts must run a **closed test with at least 12 tester
 
 - [ ] Enable GitHub Pages: repository **Settings → Pages → Deploy from a branch → `main` / `/docs`**. Check that the privacy and delete-account links open.
 - [ ] Put a real support inbox in `lib/core/config/brand_config.dart` (`supportEmail`) and in `docs/*.html`, then rebuild.
-- [ ] Backend hosted on https and the bundle built with `-ApiUrl` (or knowingly ship the offline build).
+- [ ] Firestore rules deployed (`./scripts/deploy_firebase.ps1 -Only rules`) and the admin dashboard reachable at https://feriwala-admin.web.app.
 - [ ] Product photos and seller names come from real marketplace listings, and some photos carry that marketplace's sale banners. Play can remove apps for using other companies' images or brands without permission (Intellectual Property and Impersonation policies). For a public release, use photos you have the right to use, or keep the release to closed testing for the course.
 
-## 7. Hosting the backend
+## 7. Optional: hosting the REST server
+
+The store build uses Firebase and needs none of this. Use it only for a build made with `-ApiUrl`.
 
 `server/Dockerfile` builds a small container with the API and the catalogue:
 

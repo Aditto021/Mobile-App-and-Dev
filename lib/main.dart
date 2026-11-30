@@ -1,6 +1,6 @@
 /// MODULE: Entry point — sets up the phone status bar and orientation,
-/// creates the app state (Shop, linked to the server named by API_URL) and
-/// starts the app.
+/// starts the backend (Firebase by default, see backend_setup.dart),
+/// creates the app state (Shop) and starts the app.
 library;
 
 import 'package:flutter/material.dart';
@@ -8,11 +8,11 @@ import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 import 'app.dart';
+import 'core/services/backend_setup.dart';
 import 'core/services/display_performance_service.dart';
-import 'data/api/shop_api.dart';
 import 'data/state/shop_state.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
   SystemChrome.setSystemUIOverlayStyle(
@@ -27,9 +27,10 @@ void main() {
   WidgetsBinding.instance.addPostFrameCallback(
     (_) => DisplayPerformance.configure(),
   );
+  final backend = await BackendSetup.start();
   runApp(
     ChangeNotifierProvider(
-      create: (_) => Shop(api: ShopApi.fromConfig())..load(),
+      create: (_) => Shop(api: backend)..load(),
       child: const ShopApp(),
     ),
   );
