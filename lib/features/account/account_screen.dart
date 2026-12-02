@@ -108,14 +108,14 @@ class AccountScreen extends StatelessWidget {
                       child: Container(
                         width: 76,
                         height: 76,
-                        decoration: const BoxDecoration(
+                        decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           gradient: SweepGradient(
                             colors: [
-                              AppColors.violet,
-                              AppColors.magenta,
-                              AppColors.cyan,
-                              AppColors.violet,
+                              AppColors.primary,
+                              AppColors.secondary,
+                              AppColors.tertiary,
+                              AppColors.primary,
                             ],
                           ),
                         ),
@@ -124,17 +124,17 @@ class AccountScreen extends StatelessWidget {
                     Container(
                       width: 68,
                       height: 68,
-                      decoration: const BoxDecoration(
+                      decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        color: AppColors.void2,
+                        color: AppColors.surfaceHigh,
                       ),
                       alignment: Alignment.center,
                       child: Text(
                         name[0].toUpperCase(),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 28,
                           fontWeight: FontWeight.w800,
-                          color: AppColors.lavender,
+                          color: AppColors.primaryText,
                         ),
                       ),
                     ),
@@ -233,10 +233,10 @@ class AccountScreen extends StatelessWidget {
                       width: 42,
                       height: 42,
                       decoration: BoxDecoration(
-                        color: AppColors.violet.withValues(alpha: 0.22),
+                        color: AppColors.primary.withValues(alpha: 0.22),
                         borderRadius: BorderRadius.circular(13),
                       ),
-                      child: Icon(m.$1, size: 20, color: AppColors.violetLight),
+                      child: Icon(m.$1, size: 20, color: AppColors.primaryLight),
                     ),
                     const SizedBox(width: 12),
                     Expanded(
@@ -269,7 +269,7 @@ class AccountScreen extends StatelessWidget {
               ),
             ),
           ).entrance(i, baseMs: 150),
-        // The animated space scene is on by default and can be switched off.
+        // The animated background is on by default and can be switched off.
         GlassTile(
           radius: 20,
           padding: const EdgeInsets.fromLTRB(14, 6, 6, 6),
@@ -278,28 +278,30 @@ class AccountScreen extends StatelessWidget {
             builder: (context, live, _) => SwitchListTile(
               contentPadding: EdgeInsets.zero,
               activeThumbColor: Colors.white,
-              activeTrackColor: AppColors.violet,
+              activeTrackColor: AppColors.primary,
               secondary: Container(
                 width: 42,
                 height: 42,
                 decoration: BoxDecoration(
-                  color: AppColors.violet.withValues(alpha: 0.22),
+                  color: AppColors.primary.withValues(alpha: 0.22),
                   borderRadius: BorderRadius.circular(13),
                 ),
-                child: const Icon(
+                child: Icon(
                   Iconsax.magic_star,
                   size: 20,
-                  color: AppColors.violetLight,
+                  color: AppColors.primaryLight,
                 ),
               ),
               title: const Text(
-                'Animated space background',
+                'Animated background',
                 style: TextStyle(fontWeight: FontWeight.w600),
               ),
               subtitle: Text(
                 live
-                    ? 'On · drifting nebula and shooting stars'
-                    : 'Off · still space scene',
+                    ? (AppColors.light
+                          ? 'On · sunrise haze and golden motes'
+                          : 'On · drifting nebula and shooting stars')
+                    : 'Off · still background',
                 style: Txt.small.copyWith(
                   color: AppColors.textDim,
                   fontWeight: FontWeight.w400,
@@ -324,7 +326,7 @@ class AccountScreen extends StatelessWidget {
             tint: AppColors.rose,
             opacity: 0.08,
             padding: const EdgeInsets.all(16),
-            child: const Row(
+            child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Icon(Iconsax.logout, size: 20, color: AppColors.rose),
@@ -344,7 +346,7 @@ class AccountScreen extends StatelessWidget {
           Center(
             child: TextButton.icon(
               onPressed: () => _deleteAccount(context, shop),
-              icon: const Icon(
+              icon: Icon(
                 Iconsax.profile_delete,
                 size: 16,
                 color: AppColors.textFaint,
@@ -356,7 +358,7 @@ class AccountScreen extends StatelessWidget {
             ),
           ),
         const SizedBox(height: 16),
-        const Center(child: BrandWordmark(size: 18)),
+        Center(child: BrandWordmark(size: 18)),
         const SizedBox(height: 4),
         Center(
           child: Text(
@@ -374,7 +376,7 @@ class AccountScreen extends StatelessWidget {
     final sure = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        backgroundColor: AppColors.void2,
+        backgroundColor: AppColors.surfaceHigh,
         title: const Text('Delete your account?'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
@@ -386,7 +388,7 @@ class AccountScreen extends StatelessWidget {
                         'deleted from FeriWala for good. This cannot be undone.'
                   : 'Your profile, cart, wishlist and orders will be removed '
                         'from this phone. This cannot be undone.',
-              style: const TextStyle(color: AppColors.textDim),
+              style: TextStyle(color: AppColors.textDim),
             ),
             if (shop.hasAccount) ...[
               const SizedBox(height: 14),
@@ -409,7 +411,7 @@ class AccountScreen extends StatelessWidget {
           ),
           TextButton(
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text(
+            child: Text(
               'Delete',
               style: TextStyle(color: AppColors.rose),
             ),
@@ -443,14 +445,14 @@ class AccountScreen extends StatelessWidget {
         const SizedBox(height: 14),
         GlassTile(
           radius: 20,
-          tint: AppColors.magenta,
+          tint: AppColors.secondary,
           opacity: 0.12,
           padding: const EdgeInsets.all(16),
           child: Row(
             children: [
-              const Icon(
+              Icon(
                 Iconsax.ticket_discount,
-                color: AppColors.magenta,
+                color: AppColors.secondary,
                 size: 30,
               ),
               const SizedBox(width: 14),
@@ -498,7 +500,7 @@ class AccountScreen extends StatelessWidget {
             data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
             child: ExpansionTile(
               tilePadding: EdgeInsets.zero,
-              iconColor: AppColors.violetLight,
+              iconColor: AppColors.primaryLight,
               collapsedIconColor: AppColors.textDim,
               title: Text(
                 q,
@@ -521,7 +523,7 @@ class AccountScreen extends StatelessWidget {
         const SizedBox(height: 8),
         Text(
           'Email ${Brand.supportEmail}',
-          style: Txt.small.copyWith(color: AppColors.violetLight),
+          style: Txt.small.copyWith(color: AppColors.primaryLight),
         ),
       ],
     ),
@@ -538,7 +540,7 @@ class AccountScreen extends StatelessWidget {
           Brand.banglaTagline,
           style: Txt.bangla.copyWith(
             fontWeight: FontWeight.w500,
-            color: AppColors.lavender,
+            color: AppColors.primaryText,
           ),
         ),
         const SizedBox(height: 14),
@@ -618,7 +620,7 @@ class _Stat extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 16),
         child: Column(
           children: [
-            Icon(icon, size: 20, color: AppColors.violetLight),
+            Icon(icon, size: 20, color: AppColors.primaryLight),
             const SizedBox(height: 6),
             AnimatedCount(
               value: value,

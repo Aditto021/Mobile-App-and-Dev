@@ -12,8 +12,8 @@ import '../../data/models/models.dart';
 
 Color statusColor(OrderStatus s) => switch (s) {
   OrderStatus.placed => AppColors.gold,
-  OrderStatus.confirmed => AppColors.cyan,
-  OrderStatus.shipped => AppColors.violetLight,
+  OrderStatus.confirmed => AppColors.tertiary,
+  OrderStatus.shipped => AppColors.primaryLight,
   OrderStatus.delivered => AppColors.mint,
   OrderStatus.cancelled => AppColors.rose,
 };
@@ -69,7 +69,7 @@ class Panel extends StatelessWidget {
     return Container(
       padding: padding,
       decoration: BoxDecoration(
-        color: AppColors.void2,
+        color: AppColors.surfaceHigh,
         borderRadius: BorderRadius.circular(18),
         border: Border.all(color: AppColors.glassBorder),
       ),
@@ -106,18 +106,19 @@ class StatCard extends StatelessWidget {
   final String label;
   final String value;
   final String? hint;
-  final Color color;
+  final Color? color;
   const StatCard({
     super.key,
     required this.icon,
     required this.label,
     required this.value,
     this.hint,
-    this.color = AppColors.violetLight,
+    this.color,
   });
 
   @override
   Widget build(BuildContext context) {
+    final color = this.color ?? AppColors.primaryLight;
     return Panel(
       child: Row(
         children: [
@@ -137,7 +138,7 @@ class StatCard extends StatelessWidget {
               children: [
                 Text(
                   label,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: AppColors.textDim,
                     fontSize: 12.5,
                   ),
@@ -157,7 +158,7 @@ class StatCard extends StatelessWidget {
                 if (hint != null)
                   Text(
                     hint!,
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: AppColors.textFaint,
                       fontSize: 11.5,
                     ),
@@ -189,7 +190,7 @@ class AdminMessage extends StatelessWidget {
           Text(
             text,
             textAlign: TextAlign.center,
-            style: const TextStyle(color: AppColors.textDim),
+            style: TextStyle(color: AppColors.textDim),
           ),
         ],
       ),
@@ -201,7 +202,7 @@ void adminToast(BuildContext context, String text, {bool error = false}) {
   ScaffoldMessenger.of(context).showSnackBar(
     SnackBar(
       content: Text(text),
-      backgroundColor: error ? AppColors.rose : AppColors.void2,
+      backgroundColor: error ? AppColors.rose : AppColors.surfaceHigh,
       behavior: SnackBarBehavior.floating,
       width: 420,
     ),

@@ -34,14 +34,28 @@ Future<void> save(String path, int w, int h, void Function(Canvas) draw) async {
 
 final _smooth = Paint()..filterQuality = FilterQuality.high;
 
+/// Crisper line art for small sizes: every colour moves 18% further away
+/// from the paper colour, so lines and fills darken while the cream paper
+/// itself stays exactly the same.
+const _k = 1.18;
+final _crisp = Paint()
+  ..filterQuality = FilterQuality.high
+  ..colorFilter = ColorFilter.matrix([
+    _k, 0, 0, 0, (1 - _k) * 249, //
+    0, _k, 0, 0, (1 - _k) * 245, //
+    0, 0, _k, 0, (1 - _k) * 240, //
+    0, 0, 0, 1, 0,
+  ]);
+
 /// Draws [part] of the source so its height is [height], centred on [c].
+/// The emblem is drawn with [_crisp] contrast; the full logo as it is.
 void place(Canvas canvas, Rect part, Offset c, double height) {
   final width = height * part.width / part.height;
   canvas.drawImageRect(
     source,
     part,
     Rect.fromCenter(center: c, width: width, height: height),
-    _smooth,
+    part == emblem ? _crisp : _smooth,
   );
 }
 
@@ -95,14 +109,11 @@ void main() {
     );
     source = (await codec.getNextFrame()).image;
 
-    // In-app images (shown on cream cards over the dark space theme).
-    await save('assets/brand/logo_full.png', 780, 869, (canvas) {
-      canvas.drawColor(cream, BlendMode.src);
-      place(canvas, fullLogo, const Offset(390, 434.5), 869);
-    });
+    // The in-app logo (shown on a cream 3D tile over either theme). The
+    // emblem fills the image; the tile adds its own margin.
     await save('assets/brand/logo_emblem.png', 512, 512, (canvas) {
       canvas.drawColor(cream, BlendMode.src);
-      place(canvas, emblem, const Offset(256, 256), 512 * 0.86);
+      place(canvas, emblem, const Offset(256, 256), 512 * 0.97);
     });
 
     // Launcher icon (legacy square + web/PWA icons) and the adaptive-icon

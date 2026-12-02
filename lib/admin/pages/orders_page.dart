@@ -160,7 +160,7 @@ class OrderTile extends StatelessWidget {
                       '${o.order.payment}',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppColors.textFaint,
                         fontSize: 12.5,
                       ),
@@ -319,7 +319,7 @@ class _OrderDetailState extends State<_OrderDetail> {
                   ),
                   Text(
                     'Placed ${shortDate(o.date)}',
-                    style: const TextStyle(color: AppColors.textDim),
+                    style: TextStyle(color: AppColors.textDim),
                   ),
                   const SizedBox(height: 16),
                   // Progress through placed → confirmed → shipped → delivered.
@@ -445,7 +445,7 @@ class _OrderDetailState extends State<_OrderDetail> {
     padding: const EdgeInsets.only(bottom: 6),
     child: Text(
       t,
-      style: const TextStyle(
+      style: TextStyle(
         color: AppColors.textFaint,
         fontSize: 12.5,
         fontWeight: FontWeight.w600,

@@ -135,9 +135,9 @@ class _OrderSuccessScreenState extends State<OrderSuccessScreen>
                   const SizedBox(height: 12),
                   TextButton(
                     onPressed: () => Navigator.of(context).pop(),
-                    child: const Text(
+                    child: Text(
                       'Continue shopping',
-                      style: TextStyle(color: AppColors.violetLight),
+                      style: TextStyle(color: AppColors.primaryLight),
                     ),
                   ),
                 ],
@@ -155,11 +155,11 @@ class _OrderSuccessScreenState extends State<OrderSuccessScreen>
               maxBlastForce: 28,
               minBlastForce: 8,
               gravity: 0.18,
-              colors: const [
-                AppColors.violetLight,
-                AppColors.magenta,
+              colors: [
+                AppColors.primaryLight,
+                AppColors.secondary,
                 AppColors.gold,
-                AppColors.cyan,
+                AppColors.tertiary,
                 Colors.white,
               ],
               createParticlePath: _star,
@@ -194,7 +194,7 @@ class _OrderSuccessScreenState extends State<OrderSuccessScreen>
     padding: const EdgeInsets.symmetric(vertical: 6),
     child: Row(
       children: [
-        Icon(i, size: 19, color: AppColors.violetLight),
+        Icon(i, size: 19, color: AppColors.primaryLight),
         const SizedBox(width: 10),
         Text(l, style: TextStyle(color: AppColors.textDim)),
         const Spacer(),
@@ -239,7 +239,7 @@ class _CheckPainter extends CustomPainter {
         Paint()
           ..style = PaintingStyle.stroke
           ..strokeWidth = 3
-          ..color = AppColors.magenta.withValues(alpha: (1 - pulseT) * 0.8),
+          ..color = AppColors.secondary.withValues(alpha: (1 - pulseT) * 0.8),
       );
     }
     // filled disc
@@ -256,7 +256,7 @@ class _CheckPainter extends CustomPainter {
       c,
       r * ringT,
       Paint()
-        ..color = AppColors.violet.withValues(alpha: 0.6 * ringT)
+        ..color = AppColors.primary.withValues(alpha: 0.6 * ringT)
         ..maskFilter = const MaskFilter.blur(BlurStyle.outer, 26),
     );
     // ring arc

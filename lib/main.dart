@@ -9,20 +9,16 @@ import 'package:provider/provider.dart';
 
 import 'app.dart';
 import 'core/services/backend_setup.dart';
+import 'core/theme/app_theme.dart';
 import 'core/services/display_performance_service.dart';
 import 'data/state/shop_state.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
-  SystemChrome.setSystemUIOverlayStyle(
-    const SystemUiOverlayStyle(
-      statusBarColor: Colors.transparent,
-      statusBarIconBrightness: Brightness.light,
-      systemNavigationBarColor: Colors.transparent,
-      systemNavigationBarIconBrightness: Brightness.light,
-    ),
-  );
+  // Dark bar icons for the light (default) look; the app root switches them
+  // with the theme.
+  SystemChrome.setSystemUIOverlayStyle(AppTheme.systemBars);
   SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   WidgetsBinding.instance.addPostFrameCallback(
     (_) => DisplayPerformance.configure(),

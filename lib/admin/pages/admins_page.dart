@@ -60,7 +60,7 @@ class AdminsPage extends StatelessWidget {
             style: TextStyle(fontSize: 26, fontWeight: FontWeight.w700),
           ),
           const SizedBox(height: 4),
-          const Text(
+          Text(
             'To add someone, ask them to sign up in the app, then use '
             '"Make admin" on the Customers page.',
             style: TextStyle(color: AppColors.textDim),
@@ -69,7 +69,7 @@ class AdminsPage extends StatelessWidget {
           Panel(
             child: Column(
               children: [
-                const ListTile(
+                ListTile(
                   contentPadding: EdgeInsets.zero,
                   leading: CircleAvatar(
                     backgroundColor: AppColors.gold,
@@ -83,8 +83,8 @@ class AdminsPage extends StatelessWidget {
                   const Divider(height: 8),
                   ListTile(
                     contentPadding: EdgeInsets.zero,
-                    leading: const CircleAvatar(
-                      backgroundColor: AppColors.violet,
+                    leading: CircleAvatar(
+                      backgroundColor: AppColors.primary,
                       child: Icon(Icons.person, color: Colors.white),
                     ),
                     title: Text(a.name.isEmpty ? '(no name)' : a.name),

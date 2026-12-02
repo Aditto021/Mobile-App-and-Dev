@@ -82,7 +82,7 @@ BoxDecoration _cardSurface(List<Color> colors) => BoxDecoration(
   border: Border.all(color: Colors.white.withValues(alpha: 0.18)),
   boxShadow: [
     BoxShadow(
-      color: AppColors.violet.withValues(alpha: 0.35),
+      color: AppColors.primary.withValues(alpha: 0.35),
       blurRadius: 30,
       offset: const Offset(0, 14),
     ),

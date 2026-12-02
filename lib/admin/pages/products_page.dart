@@ -246,7 +246,7 @@ class _ProductRow extends StatelessWidget {
                       '${p.brand.isEmpty ? '' : ' · ${p.brand}'}',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppColors.textFaint,
                         fontSize: 12.5,
                       ),
@@ -265,7 +265,7 @@ class _ProductRow extends StatelessWidget {
                   if (p.discount > 0)
                     Text(
                       '${p.discount}% off',
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppColors.mint,
                         fontSize: 12,
                       ),
@@ -288,7 +288,7 @@ class _ProductRow extends StatelessWidget {
                     ),
                     Text(
                       '${compact(p.soldCount)} sold',
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppColors.textFaint,
                         fontSize: 12,
                       ),

@@ -56,7 +56,10 @@ class _SplashScreenState extends State<SplashScreen>
         MediaQuery.disableAnimationsOf(context) ||
         MediaQuery.accessibleNavigationOf(context);
     final imageReady = precacheImage(
-      BrandLogoCard.image,
+      const ResizeImage(
+        AssetImage('assets/brand/feriwala_cycle_vendor.png'),
+        width: 1024,
+      ),
       context,
     ).catchError((_) {});
     _start(reduceMotion, imageReady);
@@ -123,10 +126,10 @@ class _SplashScreenState extends State<SplashScreen>
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Icon(
+                  Icon(
                     Icons.shopping_bag_outlined,
                     size: 48,
-                    color: AppColors.lavender,
+                    color: AppColors.primaryText,
                   ),
                   const SizedBox(height: 20),
                   Text('Let’s try that again', style: Txt.h2),
@@ -173,15 +176,21 @@ class _SplashScreenState extends State<SplashScreen>
                       children: [
                         ScaleTransition(
                           scale: _logoScale,
-                          // The logo already spells the name, so no word
-                          // mark under it here.
-                          child: BrandLogoCard(
-                            width: (MediaQuery.sizeOf(context).width * 0.58)
-                                .clamp(180, 280)
-                                .toDouble(),
+                          child: CycleVendorLogo(
+                            width: (MediaQuery.sizeOf(context).width * 0.82)
+                                .clamp(200, 400),
+                            height:
+                                (MediaQuery.sizeOf(context).width * 0.82).clamp(
+                                  200,
+                                  400,
+                                ) /
+                                1.78,
+                            travel: 3,
                           ),
                         ),
-                        const SizedBox(height: 26),
+                        const SizedBox(height: 28),
+                        FittedBox(child: BrandWordmark(size: 40)),
+                        const SizedBox(height: 8),
                         FadeTransition(
                           opacity: _taglineReveal,
                           child: Text(
@@ -190,7 +199,7 @@ class _SplashScreenState extends State<SplashScreen>
                             style: Txt.bangla.copyWith(
                               fontSize: 15,
                               fontWeight: FontWeight.w500,
-                              color: AppColors.lavender,
+                              color: AppColors.primaryText,
                             ),
                           ),
                         ),

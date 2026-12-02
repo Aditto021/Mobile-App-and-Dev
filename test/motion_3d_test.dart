@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 Widget host(Widget child, {bool reduceMotion = false}) => MaterialApp(
-  theme: AppTheme.dark,
+  theme: AppTheme.current,
   home: MediaQuery(
     data: MediaQueryData(disableAnimations: reduceMotion),
     child: Scaffold(

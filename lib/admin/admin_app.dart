@@ -18,13 +18,13 @@ class AdminApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final base = AppTheme.dark;
+    final base = AppTheme.current;
     return MaterialApp(
       title: 'feriWala Admin',
       debugShowCheckedModeBanner: false,
       theme: base.copyWith(
-        scaffoldBackgroundColor: AppColors.void0,
-        canvasColor: AppColors.void1,
+        scaffoldBackgroundColor: AppColors.bg,
+        canvasColor: AppColors.surface,
         inputDecorationTheme: InputDecorationTheme(
           filled: true,
           fillColor: AppColors.glassFill,
@@ -39,7 +39,7 @@ class AdminApp extends StatelessWidget {
           ),
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12),
-            borderSide: const BorderSide(color: AppColors.violetLight),
+            borderSide: BorderSide(color: AppColors.primaryLight),
           ),
         ),
       ),
@@ -101,7 +101,7 @@ class _NotAdmin extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Icon(Icons.lock_outline, size: 48, color: AppColors.rose),
+                Icon(Icons.lock_outline, size: 48, color: AppColors.rose),
                 const SizedBox(height: 16),
                 const Text(
                   'No admin access',
@@ -112,7 +112,7 @@ class _NotAdmin extends StatelessWidget {
                   '$who is a shopper account. Ask the shop owner to make '
                   'you an admin from the Customers page, then sign in again.',
                   textAlign: TextAlign.center,
-                  style: const TextStyle(color: AppColors.textDim),
+                  style: TextStyle(color: AppColors.textDim),
                 ),
                 const SizedBox(height: 24),
                 FilledButton(

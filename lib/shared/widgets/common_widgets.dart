@@ -126,7 +126,7 @@ class QtyStepper extends StatelessWidget {
         width: size,
         height: size,
         decoration: BoxDecoration(
-          color: Colors.white.withValues(alpha: 0.08),
+          color: AppColors.veil(0.08),
           borderRadius: BorderRadius.circular(size * 0.35),
           border: Border.all(color: AppColors.glassBorder),
         ),
@@ -195,11 +195,11 @@ class EmptyState extends StatelessWidget {
               width: 88,
               height: 88,
               decoration: BoxDecoration(
-                color: AppColors.void2,
+                color: AppColors.surfaceHigh,
                 borderRadius: BorderRadius.circular(28),
                 border: Border.all(color: AppColors.glassBorder),
               ),
-              child: Icon(icon, size: 36, color: AppColors.lavender),
+              child: Icon(icon, size: 36, color: AppColors.primaryText),
             ),
             const SizedBox(height: 22),
             Text(title, style: Txt.h2, textAlign: TextAlign.center),
@@ -279,7 +279,7 @@ class _OrbitPainter extends CustomPainter {
       final p = Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1
-        ..color = Colors.white.withValues(alpha: k == 0 ? 0.14 : 0.22);
+        ..color = AppColors.veil(k == 0 ? 0.14 : 0.22);
       const dashes = 48;
       for (var i = 0; i < dashes; i += 2) {
         final a0 = (i / dashes + t * dir) * math.pi * 2;
@@ -296,13 +296,13 @@ class _OrbitPainter extends CustomPainter {
       canvas.drawCircle(
         sat,
         4,
-        Paint()..color = k == 0 ? AppColors.magenta : AppColors.cyan,
+        Paint()..color = k == 0 ? AppColors.secondary : AppColors.tertiary,
       );
       canvas.drawCircle(
         sat,
         10,
         Paint()
-          ..color = (k == 0 ? AppColors.magenta : AppColors.cyan).withValues(
+          ..color = (k == 0 ? AppColors.secondary : AppColors.tertiary).withValues(
             alpha: 0.25,
           )
           ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 6),
@@ -319,7 +319,7 @@ Future<T?> showGlassSheet<T>(BuildContext context, Widget child) {
   return showModalBottomSheet<T>(
     context: context,
     isScrollControlled: true,
-    barrierColor: Colors.black.withValues(alpha: 0.45),
+    barrierColor: Colors.black.withValues(alpha: AppColors.light ? 0.22 : 0.45),
     builder: (ctx) => Padding(
       padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(ctx).bottom),
       child: Glass(
@@ -342,7 +342,7 @@ Future<T?> showGlassSheet<T>(BuildContext context, Widget child) {
                     height: 5,
                     margin: const EdgeInsets.only(bottom: 18),
                     decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: 0.3),
+                      color: AppColors.veil(0.3),
                       borderRadius: BorderRadius.circular(3),
                     ),
                   ),
@@ -369,7 +369,7 @@ void toast(
         duration: const Duration(milliseconds: 1800),
         content: Row(
           children: [
-            Icon(icon, color: AppColors.violetLight, size: 20),
+            Icon(icon, color: AppColors.primaryLight, size: 20),
             const SizedBox(width: 12),
             Expanded(child: Text(msg)),
           ],

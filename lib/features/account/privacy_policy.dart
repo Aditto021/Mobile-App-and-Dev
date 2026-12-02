@@ -111,7 +111,7 @@ class PrivacyPolicySheet extends StatelessWidget {
             const SizedBox(height: 16),
             Text(
               Brand.privacyPolicyUrl,
-              style: Txt.small.copyWith(color: AppColors.violetLight),
+              style: Txt.small.copyWith(color: AppColors.primaryLight),
             ),
           ],
         ),

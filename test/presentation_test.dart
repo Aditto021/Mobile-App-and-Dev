@@ -16,7 +16,6 @@ import 'package:feriwala/features/products/product_detail_screen.dart';
 import 'package:feriwala/features/search/search_screen.dart';
 import 'package:feriwala/features/splash/splash_screen.dart';
 import 'package:feriwala/features/wishlist/wishlist_screen.dart';
-import 'package:feriwala/shared/widgets/brand_logo.dart';
 import 'package:feriwala/shared/widgets/space_background.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -25,7 +24,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+/// `--dart-define=LOOK=dark` renders the dark (space) look instead.
+const _dark = String.fromEnvironment('LOOK') == 'dark';
+
 void main() {
+  setUp(() => lightMode.value = !_dark);
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(() async {
     for (final family in ['Poppins', 'HindSiliguri']) {
@@ -73,7 +76,7 @@ void main() {
         tester.view.devicePixelRatio = 1;
         addTearDown(tester.view.resetPhysicalSize);
         addTearDown(tester.view.resetDevicePixelRatio);
-        SharedPreferences.setMockInitialValues({});
+        SharedPreferences.setMockInitialValues({if (_dark) 'lightMode': false});
         final shop = Shop();
         await tester.runAsync(shop.load);
         shop.signIn('Aditi Rahman', 'aditi@example.com');
@@ -105,7 +108,7 @@ void main() {
             value: shop,
             child: MaterialApp(
               debugShowCheckedModeBanner: false,
-              theme: AppTheme.dark,
+              theme: AppTheme.current,
               builder: (context, child) => MediaQuery(
                 data: MediaQuery.of(context)
                     .copyWith(textScaler: TextScaler.linear(scale)),
@@ -121,7 +124,10 @@ void main() {
         if (screen == 'splash') {
           await tester.runAsync(
             () => precacheImage(
-              BrandLogoCard.image,
+              const ResizeImage(
+                AssetImage('assets/brand/feriwala_cycle_vendor.png'),
+                width: 1024,
+              ),
               tester.element(find.byType(SplashScreen)),
             ),
           );
@@ -145,7 +151,8 @@ void main() {
             final bytes = await picture.toByteData(
               format: ui.ImageByteFormat.png,
             );
-            final folder = Directory('build/qa')..createSync(recursive: true);
+            final folder = Directory(_dark ? 'build/qa-dark' : 'build/qa')
+              ..createSync(recursive: true);
             await File('${folder.path}/$screen.png')
                 .writeAsBytes(bytes!.buffer.asUint8List());
             picture.dispose();

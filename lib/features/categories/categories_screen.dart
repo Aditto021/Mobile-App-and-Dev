@@ -77,12 +77,12 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                               ? LinearGradient(
                                   colors: [
                                     cat.color.withValues(alpha: 0.4),
-                                    AppColors.violet.withValues(alpha: 0.2),
+                                    AppColors.primary.withValues(alpha: 0.2),
                                   ],
                                 )
                               : null,
                           border: Border.all(
-                            color: on ? Colors.white24 : Colors.transparent,
+                            color: on ? AppColors.veil(0.24) : Colors.transparent,
                           ),
                           boxShadow: on
                               ? [
@@ -102,7 +102,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                               child: Icon(
                                 cat.icon,
                                 size: 24,
-                                color: on ? Colors.white : AppColors.textDim,
+                                color: on ? AppColors.fg : AppColors.textDim,
                               ),
                             ),
                             const SizedBox(height: 6),
@@ -116,7 +116,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                                 fontWeight: on
                                     ? FontWeight.w700
                                     : FontWeight.w500,
-                                color: on ? Colors.white : AppColors.textDim,
+                                color: on ? AppColors.fg : AppColors.textDim,
                               ),
                             ),
                           ],
@@ -192,10 +192,10 @@ class _CategoryBanner extends StatelessWidget {
           gradient: LinearGradient(
             colors: [
               cat.color.withValues(alpha: 0.55),
-              AppColors.violet.withValues(alpha: 0.35),
+              AppColors.primary.withValues(alpha: 0.35),
             ],
           ),
-          border: Border.all(color: Colors.white24),
+          border: Border.all(color: AppColors.veil(0.24)),
         ),
         child: Row(
           children: [
@@ -209,7 +209,7 @@ class _CategoryBanner extends StatelessWidget {
                     cat.bangla,
                     style: Txt.bangla.copyWith(
                       fontSize: 13,
-                      color: Colors.white70,
+                      color: AppColors.fg.withValues(alpha: 0.7),
                     ),
                   ),
                   const SizedBox(height: 6),
@@ -220,7 +220,7 @@ class _CategoryBanner extends StatelessWidget {
                           '${plural(count, 'item')} · See all',
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: Txt.small.copyWith(color: Colors.white),
+                          style: Txt.small.copyWith(color: AppColors.fg),
                         ),
                       ),
                       const Icon(Icons.chevron_right_rounded, size: 16),
@@ -232,7 +232,7 @@ class _CategoryBanner extends StatelessWidget {
             Icon(
               cat.icon,
               size: 48,
-              color: Colors.white.withValues(alpha: 0.85),
+              color: AppColors.fg.withValues(alpha: 0.85),
             ),
           ],
         ),

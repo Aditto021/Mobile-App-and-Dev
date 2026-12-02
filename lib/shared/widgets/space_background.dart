@@ -1,7 +1,8 @@
-/// MODULE: Space background — The animated deep-space scene behind every
-/// screen: a drifting violet nebula, a crisp starfield, twinkling stars and
-/// the odd shooting star, with scroll parallax. Built to stay smooth on
-/// 90/120 Hz phones (see [SpaceBackground]).
+/// MODULE: Space background — The animated scene behind every screen.
+/// Dark theme: a drifting violet nebula, a crisp starfield, twinkling stars
+/// and the odd shooting star. Light theme: warm paper with a slow sunrise
+/// haze and floating golden motes in the logo colours. Both have scroll
+/// parallax and stay smooth on 90/120 Hz phones (see [SpaceBackground]).
 ///
 /// Contains: SpaceBackground, _SpaceBackgroundState, _Twinkle, _Shot,
 /// _RickshawArtPainter, _SpacePainter, _FallbackPainter, ParallaxScroll.
@@ -19,7 +20,7 @@ import '../../core/theme/app_theme.dart';
 /// with the content, giving the whole app a sense of depth.
 final ValueNotifier<Offset> nebulaParallax = ValueNotifier(Offset.zero);
 
-/// When true (the default) the space scene is animated. Shoppers can switch
+/// When true (the default) the background is animated. Shoppers can switch
 /// to a still scene in Account; phones that ask for reduced motion always
 /// get the still scene.
 final ValueNotifier<bool> liveNebula = ValueNotifier(true);
@@ -118,6 +119,7 @@ class _SpaceBackgroundState extends State<SpaceBackground>
     super.initState();
     _ticker = createTicker(_tick);
     liveNebula.addListener(_onLiveChanged);
+    lightMode.addListener(_onThemeChanged);
     _loadShader();
   }
 
@@ -164,6 +166,16 @@ class _SpaceBackgroundState extends State<SpaceBackground>
     setState(() {});
   }
 
+  /// New theme: redraw the scene and re-bake the art in its colours.
+  void _onThemeChanged() {
+    if (!mounted) return;
+    _starsFor = null;
+    _shot = null;
+    _renderNebula();
+    _repaint.value++;
+    setState(() {});
+  }
+
   void _stopTicker() {
     if (_ticker.isActive) _ticker.stop();
     SchedulerBinding.instance.removeTimingsCallback(_onTimings);
@@ -178,7 +190,7 @@ class _SpaceBackgroundState extends State<SpaceBackground>
       changed = true;
     }
     // Shooting stars: one every 6 to 14 seconds.
-    if (_shot == null && elapsed >= _nextShot) {
+    if (_shot == null && elapsed >= _nextShot && !AppColors.light) {
       final fromLeft = _random.nextBool();
       final angle = (fromLeft ? 0.42 : math.pi - 0.42) +
           (_random.nextDouble() - 0.5) * 0.3;
@@ -220,7 +232,7 @@ class _SpaceBackgroundState extends State<SpaceBackground>
       ..setFloat(3, 0)
       ..setFloat(4, 0)
       ..setFloat(5, 1)
-      ..setFloat(6, 0);
+      ..setFloat(6, AppColors.light ? 2 : 0);
     final rec = ui.PictureRecorder();
     Canvas(rec).drawRect(
       Rect.fromLTWH(0, 0, w.toDouble(), h.toDouble()),
@@ -269,9 +281,9 @@ class _SpaceBackgroundState extends State<SpaceBackground>
     final art = Canvas(artRec)..scale(density);
     art.saveLayer(
       Offset.zero & size,
-      Paint()..color = const Color.fromRGBO(0, 0, 0, 0.14),
+      Paint()..color = Color.fromRGBO(0, 0, 0, AppColors.light ? 0.30 : 0.14),
     );
-    const _RickshawArtPainter().paint(art, size);
+    _RickshawArtPainter(light: AppColors.light).paint(art, size);
     art.restore();
     final artPicture = artRec.endRecording();
     final artImage = artPicture.toImageSync(
@@ -310,6 +322,7 @@ class _SpaceBackgroundState extends State<SpaceBackground>
   @override
   void dispose() {
     liveNebula.removeListener(_onLiveChanged);
+    lightMode.removeListener(_onThemeChanged);
     _stopTicker();
     _ticker.dispose();
     _nebulaShader?.dispose();
@@ -332,26 +345,28 @@ class _SpaceBackgroundState extends State<SpaceBackground>
     final scene = _nebula != null && _stars != null && _art != null;
     final CustomPainter painter = scene
         ? _SpacePainter(this, still: !_isLive, parallax: !_reduceMotion)
-        : const _FallbackPainter();
+        : _FallbackPainter(light: AppColors.light);
     return Stack(
       fit: StackFit.expand,
       children: [
-        const ColoredBox(color: AppColors.void1),
+        ColoredBox(color: AppColors.surface),
         RepaintBoundary(
           child: CustomPaint(painter: painter, size: Size.infinite),
         ),
         // Before the scene is ready: the same dimming veil and art edging
         // as widgets (the scene draws them itself).
         if (!scene)
-          const DecoratedBox(
-            decoration: BoxDecoration(gradient: _SpacePainter._veil),
+          DecoratedBox(
+            decoration: BoxDecoration(gradient: _SpacePainter.veil),
           ),
         if (!scene)
-          const Positioned.fill(
+          Positioned.fill(
             child: IgnorePointer(
               child: Opacity(
-                opacity: 0.14,
-                child: CustomPaint(painter: _RickshawArtPainter()),
+                opacity: AppColors.light ? 0.30 : 0.14,
+                child: CustomPaint(
+                  painter: _RickshawArtPainter(light: AppColors.light),
+                ),
               ),
             ),
           ),
@@ -365,7 +380,9 @@ class _SpaceBackgroundState extends State<SpaceBackground>
 /// Bangladeshi rickshaw painting. Kept to the outer edges so the catalogue
 /// remains the visual focus.
 class _RickshawArtPainter extends CustomPainter {
-  const _RickshawArtPainter();
+  /// Light theme: terracotta, leaf green and mustard from the logo.
+  final bool light;
+  const _RickshawArtPainter({this.light = false});
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -374,16 +391,16 @@ class _RickshawArtPainter extends CustomPainter {
       canvas,
       Offset(size.width - scale * 0.48, size.height * 0.19),
       scale,
-      const Color(0xFFF3C98B),
-      const Color(0xFFED7AAE),
+      light ? const Color(0xFFC48A2C) : const Color(0xFFF3C98B),
+      light ? const Color(0xFFBA5328) : const Color(0xFFED7AAE),
       flip: true,
     );
     _motif(
       canvas,
       Offset(scale * 0.48, size.height * 0.73),
       scale * 0.82,
-      const Color(0xFF65D5CF),
-      const Color(0xFFB77AF0),
+      light ? const Color(0xFF5F8A36) : const Color(0xFF65D5CF),
+      light ? const Color(0xFFBA5328) : const Color(0xFFB77AF0),
     );
   }
 
@@ -399,7 +416,8 @@ class _RickshawArtPainter extends CustomPainter {
     canvas.translate(origin.dx, origin.dy);
     if (flip) canvas.scale(-1, 1);
 
-    final lineColor = const Color(0xFFF3C98B).withValues(alpha: 0.18);
+    final lineColor = (light ? const Color(0xFF9A6A1E) : const Color(0xFFF3C98B))
+        .withValues(alpha: 0.18);
     final line = Paint()
       ..color = lineColor
       ..style = PaintingStyle.stroke
@@ -534,11 +552,13 @@ class _RickshawArtPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant _RickshawArtPainter oldDelegate) => false;
+  bool shouldRepaint(covariant _RickshawArtPainter oldDelegate) =>
+      oldDelegate.light != light;
 }
 
-/// Draws the whole scene: nebula, stars, twinkles, a shooting star, the
-/// dimming veil and the rickshaw-art edging. Each layer moves at its own
+/// Draws the whole scene. Dark: nebula, stars, twinkles, a shooting star.
+/// Light: the sunrise haze and floating golden motes. Then the veil that
+/// keeps the shop readable and the rickshaw-art edging. Each layer moves at its own
 /// depth when the content scrolls.
 class _SpacePainter extends CustomPainter {
   final _SpaceBackgroundState state;
@@ -554,8 +574,13 @@ class _SpacePainter extends CustomPainter {
 
   static const _starColor = Color(0xFFEDE9FE);
 
+  /// Mote colours for the light theme: mustard and terracotta.
+  static const _moteColors = [Color(0xFFC98E2A), Color(0xFFBA5328)];
+
   /// Keeps the catalogue dominant: the scene is atmosphere, not decoration.
-  static const _veil = LinearGradient(
+  static LinearGradient get veil => AppColors.light ? _lightVeil : _darkVeil;
+
+  static const _darkVeil = LinearGradient(
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,
     stops: [0, 0.24, 0.66, 1],
@@ -564,6 +589,18 @@ class _SpacePainter extends CustomPainter {
       Color(0x680D0B18),
       Color(0x790A0A14),
       Color(0x68090A13),
+    ],
+  );
+
+  static const _lightVeil = LinearGradient(
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+    stops: [0, 0.24, 0.66, 1],
+    colors: [
+      Color(0x1AFBF7F1),
+      Color(0x40FBF7F1),
+      Color(0x55F9F4EC),
+      Color(0x40F7F1E7),
     ],
   );
 
@@ -586,12 +623,41 @@ class _SpacePainter extends CustomPainter {
     );
 
     layer(nebula, 0.15);
-    layer(stars, 0.30);
-
-    // Twinkling stars, nearest layer.
     final t = still ? 1.0 : state._elapsed.inMicroseconds / 1e6;
     final dy = shift(0.45);
     final dot = Paint();
+    if (AppColors.light) {
+      // Golden motes drifting slowly upwards through the morning light.
+      for (final (i, s) in state._twinkles.indexed) {
+        final wave = 0.5 + 0.5 * math.sin(t * s.speed * 0.7 + s.phase);
+        final y = (s.at.dy - t * 0.006 * s.speed) % 1.0;
+        final x = s.at.dx + 0.012 * math.sin(t * 0.35 * s.speed + s.phase);
+        final c = Offset(x * size.width, y * size.height + dy);
+        final color = _moteColors[i % 2];
+        dot.color = color.withValues(alpha: 0.05 + 0.07 * wave);
+        canvas.drawCircle(c, s.size * 4.2, dot);
+        dot.color = color.withValues(alpha: 0.22 + 0.30 * wave);
+        canvas.drawCircle(c, s.size * 1.1, dot);
+      }
+    } else {
+      layer(stars, 0.30);
+      _drawStars(canvas, size, t, dy, dot);
+    }
+
+    canvas.drawRect(
+      Offset.zero & size,
+      Paint()..shader = veil.createShader(Offset.zero & size),
+    );
+    canvas.drawImageRect(
+      art,
+      Rect.fromLTWH(0, 0, art.width.toDouble(), art.height.toDouble()),
+      Offset.zero & size,
+      smooth,
+    );
+  }
+
+  /// Twinkling stars (nearest layer) and a shooting star while one flies.
+  void _drawStars(Canvas canvas, Size size, double t, double dy, Paint dot) {
     for (final s in state._twinkles) {
       final wave = 0.5 + 0.5 * math.sin(t * s.speed + s.phase);
       final a = 0.25 + 0.75 * wave * wave;
@@ -640,17 +706,6 @@ class _SpacePainter extends CustomPainter {
         Paint()..color = _starColor.withValues(alpha: 0.35 * fade),
       );
     }
-
-    canvas.drawRect(
-      Offset.zero & size,
-      Paint()..shader = _veil.createShader(Offset.zero & size),
-    );
-    canvas.drawImageRect(
-      art,
-      Rect.fromLTWH(0, 0, art.width.toDouble(), art.height.toDouble()),
-      Offset.zero & size,
-      smooth,
-    );
   }
 
   @override
@@ -659,7 +714,8 @@ class _SpacePainter extends CustomPainter {
 }
 
 class _FallbackPainter extends CustomPainter {
-  const _FallbackPainter();
+  final bool light;
+  const _FallbackPainter({required this.light});
 
   static final _stars = List.generate(64, (i) {
     final r = math.Random(i * 31 + 7);
@@ -672,10 +728,12 @@ class _FallbackPainter extends CustomPainter {
     canvas.drawRect(
       rect,
       Paint()
-        ..shader = const LinearGradient(
+        ..shader = LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [Color(0xFF080313), Color(0xFF150930)],
+          colors: light
+              ? const [Color(0xFFFBF7F1), Color(0xFFF3EADC)]
+              : const [Color(0xFF080313), Color(0xFF150930)],
         ).createShader(rect),
     );
     void orb(Offset c, double r, Color col) => canvas.drawCircle(
@@ -688,13 +746,14 @@ class _FallbackPainter extends CustomPainter {
     orb(
       Offset(size.width * 0.25, size.height * 0.2),
       size.width * 0.8,
-      AppColors.violet.withValues(alpha: 0.20),
+      AppColors.primary.withValues(alpha: 0.20),
     );
     orb(
       Offset(size.width * 0.9, size.height * 0.7),
       size.width * 0.7,
-      AppColors.magenta.withValues(alpha: 0.10),
+      AppColors.secondary.withValues(alpha: 0.10),
     );
+    if (light) return;
     final paint = Paint();
     for (final (o, s) in _stars) {
       paint.color = Colors.white.withValues(alpha: 0.04 + 0.12 * s);
@@ -707,7 +766,8 @@ class _FallbackPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+  bool shouldRepaint(covariant _FallbackPainter oldDelegate) =>
+      oldDelegate.light != light;
 }
 
 /// Wrap a scrollable to feed its offset into the nebula parallax.

@@ -71,7 +71,7 @@ class OverviewPage extends StatelessWidget {
                   label: 'Customers',
                   value: '${data.customers.length}',
                   hint: plural(data.orders.length, 'order'),
-                  color: AppColors.cyan,
+                  color: AppColors.tertiary,
                 ),
               ),
               InkWell(
@@ -82,7 +82,7 @@ class OverviewPage extends StatelessWidget {
                   label: 'Low on stock (≤ ${AdminData.lowStock})',
                   value: '${low.length}',
                   hint: plural(data.products.length, 'product'),
-                  color: low.isEmpty ? AppColors.violetLight : AppColors.rose,
+                  color: low.isEmpty ? AppColors.primaryLight : AppColors.rose,
                 ),
               ),
             ];
@@ -110,7 +110,7 @@ class OverviewPage extends StatelessWidget {
             final lowPanel = Panel(
               title: 'Running low',
               child: low.isEmpty
-                  ? const Padding(
+                  ? Padding(
                       padding: EdgeInsets.symmetric(vertical: 8),
                       child: Text(
                         'Every product has stock.',
@@ -158,7 +158,7 @@ class OverviewPage extends StatelessWidget {
                   style: TextStyle(fontSize: 26, fontWeight: FontWeight.w700),
                 ),
                 const SizedBox(height: 4),
-                const Text(
+                Text(
                   'Live from Firebase — new orders appear without refreshing.',
                   style: TextStyle(color: AppColors.textDim),
                 ),
@@ -290,7 +290,7 @@ class _RevenueChart extends StatelessWidget {
                               ),
                               color: d.total == 0
                                   ? AppColors.glassFillStrong
-                                  : AppColors.violetLight,
+                                  : AppColors.primaryLight,
                             ),
                           ),
                         ),
@@ -299,7 +299,7 @@ class _RevenueChart extends StatelessWidget {
                     const SizedBox(height: 6),
                     Text(
                       '${d.day.day}',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 11,
                         color: AppColors.textFaint,
                       ),

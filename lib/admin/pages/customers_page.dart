@@ -156,7 +156,7 @@ class _CustomersPageState extends State<CustomersPage> {
                           child: ListTile(
                             onTap: () => _showOrders(c),
                             leading: CircleAvatar(
-                              backgroundColor: AppColors.violet,
+                              backgroundColor: AppColors.primary,
                               child: Text(
                                 (c.name.isEmpty ? '?' : c.name[0])
                                     .toUpperCase(),
@@ -194,7 +194,7 @@ class _CustomersPageState extends State<CustomersPage> {
                                     ),
                                     Text(
                                       plural(orders.length, 'order'),
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                         color: AppColors.textFaint,
                                         fontSize: 12,
                                       ),

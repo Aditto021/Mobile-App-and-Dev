@@ -9,6 +9,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 
+import '../core/theme/app_theme.dart';
 import '../firebase_options.dart';
 import 'admin_app.dart';
 
@@ -19,5 +20,7 @@ Future<void> main() async {
   FirebaseFirestore.instance.settings = const Settings(
     persistenceEnabled: false,
   );
+  // The dashboard keeps the dark look.
+  lightMode.value = false;
   runApp(const AdminApp());
 }

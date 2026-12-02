@@ -102,11 +102,11 @@ class _SignInPageState extends State<SignInPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Container(
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           gradient: RadialGradient(
             center: Alignment(-0.6, -0.8),
             radius: 1.4,
-            colors: [Color(0xFF2A2050), AppColors.void0],
+            colors: [Color(0xFF2A2050), AppColors.bg],
           ),
         ),
         child: Center(
@@ -117,7 +117,7 @@ class _SignInPageState extends State<SignInPage> {
               child: Container(
                 padding: const EdgeInsets.all(28),
                 decoration: BoxDecoration(
-                  color: AppColors.void2,
+                  color: AppColors.surfaceHigh,
                   borderRadius: BorderRadius.circular(24),
                   border: Border.all(color: AppColors.glassBorder),
                 ),
@@ -129,10 +129,10 @@ class _SignInPageState extends State<SignInPage> {
                         child: Image.asset(
                           'assets/brand/icon.png',
                           height: 56,
-                          errorBuilder: (_, _, _) => const Icon(
+                          errorBuilder: (_, _, _) => Icon(
                             Icons.storefront,
                             size: 48,
-                            color: AppColors.violetLight,
+                            color: AppColors.primaryLight,
                           ),
                         ),
                       ),
@@ -146,7 +146,7 @@ class _SignInPageState extends State<SignInPage> {
                         ),
                       ),
                       const SizedBox(height: 4),
-                      const Text(
+                      Text(
                         'Orders, products and customers',
                         textAlign: TextAlign.center,
                         style: TextStyle(color: AppColors.textDim),
@@ -190,13 +190,13 @@ class _SignInPageState extends State<SignInPage> {
                       if (_info != null)
                         Text(
                           _info!,
-                          style: const TextStyle(color: AppColors.mint),
+                          style: TextStyle(color: AppColors.mint),
                         ),
                       if (_error != null) ...[
                         const SizedBox(height: 14),
                         Text(
                           _error!,
-                          style: const TextStyle(color: AppColors.rose),
+                          style: TextStyle(color: AppColors.rose),
                         ),
                       ],
                       const SizedBox(height: 22),

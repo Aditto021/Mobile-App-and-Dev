@@ -29,6 +29,8 @@ try {
         $index = Join-Path $projectRoot 'build\admin\index.html'
         $html = [IO.File]::ReadAllText($index)
         $html = $html.Replace('<title>feriWala</title>', '<title>feriWala Admin</title><meta name="robots" content="noindex, nofollow">')
+        # The dashboard keeps the dark look from the first frame.
+        $html = $html.Replace('<html>', '<html class="dark">').Replace('<meta name="theme-color" content="#F6EFE4">', '<meta name="theme-color" content="#090812">')
         $html = $html.Replace('content="feriWala"', 'content="feriWala Admin"').Replace('feriWala — premium e-commerce', 'feriWala shop dashboard')
         [IO.File]::WriteAllText($index, $html, (New-Object Text.UTF8Encoding $false))
         $manifest = Join-Path $projectRoot 'build\admin\manifest.json'

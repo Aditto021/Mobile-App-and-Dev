@@ -33,7 +33,7 @@ class _Pay {
   const _Pay(this.id, this.name, this.sub, this.icon, this.color);
 }
 
-const _methods = [
+final _methods = [
   _Pay(
     'bkash',
     'bKash',
@@ -53,7 +53,7 @@ const _methods = [
     'Credit / Debit card',
     'Visa, Mastercard, Amex',
     Iconsax.card,
-    AppColors.cyan,
+    AppColors.tertiary,
   ),
   _Pay(
     'cod',
@@ -291,7 +291,7 @@ class _StepHeader extends StatelessWidget {
             width: 24,
             height: 24,
             alignment: Alignment.center,
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               shape: BoxShape.circle,
               gradient: AppColors.brandGradient,
             ),
@@ -327,10 +327,10 @@ class _AddressCard extends StatelessWidget {
               width: 46,
               height: 46,
               decoration: BoxDecoration(
-                color: AppColors.violet.withValues(alpha: 0.25),
+                color: AppColors.primary.withValues(alpha: 0.25),
                 borderRadius: BorderRadius.circular(14),
               ),
-              child: const Icon(Iconsax.location, color: AppColors.violetLight),
+              child: Icon(Iconsax.location, color: AppColors.primaryLight),
             ),
             const SizedBox(width: 12),
             Expanded(
@@ -352,7 +352,7 @@ class _AddressCard extends StatelessWidget {
                 ],
               ),
             ),
-            const Icon(Iconsax.edit_2, size: 18, color: AppColors.violetLight),
+            Icon(Iconsax.edit_2, size: 18, color: AppColors.primaryLight),
           ],
         ),
       ),
@@ -489,10 +489,10 @@ class _PayTile extends StatelessWidget {
             borderRadius: BorderRadius.circular(22),
             gradient: LinearGradient(
               colors: [
-                (selected ? m.color : Colors.white).withValues(
+                (selected ? m.color : AppColors.fg).withValues(
                   alpha: selected ? 0.22 : 0.07,
                 ),
-                Colors.white.withValues(alpha: 0.03),
+                AppColors.veil(0.03),
               ],
             ),
             border: Border.all(
@@ -548,7 +548,7 @@ class _PayTile extends StatelessWidget {
                   shape: BoxShape.circle,
                   color: selected ? m.color : Colors.transparent,
                   border: Border.all(
-                    color: selected ? m.color : Colors.white38,
+                    color: selected ? m.color : AppColors.veil(0.38),
                     width: 2,
                   ),
                 ),
@@ -735,14 +735,14 @@ class _SlideToPayState extends State<SlideToPay>
             borderRadius: BorderRadius.circular(h / 2),
             gradient: LinearGradient(
               colors: [
-                AppColors.violet.withValues(alpha: 0.35 + pct * 0.4),
-                AppColors.magenta.withValues(alpha: 0.2 + pct * 0.5),
+                AppColors.primary.withValues(alpha: 0.35 + pct * 0.4),
+                AppColors.secondary.withValues(alpha: 0.2 + pct * 0.5),
               ],
             ),
-            border: Border.all(color: Colors.white24),
+            border: Border.all(color: AppColors.veil(0.24)),
             boxShadow: [
               BoxShadow(
-                color: AppColors.violet.withValues(alpha: 0.3 + pct * 0.4),
+                color: AppColors.primary.withValues(alpha: 0.3 + pct * 0.4),
                 blurRadius: 24,
               ),
             ],
@@ -770,13 +770,13 @@ class _SlideToPayState extends State<SlideToPay>
                 ),
               ),
               if (_busy)
-                const Center(
+                Center(
                   child: SizedBox(
                     width: 26,
                     height: 26,
                     child: CircularProgressIndicator(
                       strokeWidth: 3,
-                      color: Colors.white,
+                      color: AppColors.fg,
                     ),
                   ),
                 ),
@@ -833,14 +833,14 @@ class _SlideToPayState extends State<SlideToPay>
                           color: Colors.white,
                           boxShadow: [
                             BoxShadow(
-                              color: AppColors.magenta.withValues(alpha: 0.8),
+                              color: AppColors.secondary.withValues(alpha: 0.8),
                               blurRadius: 18,
                             ),
                           ],
                         ),
-                        child: const Icon(
+                        child: Icon(
                           Iconsax.arrow_right_3,
-                          color: AppColors.violet,
+                          color: AppColors.primary,
                         ),
                       ),
                     ),

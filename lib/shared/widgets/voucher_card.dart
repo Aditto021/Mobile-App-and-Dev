@@ -99,21 +99,27 @@ class _VoucherCardState extends State<VoucherCard>
                       child: Container(
                         height: 92,
                         decoration: BoxDecoration(
-                          gradient: const LinearGradient(
+                          gradient: LinearGradient(
                             begin: Alignment.topLeft,
                             end: Alignment.bottomRight,
-                            colors: [
-                              Color(0xFF632B65),
-                              Color(0xFF39305E),
-                              Color(0xFF1B5261),
-                            ],
+                            colors: AppColors.light
+                                ? const [
+                                    Color(0xFF8E3F1E),
+                                    Color(0xFFB4622C),
+                                    Color(0xFF4F6E2E),
+                                  ]
+                                : const [
+                                    Color(0xFF632B65),
+                                    Color(0xFF39305E),
+                                    Color(0xFF1B5261),
+                                  ],
                           ),
                           border: Border.all(
                             color: Colors.white.withValues(alpha: 0.22),
                           ),
                           boxShadow: [
                             BoxShadow(
-                              color: AppColors.magenta.withValues(alpha: 0.16),
+                              color: AppColors.secondary.withValues(alpha: 0.16),
                               blurRadius: 22,
                               offset: const Offset(0, 8),
                             ),

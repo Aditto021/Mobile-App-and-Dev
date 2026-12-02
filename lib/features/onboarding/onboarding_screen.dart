@@ -48,7 +48,7 @@ final _pages = [
       Iconsax.bag_2,
       Iconsax.lamp,
     ],
-    AppColors.violetLight,
+    AppColors.primaryLight,
   ),
   OnboardPage(
     'Deals at the\nspeed of light',
@@ -61,7 +61,7 @@ final _pages = [
       Iconsax.timer,
       Iconsax.crown,
     ],
-    AppColors.magenta,
+    AppColors.secondary,
   ),
   OnboardPage(
     'Pay your way,\ndelivered fast',
@@ -74,7 +74,7 @@ final _pages = [
       Iconsax.location,
       Iconsax.shield_tick,
     ],
-    AppColors.cyan,
+    AppColors.tertiary,
   ),
 ];
 
@@ -192,8 +192,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       dotWidth: 8,
                       expansionFactor: 4,
                       spacing: 6,
-                      activeDotColor: AppColors.violetLight,
-                      dotColor: Colors.white.withValues(alpha: 0.2),
+                      activeDotColor: AppColors.primaryLight,
+                      dotColor: AppColors.veil(0.2),
                     ),
                   ),
                   const Spacer(),
@@ -296,7 +296,7 @@ class _OrbitIllustrationState extends State<OrbitIllustration>
                               dimension: 58,
                               child: Icon(
                                 p.orbit[i],
-                                color: Color.lerp(Colors.white, p.accent, 0.5),
+                                color: Color.lerp(AppColors.fg, p.accent, 0.5),
                                 size: 26,
                               ),
                             ),
@@ -337,7 +337,7 @@ class _OrbitIllustrationState extends State<OrbitIllustration>
                             Radius.elliptical(s * 0.46, s * 0.15),
                           ),
                           border: Border.all(
-                            color: Colors.white.withValues(alpha: 0.12),
+                            color: AppColors.veil(0.12),
                           ),
                         ),
                       ),
@@ -356,8 +356,10 @@ class _OrbitIllustrationState extends State<OrbitIllustration>
                             end: Alignment.bottomRight,
                             colors: [
                               Color.lerp(p.accent, Colors.white, 0.25)!,
-                              AppColors.violet,
-                              const Color(0xFF3B0764),
+                              AppColors.primary,
+                              AppColors.light
+                                  ? const Color(0xFF7A2E12)
+                                  : const Color(0xFF3B0764),
                             ],
                           ),
                           boxShadow: [

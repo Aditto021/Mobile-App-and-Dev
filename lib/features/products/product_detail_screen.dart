@@ -185,9 +185,9 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                                     dotHeight: 7,
                                     dotWidth: 7,
                                     spacing: 7,
-                                    activeDotColor: AppColors.violetLight,
-                                    dotColor: Colors.white.withValues(
-                                      alpha: 0.2,
+                                    activeDotColor: AppColors.primaryLight,
+                                    dotColor: AppColors.veil(
+                                      0.2,
                                     ),
                                   ),
                                 ),
@@ -263,10 +263,10 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                           padding: const EdgeInsets.only(top: 8),
                           child: Row(
                             children: [
-                              const Icon(
+                              Icon(
                                 Iconsax.shop,
                                 size: 15,
-                                color: AppColors.violetLight,
+                                color: AppColors.primaryLight,
                               ),
                               const SizedBox(width: 6),
                               Flexible(
@@ -324,8 +324,8 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                                   shape: BoxShape.circle,
                                   border: Border.all(
                                     color: i == _variant
-                                        ? Colors.white
-                                        : Colors.white24,
+                                        ? AppColors.fg
+                                        : AppColors.veil(0.24),
                                     width: i == _variant ? 2 : 1,
                                   ),
                                   boxShadow: i == _variant
@@ -371,8 +371,8 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                           padding: const EdgeInsets.only(top: 6),
                           child: Text(
                             _expanded ? 'Show less' : 'Read more',
-                            style: const TextStyle(
-                              color: AppColors.violetLight,
+                            style: TextStyle(
+                              color: AppColors.primaryLight,
                               fontWeight: FontWeight.w600,
                             ),
                           ),
@@ -383,7 +383,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                         children: [
                           Text('Reviews', style: Txt.h3),
                           const Spacer(),
-                          const Icon(
+                          Icon(
                             Icons.star_rounded,
                             color: AppColors.gold,
                             size: 18,
@@ -506,9 +506,9 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                         height: 54,
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(24),
-                          color: Colors.white.withValues(alpha: 0.08),
+                          color: AppColors.veil(0.08),
                           border: Border.all(
-                            color: AppColors.violetLight.withValues(alpha: 0.5),
+                            color: AppColors.primaryLight.withValues(alpha: 0.5),
                           ),
                         ),
                         child: const Row(
@@ -579,7 +579,7 @@ class _Pill extends StatelessWidget {
               style: TextStyle(
                 fontSize: 11.5,
                 fontWeight: FontWeight.w600,
-                color: Color.lerp(color, Colors.white, 0.5),
+                color: Color.lerp(color, AppColors.fg, 0.5),
               ),
             ),
           ),
@@ -629,10 +629,10 @@ class _DeliveryCard extends StatelessWidget {
                   width: 38,
                   height: 38,
                   decoration: BoxDecoration(
-                    color: AppColors.violet.withValues(alpha: 0.2),
+                    color: AppColors.primary.withValues(alpha: 0.2),
                     borderRadius: BorderRadius.circular(12),
                   ),
-                  child: Icon(r.$1, size: 19, color: AppColors.violetLight),
+                  child: Icon(r.$1, size: 19, color: AppColors.primaryLight),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
@@ -683,7 +683,7 @@ class _ReviewTile extends StatelessWidget {
           children: [
             CircleAvatar(
               radius: 18,
-              backgroundColor: AppColors.violet.withValues(alpha: 0.35),
+              backgroundColor: AppColors.primary.withValues(alpha: 0.35),
               child: Text(
                 r.name[0],
                 style: const TextStyle(fontWeight: FontWeight.w700),
@@ -709,7 +709,7 @@ class _ReviewTile extends StatelessWidget {
                         Icon(
                           Icons.star_rounded,
                           size: 13,
-                          color: i < r.rating ? AppColors.gold : Colors.white24,
+                          color: i < r.rating ? AppColors.gold : AppColors.veil(0.24),
                         ),
                     ],
                   ),

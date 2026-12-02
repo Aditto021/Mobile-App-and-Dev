@@ -124,7 +124,7 @@ class PriceTag extends StatelessWidget {
                 ? (p.discount > 0
                       ? const Color(0xFFB72D70)
                       : const Color(0xFF251D35))
-                : (p.discount > 0 ? AppColors.lavender : AppColors.text),
+                : (p.discount > 0 ? AppColors.primaryText : AppColors.text),
           ),
         ),
         if (p.discount > 0)
@@ -159,7 +159,7 @@ class RatingRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        const Icon(Icons.star_rounded, size: 15, color: AppColors.gold),
+        Icon(Icons.star_rounded, size: 15, color: AppColors.gold),
         const SizedBox(width: 3),
         Text(
           rating.toStringAsFixed(1),
@@ -196,10 +196,12 @@ class DiscountChip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFF604276), Color(0xFF7C527F)],
+          colors: AppColors.light
+              ? const [Color(0xFFA8401E), Color(0xFFC9572F)]
+              : const [Color(0xFF604276), Color(0xFF7C527F)],
         ),
         borderRadius: BorderRadius.circular(10),
       ),
@@ -243,7 +245,7 @@ class HeartButton extends StatelessWidget {
             width: size,
             height: size,
             decoration: BoxDecoration(
-              color: glass ? Colors.white : AppColors.void2,
+              color: glass ? Colors.white : AppColors.surfaceHigh,
               shape: BoxShape.circle,
               border: Border.all(
                 color: glass ? const Color(0xFFD5D8E2) : AppColors.glassBorder,

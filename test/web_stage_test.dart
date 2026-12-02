@@ -16,7 +16,7 @@ Future<Size> appScreenIn(WidgetTester tester, Size window) async {
     ChangeNotifierProvider(
       create: (_) => Shop(),
       child: MaterialApp(
-        theme: AppTheme.dark,
+        theme: AppTheme.current,
         builder: (context, child) => WebStage(child: child!),
         home: Builder(
           builder: (context) {

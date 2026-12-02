@@ -18,6 +18,7 @@ import 'package:flutter/widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/config/brand_config.dart';
+import '../../core/theme/app_theme.dart';
 import '../../shared/widgets/space_background.dart';
 import '../api/api_client.dart';
 import '../api/shop_api.dart';
@@ -96,6 +97,8 @@ class Shop extends ChangeNotifier {
       // (a new setting: the old one saved "off" for everyone).
       liveNebula.value = p.getBool('animatedSpace') ?? true;
       p.remove('liveBackground');
+      // Light (the logo colours) unless the shopper picked the dark space look.
+      applyLightMode(p.getBool('lightMode') ?? true);
       userName = p.getString('userName');
       if (userName?.trim().isEmpty ?? false) userName = null;
       userEmail = p.getString('userEmail');
@@ -148,6 +151,7 @@ class Shop extends ChangeNotifier {
     if (p == null) return;
     p.setBool('onboarded', onboarded);
     p.setBool('animatedSpace', liveNebula.value);
+    p.setBool('lightMode', lightMode.value);
     if (userName != null) p.setString('userName', userName!);
     if (userEmail != null) p.setString('userEmail', userEmail!);
     if (_token == null) {
@@ -476,6 +480,12 @@ class Shop extends ChangeNotifier {
   // ---- Account ----
   void setLiveBackground(bool on) {
     liveNebula.value = on;
+    _changed();
+  }
+
+  /// The one light/dark switch: light is the logo look, dark the space look.
+  void setLightMode(bool on) {
+    applyLightMode(on);
     _changed();
   }
 

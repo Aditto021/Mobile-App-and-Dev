@@ -50,8 +50,8 @@ class HomeScreen extends StatelessWidget {
     final feed = shop.forYou;
     return ParallaxScroll(
       child: RefreshIndicator(
-        color: AppColors.violetLight,
-        backgroundColor: AppColors.void2,
+        color: AppColors.primaryLight,
+        backgroundColor: AppColors.surfaceHigh,
         edgeOffset: top + 60,
         onRefresh: () => Future.delayed(const Duration(milliseconds: 900)),
         child: CustomScrollView(
@@ -120,8 +120,8 @@ class _Header extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(20, 4, 16, 14),
       child: Row(
         children: [
-          const BrandMark(size: 40),
-          const SizedBox(width: 8),
+          const BrandMark(size: 44),
+          const SizedBox(width: 10),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -136,6 +136,17 @@ class _Header extends StatelessWidget {
               ],
             ),
           ),
+          // The one light/dark switch: sun = go light, moon = go dark.
+          Semantics(
+            button: true,
+            label: AppColors.light ? 'Switch to dark mode' : 'Switch to light mode',
+            child: GlassIconButton(
+              key: const Key('theme-toggle'),
+              icon: AppColors.light ? Iconsax.moon : Iconsax.sun_1,
+              onTap: () => context.read<Shop>().setLightMode(!AppColors.light),
+            ),
+          ),
+          const SizedBox(width: 10),
           GlassIconButton(
             icon: Iconsax.notification,
             badge: 3,
@@ -169,7 +180,7 @@ class _SearchBar extends StatelessWidget {
                 ),
                 child: Row(
                   children: [
-                    const Icon(
+                    Icon(
                       Icons.search_rounded,
                       size: 22,
                       color: AppColors.textDim,
@@ -183,7 +194,7 @@ class _SearchBar extends StatelessWidget {
                         style: Txt.body.copyWith(color: AppColors.textDim),
                       ),
                     ),
-                    const Icon(
+                    Icon(
                       Icons.arrow_forward_rounded,
                       size: 19,
                       color: AppColors.textDim,
@@ -201,9 +212,12 @@ class _SearchBar extends StatelessWidget {
 
 class _Banner {
   final String kicker, title, cta;
-  final List<Color> colors;
+  final List<Color> dark, light;
   final String category;
-  const _Banner(this.kicker, this.title, this.cta, this.colors, this.category);
+  const _Banner(this.kicker, this.title, this.cta, this.dark, this.light, this.category);
+
+  /// Deep jewel tones over space, warm logo tones over cream.
+  List<Color> get colors => AppColors.light ? light : dark;
 }
 
 const _banners = [
@@ -212,20 +226,21 @@ const _banners = [
     'Find your next\nfavourite phone',
     'Shop phones',
     [Color(0xFF392D53), Color(0xFF72526D)],
+    [Color(0xFF9C4524), Color(0xFFCC7442)],
     'smartphones',
   ),
   _Banner('NEW SEASON', 'Find your\nsignature scent', 'Explore', [
     Color(0xFF343148),
     Color(0xFF665977),
-  ], 'fragrances'),
+  ], [Color(0xFF74452F), Color(0xFFB27D55)], 'fragrances'),
   _Banner('WORK FROM ANYWHERE', 'Laptops for\nwork and play', 'View laptops', [
     Color(0xFF293A43),
     Color(0xFF4C6C71),
-  ], 'laptops'),
+  ], [Color(0xFF41622A), Color(0xFF7A9A4C)], 'laptops'),
   _Banner('TIME IS LUXURY', 'Make time for\ngreat style', 'Discover', [
     Color(0xFF4C3940),
     Color(0xFF84695A),
-  ], 'mens-watches'),
+  ], [Color(0xFF835A16), Color(0xFFC29338)], 'mens-watches'),
 ];
 
 class _HeroCarousel extends StatefulWidget {
@@ -334,6 +349,7 @@ class _HeroCarouselState extends State<_HeroCarousel> {
                                       fontSize: 21,
                                       height: 1.25,
                                       fontWeight: FontWeight.w700,
+                                      color: Colors.white,
                                     ),
                                   ),
                                   const SizedBox(height: 10),
@@ -361,11 +377,13 @@ class _HeroCarouselState extends State<_HeroCarousel> {
                                           style: const TextStyle(
                                             fontSize: 11,
                                             fontWeight: FontWeight.w700,
+                                            color: Colors.white,
                                           ),
                                         ),
                                         const SizedBox(width: 6),
                                         const Icon(
                                           Icons.arrow_forward_rounded,
+                                          color: Colors.white,
                                           size: 14,
                                         ),
                                       ],
@@ -445,7 +463,7 @@ class _HeroCarouselState extends State<_HeroCarousel> {
             dotHeight: 5,
             dotWidth: 5,
             expansionFactor: 3,
-            activeDotColor: AppColors.violetLight,
+            activeDotColor: AppColors.primaryLight,
             dotColor: AppColors.glassBorder,
           ),
         ),
@@ -500,12 +518,12 @@ class _CategoryStrip extends StatelessWidget {
                               end: Alignment.bottomRight,
                               colors: [
                                 Color.alphaBlend(
-                                  c.color.withValues(alpha: 0.54),
-                                  const Color(0xFF28223A),
+                                  c.color.withValues(alpha: AppColors.light ? 0.9 : 0.54),
+                                  AppColors.light ? Colors.white : const Color(0xFF28223A),
                                 ),
                                 Color.alphaBlend(
-                                  c.color.withValues(alpha: 0.28),
-                                  const Color(0xFF191725),
+                                  c.color.withValues(alpha: AppColors.light ? 0.7 : 0.28),
+                                  AppColors.light ? Colors.white : const Color(0xFF191725),
                                 ),
                               ],
                             ),

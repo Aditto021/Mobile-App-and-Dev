@@ -3,6 +3,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import 'core/config/brand_config.dart';
 import 'core/theme/app_theme.dart';
@@ -16,10 +17,21 @@ class ShopApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Rebuilds when the shopper flips between light (logo) and dark (space).
+    return ValueListenableBuilder<bool>(
+      valueListenable: lightMode,
+      builder: (context, light, _) => AnnotatedRegion<SystemUiOverlayStyle>(
+        value: AppTheme.systemBars,
+        child: _app(),
+      ),
+    );
+  }
+
+  Widget _app() {
     return MaterialApp(
       title: Brand.appName,
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.dark,
+      theme: AppTheme.current,
       scrollBehavior: AppTheme.scrollBehavior,
       // One nebula, one blur group and one fly-to-cart layer shared by
       // every screen, so transitions feel like moving through one space.

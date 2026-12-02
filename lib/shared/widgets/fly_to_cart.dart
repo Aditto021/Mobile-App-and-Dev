@@ -107,9 +107,9 @@ class FlyToCartState extends State<FlyToCart> with TickerProviderStateMixin {
                             height: size,
                             decoration: BoxDecoration(
                               shape: BoxShape.circle,
-                              color: AppColors.void2,
+                              color: AppColors.surfaceHigh,
                               border: Border.all(
-                                color: AppColors.violetLight,
+                                color: AppColors.primaryLight,
                                 width: 2,
                               ),
                               boxShadow: [

@@ -1,6 +1,16 @@
 <!DOCTYPE html>
 <html>
 <head>
+  <script>
+    // Start in the look the shopper picked in the app (light unless they
+    // switched to dark); Flutter keeps the setting as flutter.lightMode.
+    try {
+      if (document.documentElement.classList.contains('dark') ||
+          localStorage.getItem('flutter.lightMode') === 'false') {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {}
+  </script>
   <!--
     If you are serving your web app in a path other than the root, change the
     href value below to reflect the base path you are serving from.
@@ -20,7 +30,7 @@
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="feriWala — premium e-commerce">
-  <meta name="theme-color" content="#090812">
+  <meta name="theme-color" content="#F6EFE4">
   <meta name="color-scheme" content="dark">
 
   <!-- iOS meta tags & icons -->
@@ -38,10 +48,26 @@
   <!-- Dark branded loading screen, so the page never flashes white while
        the app downloads. Removed when Flutter draws its first frame. -->
   <style>
+    :root {
+      --page: #F6EFE4;
+      --glow-1: rgba(217, 115, 63, 0.20);
+      --glow-2: rgba(208, 142, 34, 0.14);
+      --tile-glow: rgba(186, 83, 40, 0.30);
+      --track: rgba(90, 62, 43, 0.12);
+      --bar: linear-gradient(90deg, #ba5328, #d9a441);
+    }
+    :root.dark {
+      --page: #090812;
+      --glow-1: rgba(121, 85, 199, 0.28);
+      --glow-2: rgba(177, 111, 173, 0.14);
+      --tile-glow: rgba(121, 85, 199, 0.55);
+      --track: rgba(221, 214, 254, 0.12);
+      --bar: linear-gradient(90deg, #7955c7, #f3c98b);
+    }
     html, body {
       margin: 0;
       height: 100%;
-      background: #090812;
+      background: var(--page);
     }
     #loader {
       position: fixed;
@@ -52,9 +78,9 @@
       justify-content: center;
       gap: 28px;
       background:
-        radial-gradient(60% 45% at 50% 40%, rgba(121, 85, 199, 0.28), transparent 70%),
-        radial-gradient(40% 30% at 70% 75%, rgba(177, 111, 173, 0.14), transparent 70%),
-        #090812;
+        radial-gradient(60% 45% at 50% 40%, var(--glow-1), transparent 70%),
+        radial-gradient(40% 30% at 70% 75%, var(--glow-2), transparent 70%),
+        var(--page);
       transition: opacity 0.5s ease;
       z-index: 10;
     }
@@ -63,7 +89,7 @@
       width: 96px;
       height: 96px;
       border-radius: 28px;
-      box-shadow: 0 0 60px rgba(121, 85, 199, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08);
+      box-shadow: 0 0 60px var(--tile-glow), 0 0 0 1px rgba(255, 255, 255, 0.08);
       animation: breathe 2.4s ease-in-out infinite;
     }
     #loader .bar {
@@ -71,7 +97,7 @@
       height: 3px;
       border-radius: 3px;
       overflow: hidden;
-      background: rgba(221, 214, 254, 0.12);
+      background: var(--track);
     }
     #loader .bar::after {
       content: "";
@@ -79,7 +105,7 @@
       width: 40%;
       height: 100%;
       border-radius: 3px;
-      background: linear-gradient(90deg, #7955c7, #f3c98b);
+      background: var(--bar);
       animation: slide 1.3s ease-in-out infinite;
     }
     @keyframes breathe {

@@ -99,7 +99,7 @@ class _OrderCard extends StatelessWidget {
     final s = cancelled ? -1 : o.status.index;
     final badge = cancelled
         ? AppColors.rose
-        : (s == 3 ? AppColors.mint : AppColors.violetLight);
+        : (s == 3 ? AppColors.mint : AppColors.primaryLight);
     return Padding(
       padding: const EdgeInsets.only(bottom: 14),
       child: Glass(
@@ -148,7 +148,7 @@ class _OrderCard extends StatelessWidget {
                       width: 54,
                       margin: const EdgeInsets.only(right: 8),
                       decoration: BoxDecoration(
-                        color: Colors.white.withValues(alpha: 0.05),
+                        color: AppColors.veil(0.05),
                         borderRadius: BorderRadius.circular(14),
                       ),
                       child: ProductImage(l.thumbnail, padding: 4),
@@ -174,11 +174,11 @@ class _OrderCard extends StatelessWidget {
                                   gradient: i <= s ? AppColors.brandGradient : null,
                                   color: i <= s
                                       ? null
-                                      : Colors.white.withValues(alpha: 0.06),
+                                      : AppColors.veil(0.06),
                                   boxShadow: i == s
                                       ? [
                                           BoxShadow(
-                                            color: AppColors.magenta.withValues(
+                                            color: AppColors.secondary.withValues(
                                               alpha: 0.7,
                                             ),
                                             blurRadius: 16,
@@ -222,14 +222,14 @@ class _OrderCard extends StatelessWidget {
                           children: [
                             Container(
                               height: 3,
-                              color: Colors.white.withValues(alpha: 0.08),
+                              color: AppColors.veil(0.08),
                             ),
                             AnimatedFractionallySizedBox(
                               duration: const Duration(milliseconds: 700),
                               widthFactor: i < s ? 1 : 0,
                               child: Container(
                                 height: 3,
-                                decoration: const BoxDecoration(
+                                decoration: BoxDecoration(
                                   gradient: AppColors.brandGradient,
                                 ),
                               ),

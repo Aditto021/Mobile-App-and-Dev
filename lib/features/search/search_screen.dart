@@ -120,10 +120,10 @@ class _SearchScreenState extends State<SearchScreen> {
                             border: InputBorder.none,
                             enabledBorder: InputBorder.none,
                             focusedBorder: InputBorder.none,
-                            prefixIcon: const Icon(
+                            prefixIcon: Icon(
                               Icons.search_rounded,
                               size: 20,
-                              color: AppColors.violetLight,
+                              color: AppColors.primaryLight,
                             ),
                             suffixIcon: _c.text.isEmpty
                                 ? null
@@ -237,7 +237,7 @@ class _Suggestions extends StatelessWidget {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(icon, size: 15, color: AppColors.violetLight),
+                    Icon(icon, size: 15, color: AppColors.primaryLight),
                     const SizedBox(width: 7),
                     Text(s, style: const TextStyle(fontSize: 13)),
                   ],
@@ -259,9 +259,9 @@ class _Suggestions extends StatelessWidget {
               const Spacer(),
               TextButton(
                 onPressed: onClear,
-                child: const Text(
+                child: Text(
                   'Clear',
-                  style: TextStyle(color: AppColors.violetLight),
+                  style: TextStyle(color: AppColors.primaryLight),
                 ),
               ),
             ],
@@ -308,7 +308,7 @@ class _Suggestions extends StatelessWidget {
                         radius: 20,
                         tint: c.color,
                         opacity: 0.12,
-                        child: Center(child: Icon(c.icon, color: Colors.white)),
+                        child: Center(child: Icon(c.icon, color: AppColors.fg)),
                       ),
                     ),
                     const SizedBox(height: 6),

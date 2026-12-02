@@ -118,7 +118,7 @@ class _PhoneFrame extends StatelessWidget {
         border: Border.all(color: Colors.white.withValues(alpha: 0.10)),
         boxShadow: [
           BoxShadow(
-            color: AppColors.violet.withValues(alpha: 0.30),
+            color: AppColors.primary.withValues(alpha: 0.30),
             blurRadius: 90,
             spreadRadius: 4,
           ),
@@ -133,7 +133,7 @@ class _PhoneFrame extends StatelessWidget {
         borderRadius: BorderRadius.circular(45),
         child: ColoredBox(
           // A touch darker than the page so the screen reads as glass.
-          color: AppColors.void0.withValues(alpha: 0.45),
+          color: AppColors.bg.withValues(alpha: 0.45),
           child: child,
         ),
       ),
@@ -150,7 +150,7 @@ class _Showcase extends StatelessWidget {
     final productCount = context.select<Shop, int>((s) => s.products.length);
     final reduceMotion = MediaQuery.disableAnimationsOf(context);
     final items = <Widget>[
-      const Row(
+      Row(
         children: [
           BrandMark(size: 52),
           SizedBox(width: 14),
@@ -206,7 +206,7 @@ class _Showcase extends StatelessWidget {
               const TextSpan(text: 'Use '),
               TextSpan(
                 text: Brand.couponCode,
-                style: const TextStyle(
+                style: TextStyle(
                   color: AppColors.champagne,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.2,
@@ -266,10 +266,10 @@ class _Highlight extends StatelessWidget {
             height: 46,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(15),
-              color: AppColors.violet.withValues(alpha: 0.18),
+              color: AppColors.primary.withValues(alpha: 0.18),
               border: Border.all(color: AppColors.glassBorder),
             ),
-            child: Icon(icon, size: 22, color: AppColors.lavender),
+            child: Icon(icon, size: 22, color: AppColors.primaryText),
           ),
           const SizedBox(width: 16),
           Expanded(

@@ -17,34 +17,34 @@ class CategoryInfo {
   const CategoryInfo(this.id, this.name, this.bangla, this.icon, this.color);
 }
 
-const categories = <CategoryInfo>[
+final categories = <CategoryInfo>[
   CategoryInfo(
     'smartphones',
     'Phones',
     'ফোন',
     Iconsax.mobile,
-    AppColors.violetLight,
+    AppColors.primaryLight,
   ),
   CategoryInfo(
     'laptops',
     'Laptops',
     'ল্যাপটপ',
     Iconsax.monitor,
-    AppColors.cyan,
+    AppColors.tertiary,
   ),
   CategoryInfo(
     'mobile-accessories',
     'Gadgets',
     'গ্যাজেট',
     Iconsax.headphone,
-    AppColors.magenta,
+    AppColors.secondary,
   ),
   CategoryInfo(
     'tablets',
     'Tablets',
     'ট্যাবলেট',
     Iconsax.monitor_mobbile,
-    AppColors.indigo,
+    AppColors.tertiaryDeep,
   ),
   CategoryInfo(
     'mens-watches',
@@ -58,7 +58,7 @@ const categories = <CategoryInfo>[
     'Smartwatch',
     'স্মার্টওয়াচ',
     Iconsax.watch_status,
-    AppColors.cyan,
+    AppColors.tertiary,
   ),
   CategoryInfo(
     'fragrances',
@@ -72,7 +72,7 @@ const categories = <CategoryInfo>[
     'Beauty',
     'রূপচর্চা',
     Iconsax.brush,
-    AppColors.magenta,
+    AppColors.secondary,
   ),
   CategoryInfo(
     'skin-care',
@@ -81,7 +81,7 @@ const categories = <CategoryInfo>[
     Iconsax.lovely,
     AppColors.mint,
   ),
-  CategoryInfo('mens-fashion', 'Men', 'পুরুষ', Iconsax.man, AppColors.cyan),
+  CategoryInfo('mens-fashion', 'Men', 'পুরুষ', Iconsax.man, AppColors.tertiary),
   CategoryInfo(
     'womens-fashion',
     'Women',
@@ -94,7 +94,7 @@ const categories = <CategoryInfo>[
     'Bags',
     'ব্যাগ',
     Iconsax.bag_2,
-    AppColors.violetLight,
+    AppColors.primaryLight,
   ),
   CategoryInfo(
     'womens-jewellery',
@@ -103,7 +103,7 @@ const categories = <CategoryInfo>[
     Iconsax.crown,
     AppColors.gold,
   ),
-  CategoryInfo('mens-shoes', 'Shoes', 'জুতা', Iconsax.ruler, AppColors.indigo),
+  CategoryInfo('mens-shoes', 'Shoes', 'জুতা', Iconsax.ruler, AppColors.tertiaryDeep),
 ];
 
 CategoryInfo categoryOf(String id) =>

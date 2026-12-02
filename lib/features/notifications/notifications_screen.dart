@@ -22,7 +22,7 @@ class NotificationsScreen extends StatelessWidget {
     final items = [
       (
         Iconsax.flash,
-        AppColors.magenta,
+        AppColors.secondary,
         'Flash Sale is live ⚡',
         'Up to 25% off phones & gadgets — ends soon.',
         '2m',
@@ -36,7 +36,7 @@ class NotificationsScreen extends StatelessWidget {
       ),
       (
         Iconsax.truck_fast,
-        AppColors.cyan,
+        AppColors.tertiary,
         'Free delivery weekend',
         'Free delivery on orders over ${taka(Brand.freeDeliveryOver)}.',
         '1d',

@@ -79,14 +79,14 @@ flutter_launcher_icons:
   web:
     generate: true
     image_path: assets/brand/icon.png
-    background_color: "#0B0518"
-    theme_color: "#090812"
+    background_color: "#F6EFE4"
+    theme_color: "#F6EFE4"
 
 flutter_native_splash:
-  color: "#0B0518"
+  color: "#F6EFE4"
   image: assets/brand/splash.png
   android_12:
-    color: "#0B0518"
+    color: "#F6EFE4"
     image: assets/brand/splash.png
     icon_background_color: "#F9F5F0"
   web: false

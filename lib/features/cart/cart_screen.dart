@@ -100,7 +100,7 @@ class _FreeDeliveryBar extends StatelessWidget {
           children: [
             Row(
               children: [
-                const Icon(Iconsax.truck_fast, size: 18, color: AppColors.cyan),
+                Icon(Iconsax.truck_fast, size: 18, color: AppColors.tertiary),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
@@ -120,8 +120,8 @@ class _FreeDeliveryBar extends StatelessWidget {
                 builder: (_, v, _) => LinearProgressIndicator(
                   value: v,
                   minHeight: 6,
-                  backgroundColor: Colors.white.withValues(alpha: 0.08),
-                  valueColor: const AlwaysStoppedAnimation(AppColors.cyan),
+                  backgroundColor: AppColors.veil(0.08),
+                  valueColor: AlwaysStoppedAnimation(AppColors.tertiary),
                 ),
               ),
             ),
@@ -155,7 +155,7 @@ class _CartTile extends StatelessWidget {
                 content: Text('Removed ${p.title}'),
                 action: SnackBarAction(
                   label: 'UNDO',
-                  textColor: AppColors.violetLight,
+                  textColor: AppColors.primaryLight,
                   onPressed: () => shop.addToCart(p, c.qty),
                 ),
               ),
@@ -261,7 +261,7 @@ class _CouponFieldState extends State<_CouponField> {
         padding: const EdgeInsets.all(14),
         child: Row(
           children: [
-            const Icon(Iconsax.ticket_discount, color: AppColors.mint),
+            Icon(Iconsax.ticket_discount, color: AppColors.mint),
             const SizedBox(width: 10),
             Expanded(
               child: Text(

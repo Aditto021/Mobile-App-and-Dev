@@ -63,7 +63,7 @@ class Glass extends StatelessWidget {
       panel = DecoratedBox(
         decoration: BoxDecoration(
           borderRadius: br,
-          color: AppColors.void1.withValues(alpha: backing),
+          color: AppColors.surface.withValues(alpha: backing),
         ),
         child: panel,
       );
@@ -111,7 +111,7 @@ class GlassTile extends StatelessWidget {
               border: Border.all(color: Colors.white.withValues(alpha: 0.22)),
               boxShadow: [
                 BoxShadow(
-                  color: AppColors.violet.withValues(alpha: 0.22),
+                  color: AppColors.primary.withValues(alpha: 0.22),
                   blurRadius: 22,
                   offset: const Offset(0, 8),
                 ),
@@ -140,11 +140,11 @@ BoxDecoration glassDecoration(
       colors: [
         Color.alphaBlend(
           base.withValues(alpha: opacity * 0.65),
-          AppColors.void1,
+          AppColors.surface,
         ),
         Color.alphaBlend(
           base.withValues(alpha: opacity * 0.3),
-          AppColors.void1,
+          AppColors.surface,
         ),
       ],
     ),
@@ -154,12 +154,22 @@ BoxDecoration glassDecoration(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
               colors: [
-                Colors.white.withValues(alpha: 0.14),
-                AppColors.violetLight.withValues(alpha: 0.08),
+                AppColors.rim,
+                AppColors.primaryLight.withValues(alpha: 0.08),
                 AppColors.champagne.withValues(alpha: 0.10),
               ],
             ),
           )
+        : null,
+    // Over the cream page, cards lift off with a soft warm shadow.
+    boxShadow: AppColors.light
+        ? const [
+            BoxShadow(
+              color: Color(0x145A3E2B),
+              blurRadius: 18,
+              offset: Offset(0, 6),
+            ),
+          ]
         : null,
   );
 }
@@ -338,7 +348,7 @@ class CountBadge extends StatelessWidget {
       decoration: BoxDecoration(
         gradient: AppColors.brandGradient,
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: AppColors.void1, width: 1.6),
+        border: Border.all(color: AppColors.surface, width: 1.6),
         boxShadow: [
           BoxShadow(color: Colors.black.withValues(alpha: 0.15), blurRadius: 6),
         ],
@@ -364,7 +374,7 @@ class GlowButton extends StatelessWidget {
   final VoidCallback? onTap;
   final double height;
   final bool expanded;
-  final Gradient gradient;
+  final Gradient? gradient;
   final bool shine;
   const GlowButton({
     super.key,
@@ -373,12 +383,13 @@ class GlowButton extends StatelessWidget {
     this.onTap,
     this.height = 56,
     this.expanded = true,
-    this.gradient = AppColors.brandGradient,
+    this.gradient,
     this.shine = false,
   });
 
   @override
   Widget build(BuildContext context) {
+    final gradient = this.gradient ?? AppColors.brandGradient;
     final radius = BorderRadius.circular(height / 2);
     // The pill itself (gradient + label). The sweep is applied to this
     // only, so it never paints over the glow outside the rounded shape.
@@ -456,16 +467,17 @@ class GlowButton extends StatelessWidget {
 class GradientText extends StatelessWidget {
   final String text;
   final TextStyle style;
-  final Gradient gradient;
+  final Gradient? gradient;
   const GradientText(
     this.text, {
     super.key,
     required this.style,
-    this.gradient = AppColors.textGradient,
+    this.gradient,
   });
 
   @override
   Widget build(BuildContext context) {
+    final gradient = this.gradient ?? AppColors.textGradient;
     return ShaderMask(
       blendMode: BlendMode.srcIn,
       shaderCallback: (r) =>
@@ -512,7 +524,7 @@ class SectionHeader extends StatelessWidget {
                         borderRadius: BorderRadius.circular(3),
                         boxShadow: [
                           BoxShadow(
-                            color: AppColors.magenta.withValues(alpha: 0.38),
+                            color: AppColors.secondary.withValues(alpha: 0.38),
                             blurRadius: 9,
                           ),
                         ],
@@ -554,7 +566,7 @@ class SectionHeader extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: 2),
-                    const Icon(
+                    Icon(
                       Icons.chevron_right_rounded,
                       size: 18,
                       color: AppColors.champagne,

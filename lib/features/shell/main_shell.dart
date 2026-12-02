@@ -189,21 +189,21 @@ class _NavBar extends StatelessWidget {
                           begin: Alignment.topCenter,
                           end: Alignment.bottomCenter,
                           colors: [
-                            AppColors.violet.withValues(alpha: 0.44),
-                            AppColors.indigo.withValues(alpha: 0.34),
-                            AppColors.cyan.withValues(alpha: 0.20),
+                            AppColors.primary.withValues(alpha: 0.44),
+                            AppColors.tertiaryDeep.withValues(alpha: 0.34),
+                            AppColors.tertiary.withValues(alpha: 0.20),
                           ],
                         ),
                         border: Border.all(
-                          color: Colors.white.withValues(alpha: 0.22),
+                          color: AppColors.veil(0.22),
                         ),
                         boxShadow: [
                           BoxShadow(
-                            color: AppColors.violet.withValues(alpha: 0.34),
+                            color: AppColors.primary.withValues(alpha: 0.34),
                             blurRadius: 18,
                           ),
                           BoxShadow(
-                            color: AppColors.cyan.withValues(alpha: 0.10),
+                            color: AppColors.tertiary.withValues(alpha: 0.10),
                             blurRadius: 22,
                             offset: const Offset(5, 0),
                           ),
@@ -273,7 +273,7 @@ class _NavIcon extends StatelessWidget {
           child: Icon(
             icon,
             size: 23,
-            color: active ? Colors.white : AppColors.textDim,
+            color: active ? AppColors.fg : AppColors.textDim,
           ),
         ),
         if (badge > 0)

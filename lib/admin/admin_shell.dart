@@ -117,7 +117,7 @@ class _AdminShellState extends State<AdminShell> {
               children: [
                 NavigationRail(
                   extended: extended,
-                  backgroundColor: AppColors.void1,
+                  backgroundColor: AppColors.surface,
                   selectedIndex: page.index,
                   onDestinationSelected: (i) => go(AdminPage.values[i]),
                   leading: _Brand(showName: extended),
@@ -148,12 +148,12 @@ class _AdminShellState extends State<AdminShell> {
 
         return Scaffold(
           appBar: AppBar(
-            backgroundColor: AppColors.void1,
+            backgroundColor: AppColors.surface,
             title: Text(page.label),
             actions: [signOut],
           ),
           drawer: NavigationDrawer(
-            backgroundColor: AppColors.void1,
+            backgroundColor: AppColors.surface,
             selectedIndex: page.index,
             onDestinationSelected: (i) {
               Navigator.pop(context);
@@ -196,7 +196,7 @@ class _Brand extends StatelessWidget {
             width: 36,
             height: 36,
             errorBuilder: (_, _, _) =>
-                const Icon(Icons.storefront, color: AppColors.violetLight),
+                Icon(Icons.storefront, color: AppColors.primaryLight),
           ),
         ),
         if (showName) ...[

@@ -1,58 +1,138 @@
-/// MODULE: App theme — Design tokens: colour palette, Poppins/Hind Siliguri
-/// text styles, the dark Material theme and the 3D page transition.
+/// MODULE: App theme — Design tokens for the two looks, light (the logo's
+/// cream paper, terracotta, mustard and leaf green; the default) and dark
+/// (violet deep space), plus Poppins/Hind Siliguri text styles, the Material
+/// theme and the 3D page transition.
 ///
-/// Contains: AppColors, AppTheme, _SwipeEverywhere, _NebulaTransitions, Txt.
+/// Contains: lightMode, applyLightMode, AppColors, AppTheme,
+/// _SwipeEverywhere, _NebulaTransitions, Txt.
 library;
 
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-/// Colour palette — "violet space glass".
+/// Which look the app uses: true = light (logo colours, the default),
+/// false = dark (deep space). Saved with the shopper's settings by [Shop];
+/// change it with [applyLightMode] so every screen repaints at once.
+final ValueNotifier<bool> lightMode = ValueNotifier(true);
+
+/// Switches the look and rebuilds the whole app in the new colours.
+///
+/// [AppColors] are read while widgets build and paint, and many widgets
+/// are `const` (Flutter skips rebuilding those), so after the switch every
+/// element is marked to rebuild and every render object to repaint.
+void applyLightMode(bool on) {
+  if (lightMode.value == on) return;
+  lightMode.value = on;
+  final root = WidgetsBinding.instance.rootElement;
+  if (root == null) return;
+  void refresh(Element e) {
+    e.markNeedsBuild();
+    if (e is RenderObjectElement) e.renderObject.markNeedsPaint();
+    e.visitChildren(refresh);
+  }
+
+  root.visitChildren(refresh);
+}
+
+/// Colour palette. Every colour has a light value (from the logo) and a
+/// dark value (the original deep-space palette).
 class AppColors {
-  static const void0 = Color(0xFF090812);
-  static const void1 = Color(0xFF100F1C);
-  static const void2 = Color(0xFF1B192B);
+  static bool get light => lightMode.value;
+  static Color _pick(int light, int dark) => Color(AppColors.light ? light : dark);
 
-  static const violet = Color(0xFF7955C7);
-  static const violetLight = Color(0xFFA78BFA);
-  static const lavender = Color(0xFFDDD6FE);
-  static const magenta = Color(0xFFB16FAD);
-  static const indigo = Color(0xFF4F46E5);
-  static const cyan = Color(0xFF22D3EE);
-  static const champagne = Color(0xFFF3C98B);
-  static const coral = Color(0xFFFF7A75);
-  static const gold = Color(0xFFFBBF24);
-  static const rose = Color(0xFFFB7185);
-  static const mint = Color(0xFF34D399);
+  // Surfaces: page background, cards, raised panels (dialogs, menus).
+  static Color get bg => _pick(0xFFF6EFE4, 0xFF090812);
+  static Color get surface => _pick(0xFFFFFCF7, 0xFF100F1C);
+  static Color get surfaceHigh => _pick(0xFFFFFFFF, 0xFF1B192B);
 
-  static const text = Color(0xFFF5F3FF);
-  static const textDim = Color(0xFFCDD0DD);
-  static const textFaint = Color(0xFFA9AFC2);
+  /// Main brand colour: terracotta (the vendor's dhoti) / violet.
+  static Color get primary => _pick(0xFFBA5328, 0xFF7955C7);
+  static Color get primaryLight => _pick(0xFFD9733F, 0xFFA78BFA);
 
-  static Color glassFill = Colors.white.withValues(alpha: 0.055);
-  static Color glassFillStrong = Colors.white.withValues(alpha: 0.10);
-  static Color glassBorder = const Color(0xFFB6C5FF).withValues(alpha: 0.17);
+  /// Accent colour for links and highlighted text on the page background.
+  static Color get primaryText => _pick(0xFF94401C, 0xFFDDD6FE);
 
-  static const brandGradient = LinearGradient(
+  /// Second accent: mustard (the basket and the sun) / magenta.
+  static Color get secondary => _pick(0xFFD08E22, 0xFFB16FAD);
+
+  /// Third accent: leaf green / cyan, and a deeper shade of it.
+  static Color get tertiary => _pick(0xFF5F8A36, 0xFF22D3EE);
+  static Color get tertiaryDeep => _pick(0xFF41622A, 0xFF4F46E5);
+
+  static Color get champagne => _pick(0xFFD9A441, 0xFFF3C98B);
+  static Color get coral => _pick(0xFFD2553F, 0xFFFF7A75);
+  static Color get gold => _pick(0xFFE0A526, 0xFFFBBF24);
+  static Color get rose => _pick(0xFFC6424F, 0xFFFB7185);
+  static Color get mint => _pick(0xFF2F8A4A, 0xFF34D399);
+
+  // Text: the logo's dark green-black ink / near-white.
+  static Color get text => _pick(0xFF1F2A24, 0xFFF5F3FF);
+  static Color get textDim => _pick(0xFF4A544D, 0xFFCDD0DD);
+  static Color get textFaint => _pick(0xFF6A7067, 0xFFA9AFC2);
+
+  /// Icons and text drawn straight on a neutral or lightly tinted surface.
+  static Color get fg => _pick(0xFF1F2A24, 0xFFFFFFFF);
+
+  /// A neutral wash for track fills, dividers and soft borders: dark ink
+  /// over the cream page, white over deep space.
+  static Color veil(double alpha) => light
+      ? const Color(0xFF5A3E2B).withValues(alpha: alpha * 0.75)
+      : Colors.white.withValues(alpha: alpha);
+
+  /// A recessed well (segmented controls and the like).
+  static Color get sunken => light
+      ? const Color(0xFF5A3E2B).withValues(alpha: 0.07)
+      : Colors.black.withValues(alpha: 0.25);
+
+  /// Soft tint for frosted panels (bottom bar, sheets).
+  static Color get tintSoft => _pick(0xFFF2C9A8, 0xFFC4B5FD);
+
+  static Color get glassFill => light
+      ? Colors.white.withValues(alpha: 0.85)
+      : Colors.white.withValues(alpha: 0.055);
+  static Color get glassFillStrong => light
+      ? Colors.white
+      : Colors.white.withValues(alpha: 0.10);
+  static Color get glassBorder => light
+      ? const Color(0xFF8A6A50).withValues(alpha: 0.22)
+      : const Color(0xFFB6C5FF).withValues(alpha: 0.17);
+
+  /// Light catching the top edge of a card.
+  static Color get rim => light
+      ? const Color(0xFF8A6A50).withValues(alpha: 0.16)
+      : Colors.white.withValues(alpha: 0.14);
+
+  static LinearGradient get brandGradient => LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [Color(0xFF7052B6), Color(0xFF9670C7)],
+    colors: light
+        ? const [Color(0xFFB24E24), Color(0xFFD9733F)]
+        : const [Color(0xFF7052B6), Color(0xFF9670C7)],
   );
 
-  static const auroraGradient = LinearGradient(
+  static LinearGradient get auroraGradient => LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [
-      Color(0xFF5663E9),
-      Color(0xFF8B56E8),
-      Color(0xFFD65CAB),
-      Color(0xFFF3C98B),
-    ],
+    colors: light
+        ? const [
+            Color(0xFFB24E24),
+            Color(0xFFD9733F),
+            Color(0xFFE0A526),
+            Color(0xFF7FA04A),
+          ]
+        : const [
+            Color(0xFF5663E9),
+            Color(0xFF8B56E8),
+            Color(0xFFD65CAB),
+            Color(0xFFF3C98B),
+          ],
   );
 
-  static const textGradient = LinearGradient(
-    colors: [Color(0xFFFFF7E9), Color(0xFFDDD6FE)],
+  static LinearGradient get textGradient => LinearGradient(
+    colors: light
+        ? const [Color(0xFF1F2A24), Color(0xFF8A3B19)]
+        : const [Color(0xFFFFF7E9), Color(0xFFDDD6FE)],
   );
 }
 
@@ -63,6 +143,19 @@ class AppTheme {
   /// Lets swipeable views (carousels, galleries, shelves) be dragged with a
   /// mouse too, so the web version swipes like the phone app.
   static const scrollBehavior = _SwipeEverywhere();
+
+  /// Status and navigation bar icons that stay readable on either look.
+  static SystemUiOverlayStyle get systemBars => SystemUiOverlayStyle(
+    statusBarColor: Colors.transparent,
+    statusBarIconBrightness: AppColors.light
+        ? Brightness.dark
+        : Brightness.light,
+    statusBarBrightness: AppColors.light ? Brightness.light : Brightness.dark,
+    systemNavigationBarColor: Colors.transparent,
+    systemNavigationBarIconBrightness: AppColors.light
+        ? Brightness.dark
+        : Brightness.light,
+  );
 
   /// The "push back" half of the 3D page transition: while a new screen
   /// opens on top, this one sinks back and fades. Every route uses it, even
@@ -82,7 +175,7 @@ class AppTheme {
       reverseCurve: Curves.easeInCubic,
     );
     return FadeTransition(
-      // Screens are transparent over the nebula, so the one underneath
+      // Screens are transparent over the background, so the one underneath
       // fades as it recedes instead of showing through.
       opacity: Tween<double>(begin: 1, end: 0.12).animate(back),
       child: AnimatedBuilder(
@@ -98,17 +191,27 @@ class AppTheme {
     );
   }
 
-  static ThemeData get dark {
-    const scheme = ColorScheme.dark(
-      primary: AppColors.violet,
-      secondary: AppColors.magenta,
-      surface: AppColors.void1,
-      onSurface: AppColors.text,
-      onPrimary: Colors.white,
-    );
+  /// The Material theme for the current look ([lightMode]).
+  static ThemeData get current {
+    final light = AppColors.light;
+    final scheme = light
+        ? ColorScheme.light(
+            primary: AppColors.primary,
+            secondary: AppColors.secondary,
+            surface: AppColors.surface,
+            onSurface: AppColors.text,
+            onPrimary: Colors.white,
+          )
+        : ColorScheme.dark(
+            primary: AppColors.primary,
+            secondary: AppColors.secondary,
+            surface: AppColors.surface,
+            onSurface: AppColors.text,
+            onPrimary: Colors.white,
+          );
     final base = ThemeData(
       useMaterial3: true,
-      brightness: Brightness.dark,
+      brightness: light ? Brightness.light : Brightness.dark,
       colorScheme: scheme,
       fontFamily: fontFamily,
       fontFamilyFallback: fallback,
@@ -119,7 +222,7 @@ class AppTheme {
     );
     return base.copyWith(
       dialogTheme: DialogThemeData(
-        backgroundColor: AppColors.void2,
+        backgroundColor: AppColors.surfaceHigh,
         surfaceTintColor: Colors.transparent,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(28),
@@ -134,7 +237,7 @@ class AppTheme {
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
           minimumSize: const Size(48, 48),
-          backgroundColor: AppColors.violet,
+          backgroundColor: AppColors.primary,
           foregroundColor: Colors.white,
           textStyle: const TextStyle(
             fontFamily: fontFamily,
@@ -147,29 +250,40 @@ class AppTheme {
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
-          foregroundColor: AppColors.lavender,
+          foregroundColor: AppColors.primaryText,
           minimumSize: const Size(44, 44),
         ),
       ),
-      progressIndicatorTheme: const ProgressIndicatorThemeData(
-        color: AppColors.lavender,
+      progressIndicatorTheme: ProgressIndicatorThemeData(
+        color: AppColors.primaryText,
+      ),
+      switchTheme: !light
+          ? null
+          : SwitchThemeData(
+        trackColor: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.selected)
+              ? AppColors.primary
+              : AppColors.veil(0.12),
+        ),
       ),
       textTheme: base.textTheme.apply(
         bodyColor: AppColors.text,
         displayColor: AppColors.text,
         fontFamily: fontFamily,
       ),
-      appBarTheme: const AppBarTheme(
+      iconTheme: IconThemeData(color: AppColors.text),
+      appBarTheme: AppBarTheme(
         backgroundColor: Colors.transparent,
+        foregroundColor: AppColors.text,
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: false,
-        systemOverlayStyle: SystemUiOverlayStyle.light,
+        systemOverlayStyle: systemBars,
       ),
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
-        backgroundColor: AppColors.void2.withValues(alpha: 0.95),
-        contentTextStyle: const TextStyle(
+        backgroundColor: AppColors.surfaceHigh.withValues(alpha: 0.97),
+        contentTextStyle: TextStyle(
           color: AppColors.text,
           fontFamily: fontFamily,
         ),
@@ -196,10 +310,7 @@ class AppTheme {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(18),
-          borderSide: const BorderSide(
-            color: AppColors.violetLight,
-            width: 1.4,
-          ),
+          borderSide: BorderSide(color: AppColors.primaryLight, width: 1.4),
         ),
       ),
       bottomSheetTheme: const BottomSheetThemeData(
@@ -231,8 +342,8 @@ class _SwipeEverywhere extends MaterialScrollBehavior {
   };
 }
 
-/// 3D depth transition: the new screen swings forward out of the nebula
-/// while the old one recedes behind it. Respects reduced motion.
+/// 3D depth transition: the new screen swings forward out of the
+/// background while the old one recedes behind it. Respects reduced motion.
 class _NebulaTransitions extends PageTransitionsBuilder {
   const _NebulaTransitions();
 

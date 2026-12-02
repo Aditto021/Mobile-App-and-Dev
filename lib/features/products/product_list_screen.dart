@@ -141,7 +141,7 @@ class SortChips extends StatelessWidget {
                     gradient: m == value ? AppColors.brandGradient : null,
                     color: m == value
                         ? null
-                        : Colors.white.withValues(alpha: 0.06),
+                        : AppColors.veil(0.06),
                     borderRadius: BorderRadius.circular(16),
                     border: Border.all(
                       color: m == value
@@ -151,7 +151,7 @@ class SortChips extends StatelessWidget {
                     boxShadow: m == value
                         ? [
                             BoxShadow(
-                              color: AppColors.violet.withValues(alpha: 0.5),
+                              color: AppColors.primary.withValues(alpha: 0.5),
                               blurRadius: 12,
                             ),
                           ]

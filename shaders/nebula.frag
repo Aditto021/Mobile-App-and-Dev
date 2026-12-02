@@ -3,11 +3,12 @@
 
 precision highp float;
 
-// Deep-space background used behind every screen. Two passes:
-//   uMode 0: the nebula (opaque). Soft clouds with no hard edges, so the
-//            app renders it into a small image and scales it up: cheap
+// The background behind every screen. Three passes:
+//   uMode 0: dark theme nebula (opaque). Soft clouds with no hard edges, so
+//            the app renders it into a small image and scales it up: cheap
 //            enough to animate on 120 Hz phones.
-//   uMode 1: a crisp three-depth starfield (transparent), baked once.
+//   uMode 1: dark theme starfield (transparent, crisp), baked once.
+//   uMode 2: light theme sunrise haze (opaque), drawn like the nebula.
 uniform vec2 uSize;
 uniform float uTime;
 uniform vec2 uOffset; // unused by the app (parallax is applied when drawing)
@@ -72,6 +73,33 @@ void main() {
     vec3 tint = mix(vec3(0.78, 0.86, 1.0), vec3(1.0, 0.84, 0.94), hue);
     float a = clamp(s * 0.85, 0.0, 1.0);
     fragColor = vec4(tint * a, a);
+    return;
+  }
+
+  if (uMode > 1.5) {
+    // Light theme: warm paper with a slow sunrise haze in the logo's
+    // colours (peach, mustard, a little leaf green). Low contrast so the
+    // shop stays easy to read.
+    float tw = uTime * 0.025;
+    vec3 paper = mix(vec3(0.984, 0.965, 0.937), vec3(0.957, 0.922, 0.867), p.y);
+    vec2 qw = uv * 1.25;
+    vec2 ww = vec2(fbm(qw + vec2(tw, -tw * 0.5)), fbm(qw + vec2(4.1, 2.3) - tw));
+    float nw = fbm(qw + 2.2 * ww);
+    vec3 peach = vec3(0.973, 0.812, 0.667);
+    vec3 mustard = vec3(0.949, 0.800, 0.520);
+    vec3 leaf = vec3(0.800, 0.851, 0.690);
+    vec3 haze = mix(peach, mustard, smoothstep(0.35, 0.75, ww.x));
+    haze = mix(haze, leaf, smoothstep(0.55, 0.90, ww.y * nw * 1.6) * 0.6);
+    vec3 cw = mix(paper, haze, smoothstep(0.35, 0.85, nw) * 0.30 * uIntensity);
+    // A soft sun glow at the top right, breathing slowly like the logo's sun.
+    float asp = uSize.x / uSize.y;
+    vec2 pw = vec2(p.x * asp, p.y);
+    float breathe = 0.88 + 0.12 * sin(uTime * 0.4);
+    cw = mix(cw, vec3(1.0, 0.862, 0.620),
+             smoothstep(0.70, 0.0, length(pw - vec2(0.84 * asp, 0.06))) * 0.38 * breathe);
+    // Cooler leaf-green light at the bottom left.
+    cw = mix(cw, leaf, smoothstep(0.65, 0.0, length(pw - vec2(0.08 * asp, 0.98))) * 0.22);
+    fragColor = vec4(cw, 1.0);
     return;
   }
 

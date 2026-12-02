@@ -242,10 +242,10 @@ class _AuthScreenState extends State<AuthScreen> {
                                 alignment: Alignment.centerRight,
                                 child: TextButton(
                                   onPressed: () {},
-                                  child: const Text(
+                                  child: Text(
                                     'Forgot password?',
                                     style: TextStyle(
-                                      color: AppColors.violetLight,
+                                      color: AppColors.primaryLight,
                                       fontSize: 12.5,
                                     ),
                                   ),
@@ -258,7 +258,7 @@ class _AuthScreenState extends State<AuthScreen> {
                                 padding: const EdgeInsets.only(bottom: 12),
                                 child: Row(
                                   children: [
-                                    const Icon(
+                                    Icon(
                                       Iconsax.warning_2,
                                       size: 16,
                                       color: AppColors.rose,
@@ -278,7 +278,7 @@ class _AuthScreenState extends State<AuthScreen> {
                             AnimatedSwitcher(
                               duration: const Duration(milliseconds: 300),
                               child: _loading
-                                  ? const SizedBox(
+                                  ? SizedBox(
                                       height: 56,
                                       child: Center(
                                         child: SizedBox(
@@ -286,7 +286,7 @@ class _AuthScreenState extends State<AuthScreen> {
                                           height: 28,
                                           child: CircularProgressIndicator(
                                             strokeWidth: 3,
-                                            color: AppColors.violetLight,
+                                            color: AppColors.primaryLight,
                                           ),
                                         ),
                                       ),
@@ -373,12 +373,12 @@ class _StrengthMeter extends StatelessWidget {
     'Strong',
     'Very strong',
   ];
-  static const _colors = [
+  static final _colors = [
     Colors.transparent,
     AppColors.rose,
     Color(0xFFFB923C),
     AppColors.gold,
-    AppColors.violetLight,
+    AppColors.primaryLight,
     AppColors.mint,
   ];
 
@@ -399,7 +399,7 @@ class _StrengthMeter extends StatelessWidget {
                   borderRadius: BorderRadius.circular(2),
                   color: i <= score
                       ? _colors[score]
-                      : Colors.white.withValues(alpha: 0.1),
+                      : AppColors.veil(0.1),
                   boxShadow: i <= score
                       ? [
                           BoxShadow(
@@ -436,7 +436,7 @@ class _Toggle extends StatelessWidget {
       height: 48,
       padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
-        color: Colors.black.withValues(alpha: 0.25),
+        color: AppColors.sunken,
         borderRadius: BorderRadius.circular(24),
         border: Border.all(color: AppColors.glassBorder),
       ),
@@ -454,7 +454,7 @@ class _Toggle extends StatelessWidget {
                   borderRadius: BorderRadius.circular(20),
                   boxShadow: [
                     BoxShadow(
-                      color: AppColors.violet.withValues(alpha: 0.6),
+                      color: AppColors.primary.withValues(alpha: 0.6),
                       blurRadius: 14,
                     ),
                   ],
