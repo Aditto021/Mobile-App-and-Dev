@@ -281,7 +281,7 @@ class _SpaceBackgroundState extends State<SpaceBackground>
     final art = Canvas(artRec)..scale(density);
     art.saveLayer(
       Offset.zero & size,
-      Paint()..color = Color.fromRGBO(0, 0, 0, AppColors.light ? 0.30 : 0.14),
+      Paint()..color = Color.fromRGBO(0, 0, 0, AppColors.light ? 0.20 : 0.14),
     );
     _RickshawArtPainter(light: AppColors.light).paint(art, size);
     art.restore();
@@ -363,7 +363,7 @@ class _SpaceBackgroundState extends State<SpaceBackground>
           Positioned.fill(
             child: IgnorePointer(
               child: Opacity(
-                opacity: AppColors.light ? 0.30 : 0.14,
+                opacity: AppColors.light ? 0.20 : 0.14,
                 child: CustomPaint(
                   painter: _RickshawArtPainter(light: AppColors.light),
                 ),
@@ -575,7 +575,7 @@ class _SpacePainter extends CustomPainter {
   static const _starColor = Color(0xFFEDE9FE);
 
   /// Mote colours for the light theme: mustard and terracotta.
-  static const _moteColors = [Color(0xFFC98E2A), Color(0xFFBA5328)];
+  static const _moteColors = [Color(0xFFD9A441), Color(0xFFE0B25A)];
 
   /// Keeps the catalogue dominant: the scene is atmosphere, not decoration.
   static LinearGradient get veil => AppColors.light ? _lightVeil : _darkVeil;
@@ -634,10 +634,10 @@ class _SpacePainter extends CustomPainter {
         final x = s.at.dx + 0.012 * math.sin(t * 0.35 * s.speed + s.phase);
         final c = Offset(x * size.width, y * size.height + dy);
         final color = _moteColors[i % 2];
-        dot.color = color.withValues(alpha: 0.05 + 0.07 * wave);
-        canvas.drawCircle(c, s.size * 4.2, dot);
-        dot.color = color.withValues(alpha: 0.22 + 0.30 * wave);
-        canvas.drawCircle(c, s.size * 1.1, dot);
+        dot.color = color.withValues(alpha: 0.03 + 0.04 * wave);
+        canvas.drawCircle(c, s.size * 3.6, dot);
+        dot.color = color.withValues(alpha: 0.12 + 0.18 * wave);
+        canvas.drawCircle(c, s.size * 0.9, dot);
       }
     } else {
       layer(stars, 0.30);

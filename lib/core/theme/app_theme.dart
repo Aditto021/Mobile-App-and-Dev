@@ -11,10 +11,11 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-/// Which look the app uses: true = light (logo colours, the default),
-/// false = dark (deep space). Saved with the shopper's settings by [Shop];
-/// change it with [applyLightMode] so every screen repaints at once.
-final ValueNotifier<bool> lightMode = ValueNotifier(true);
+/// Which look the app uses: false = dark (deep space), true = light (the
+/// logo colours). The app always opens in the space look; the Dark mode
+/// switch in Account settings changes it until the app is closed. Change it
+/// with [applyLightMode] so every screen repaints at once.
+final ValueNotifier<bool> lightMode = ValueNotifier(false);
 
 /// Switches the look and rebuilds the whole app in the new colours.
 ///
@@ -48,19 +49,19 @@ class AppColors {
 
   /// Main brand colour: terracotta (the vendor's dhoti) / violet.
   static Color get primary => _pick(0xFFBA5328, 0xFF7955C7);
-  static Color get primaryLight => _pick(0xFFD9733F, 0xFFA78BFA);
+  static Color get primaryLight => _pick(0xFFC25A2A, 0xFFA78BFA);
 
   /// Accent colour for links and highlighted text on the page background.
   static Color get primaryText => _pick(0xFF94401C, 0xFFDDD6FE);
 
   /// Second accent: mustard (the basket and the sun) / magenta.
-  static Color get secondary => _pick(0xFFD08E22, 0xFFB16FAD);
+  static Color get secondary => _pick(0xFFB87514, 0xFFB16FAD);
 
   /// Third accent: leaf green / cyan, and a deeper shade of it.
   static Color get tertiary => _pick(0xFF5F8A36, 0xFF22D3EE);
   static Color get tertiaryDeep => _pick(0xFF41622A, 0xFF4F46E5);
 
-  static Color get champagne => _pick(0xFFD9A441, 0xFFF3C98B);
+  static Color get champagne => _pick(0xFF946512, 0xFFF3C98B);
   static Color get coral => _pick(0xFFD2553F, 0xFFFF7A75);
   static Color get gold => _pick(0xFFE0A526, 0xFFFBBF24);
   static Color get rose => _pick(0xFFC6424F, 0xFFFB7185);

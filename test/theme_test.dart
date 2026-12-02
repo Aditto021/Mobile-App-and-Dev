@@ -16,13 +16,13 @@ class _Probe extends StatelessWidget {
 }
 
 void main() {
-  tearDown(() => lightMode.value = true);
+  tearDown(() => lightMode.value = false);
 
-  test('light (logo colours) is the default and differs from dark', () {
-    expect(lightMode.value, isTrue);
-    final light = (AppColors.bg, AppColors.primary, AppColors.text);
-    lightMode.value = false;
+  test('dark (space) is the default and differs from light', () {
+    expect(lightMode.value, isFalse);
     final dark = (AppColors.bg, AppColors.primary, AppColors.text);
+    lightMode.value = true;
+    final light = (AppColors.bg, AppColors.primary, AppColors.text);
     expect(light, isNot(dark));
     // Dark keeps the original deep-space palette.
     expect(dark.$1, const Color(0xFF090812));
@@ -42,27 +42,24 @@ void main() {
     ));
     Color shown() =>
         tester.widget<ColoredBox>(find.byType(ColoredBox)).color;
-    expect(shown(), const Color(0xFFF6EFE4));
-    applyLightMode(false);
-    await tester.pump();
     expect(shown(), const Color(0xFF090812));
     applyLightMode(true);
     await tester.pump();
     expect(shown(), const Color(0xFFF6EFE4));
+    applyLightMode(false);
+    await tester.pump();
+    expect(shown(), const Color(0xFF090812));
   });
 
-  test('the choice is saved and restored with the shopper settings', () async {
-    SharedPreferences.setMockInitialValues({});
+  test('the app always opens in the space look', () async {
+    // Even a phone that saved "light" in an older version opens dark.
+    SharedPreferences.setMockInitialValues({'lightMode': true});
     final shop = Shop();
     await shop.load();
-    expect(lightMode.value, isTrue);
-    shop.setLightMode(false);
-    final prefs = await SharedPreferences.getInstance();
-    expect(prefs.getBool('lightMode'), isFalse);
-
-    lightMode.value = true;
-    SharedPreferences.setMockInitialValues({'lightMode': false});
-    await Shop().load();
     expect(lightMode.value, isFalse);
+    shop.setLightMode(true);
+    expect(lightMode.value, isTrue);
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.containsKey('lightMode'), isFalse);
   });
 }

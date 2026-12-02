@@ -136,17 +136,6 @@ class _Header extends StatelessWidget {
               ],
             ),
           ),
-          // The one light/dark switch: sun = go light, moon = go dark.
-          Semantics(
-            button: true,
-            label: AppColors.light ? 'Switch to dark mode' : 'Switch to light mode',
-            child: GlassIconButton(
-              key: const Key('theme-toggle'),
-              icon: AppColors.light ? Iconsax.moon : Iconsax.sun_1,
-              onTap: () => context.read<Shop>().setLightMode(!AppColors.light),
-            ),
-          ),
-          const SizedBox(width: 10),
           GlassIconButton(
             icon: Iconsax.notification,
             badge: 3,
@@ -518,12 +507,12 @@ class _CategoryStrip extends StatelessWidget {
                               end: Alignment.bottomRight,
                               colors: [
                                 Color.alphaBlend(
-                                  c.color.withValues(alpha: AppColors.light ? 0.9 : 0.54),
-                                  AppColors.light ? Colors.white : const Color(0xFF28223A),
+                                  c.color.withValues(alpha: AppColors.light ? 0.82 : 0.54),
+                                  AppColors.light ? const Color(0xFF5C3B26) : const Color(0xFF28223A),
                                 ),
                                 Color.alphaBlend(
-                                  c.color.withValues(alpha: AppColors.light ? 0.7 : 0.28),
-                                  AppColors.light ? Colors.white : const Color(0xFF191725),
+                                  c.color.withValues(alpha: AppColors.light ? 0.74 : 0.28),
+                                  AppColors.light ? const Color(0xFF7A5236) : const Color(0xFF191725),
                                 ),
                               ],
                             ),

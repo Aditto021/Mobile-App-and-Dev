@@ -188,14 +188,18 @@ class _NavBar extends StatelessWidget {
                         gradient: LinearGradient(
                           begin: Alignment.topCenter,
                           end: Alignment.bottomCenter,
-                          colors: [
-                            AppColors.primary.withValues(alpha: 0.44),
-                            AppColors.tertiaryDeep.withValues(alpha: 0.34),
-                            AppColors.tertiary.withValues(alpha: 0.20),
-                          ],
+                          colors: AppColors.light
+                              ? [AppColors.primary, AppColors.primaryLight]
+                              : [
+                                  AppColors.primary.withValues(alpha: 0.44),
+                                  AppColors.tertiaryDeep.withValues(alpha: 0.34),
+                                  AppColors.tertiary.withValues(alpha: 0.20),
+                                ],
                         ),
                         border: Border.all(
-                          color: AppColors.veil(0.22),
+                          color: AppColors.light
+                              ? Colors.white.withValues(alpha: 0.35)
+                              : AppColors.veil(0.22),
                         ),
                         boxShadow: [
                           BoxShadow(
@@ -273,7 +277,9 @@ class _NavIcon extends StatelessWidget {
           child: Icon(
             icon,
             size: 23,
-            color: active ? AppColors.fg : AppColors.textDim,
+            color: active
+                ? (AppColors.light ? Colors.white : AppColors.fg)
+                : AppColors.textDim,
           ),
         ),
         if (badge > 0)
@@ -293,9 +299,10 @@ class _NavIcon extends StatelessWidget {
                   padding: const EdgeInsets.only(top: 3),
                   child: Text(
                     label,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 10.5,
                       fontWeight: FontWeight.w600,
+                      color: AppColors.light ? Colors.white : null,
                     ),
                   ),
                 ).animate().fadeIn(duration: 250.ms).slideY(begin: 0.5)

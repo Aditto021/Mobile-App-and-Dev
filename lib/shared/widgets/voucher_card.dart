@@ -215,7 +215,7 @@ class _VoucherCardState extends State<VoucherCard>
                                               letterSpacing: 1.5,
                                               fontSize: used ? 10 : 12,
                                               color: used
-                                                  ? AppColors.champagne
+                                                  ? const Color(0xFFF3C98B)
                                                   : Colors.white,
                                             ),
                                           ),

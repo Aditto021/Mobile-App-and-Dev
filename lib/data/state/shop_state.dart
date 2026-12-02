@@ -97,8 +97,9 @@ class Shop extends ChangeNotifier {
       // (a new setting: the old one saved "off" for everyone).
       liveNebula.value = p.getBool('animatedSpace') ?? true;
       p.remove('liveBackground');
-      // Light (the logo colours) unless the shopper picked the dark space look.
-      applyLightMode(p.getBool('lightMode') ?? true);
+      // The app always opens in the space look (older versions saved a
+      // light/dark choice; it is no longer used).
+      p.remove('lightMode');
       userName = p.getString('userName');
       if (userName?.trim().isEmpty ?? false) userName = null;
       userEmail = p.getString('userEmail');
@@ -151,7 +152,6 @@ class Shop extends ChangeNotifier {
     if (p == null) return;
     p.setBool('onboarded', onboarded);
     p.setBool('animatedSpace', liveNebula.value);
-    p.setBool('lightMode', lightMode.value);
     if (userName != null) p.setString('userName', userName!);
     if (userEmail != null) p.setString('userEmail', userEmail!);
     if (_token == null) {

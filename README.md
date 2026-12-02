@@ -55,11 +55,11 @@ The default build is the Google Play build: no self-updater, no install-packages
 ./scripts/build_play.ps1
 ```
 
-It writes a verified `.aab` to `release/play/` (add `-Version 1.3.17+122` to match a phone release). `store/PLAY_STORE.md` has the listing text, Data safety and content-rating answers, screenshots, feature graphic and icon. The privacy policy and account-deletion pages live in `docs/` and are served at https://feriwala.web.app/legal/...; the app shows the same policy under Account → Privacy policy and deletes accounts under Account → Delete account.
+It writes a verified `.aab` to `release/play/` (add `-Version 1.3.19+124` to match a phone release). `store/PLAY_STORE.md` has the listing text, Data safety and content-rating answers, screenshots, feature graphic and icon. The privacy policy and account-deletion pages live in `docs/` and are served at https://feriwala.web.app/legal/...; the app shows the same policy under Account → Privacy policy and deletes accounts under Account → Delete account.
 
-**Look.** The app has a light look (the logo colours, default) and a dark look (deep space), switched by the sun/moon button on Home and saved on the device; all colours come from `AppColors` in `lib/core/theme/app_theme.dart`.
+**Look.** The app always opens in the dark look (deep space); the Dark mode switch under Account changes to the light look (the logo colours) until the app is closed; all colours come from `AppColors` in `lib/core/theme/app_theme.dart`.
 
-**Logo.** The source logo is `tool/brand/feriwala_logo.webp`. `flutter test tool/gen_icons_test.dart` turns it into the in-app logo (`assets/brand/logo_emblem.png`, shown as a walking 3D tile), the launcher, web and splash images, and the Play icon and feature graphic; then run `dart run flutter_launcher_icons` and `dart run flutter_native_splash:create`.
+**Logo.** The source logo is `tool/brand/feriwala_logo.webp`. `flutter test tool/gen_icons_test.dart` turns it into the in-app logo (`assets/brand/logo_emblem.png`, shown as a still cream tile), the launcher, web and splash images, and the Play icon and feature graphic; then run `dart run flutter_launcher_icons` and `dart run flutter_native_splash:create`.
 
 ## Build a signed APK (direct download)
 

@@ -76,7 +76,7 @@ void main() {
         tester.view.devicePixelRatio = 1;
         addTearDown(tester.view.resetPhysicalSize);
         addTearDown(tester.view.resetDevicePixelRatio);
-        SharedPreferences.setMockInitialValues({if (_dark) 'lightMode': false});
+        SharedPreferences.setMockInitialValues({});
         final shop = Shop();
         await tester.runAsync(shop.load);
         shop.signIn('Aditi Rahman', 'aditi@example.com');

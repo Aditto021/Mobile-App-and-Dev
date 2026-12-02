@@ -269,6 +269,49 @@ class AccountScreen extends StatelessWidget {
               ),
             ),
           ).entrance(i, baseMs: 150),
+        // The one light/dark switch: light (logo colours) is the default.
+        GlassTile(
+          radius: 20,
+          padding: const EdgeInsets.fromLTRB(14, 6, 6, 6),
+          child: ValueListenableBuilder<bool>(
+            valueListenable: lightMode,
+            builder: (context, light, _) => SwitchListTile(
+              key: const Key('theme-toggle'),
+              contentPadding: EdgeInsets.zero,
+              activeThumbColor: Colors.white,
+              activeTrackColor: AppColors.primary,
+              secondary: Container(
+                width: 42,
+                height: 42,
+                decoration: BoxDecoration(
+                  color: AppColors.primary.withValues(alpha: 0.22),
+                  borderRadius: BorderRadius.circular(13),
+                ),
+                child: Icon(
+                  light ? Icons.light_mode_rounded : Icons.dark_mode_rounded,
+                  size: 20,
+                  color: AppColors.primaryLight,
+                ),
+              ),
+              title: const Text(
+                'Dark mode',
+                style: TextStyle(fontWeight: FontWeight.w600),
+              ),
+              subtitle: Text(
+                light
+                    ? 'Off · cream and terracotta, the logo colours'
+                    : 'On · deep-space look, the app always opens in it',
+                style: Txt.small.copyWith(
+                  color: AppColors.textDim,
+                  fontWeight: FontWeight.w400,
+                ),
+              ),
+              value: !light,
+              onChanged: (dark) => shop.setLightMode(!dark),
+            ),
+          ),
+        ),
+        const SizedBox(height: 10),
         // The animated background is on by default and can be switched off.
         GlassTile(
           radius: 20,
