@@ -29,6 +29,8 @@ try {
         $manifest = Join-Path $projectRoot 'build\admin\manifest.json'
         $json = [IO.File]::ReadAllText($manifest).Replace('"feriWala"', '"feriWala Admin"')
         [IO.File]::WriteAllText($manifest, $json, (New-Object Text.UTF8Encoding $false))
+        # The "get the app" page belongs to the shop site only.
+        Remove-Item -LiteralPath (Join-Path $projectRoot 'build\admin\get.html') -ErrorAction SilentlyContinue
     }
     $targets = switch ($Only) {
         'all' { 'firestore,auth,hosting' }
@@ -38,7 +40,7 @@ try {
     }
     & $Firebase deploy --only $targets --project feriwala-g10-shop --non-interactive
     if ($LASTEXITCODE) { throw 'Firebase deploy failed.' }
-    Write-Host 'Shop:  https://feriwala-g10-shop.web.app'
+    Write-Host 'Shop:  https://feriwala-g10-shop.web.app  (get the app: /get)'
     Write-Host 'Admin: https://feriwala-admin.web.app'
 }
 finally { Pop-Location }

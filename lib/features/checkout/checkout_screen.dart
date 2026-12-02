@@ -22,6 +22,7 @@ import '../../data/state/shop_state.dart';
 import '../../shared/widgets/common_widgets.dart';
 import '../../shared/widgets/glass_widgets.dart';
 import '../../shared/widgets/product_widgets.dart';
+import '../auth/auth_screen.dart';
 import 'card_preview_3d.dart';
 import 'order_success_screen.dart';
 
@@ -110,7 +111,15 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       order = await shop.checkout(name);
     } on ApiException catch (e) {
       // e.g. sold out, or not enough stock — the cart stays as it is.
-      if (mounted) toast(context, e.message, icon: Iconsax.warning_2);
+      if (!mounted) return;
+      toast(context, e.message, icon: Iconsax.warning_2);
+      // Not signed in to an account: go straight to sign-in. The cart is
+      // kept and joins the account.
+      if (e.code == 'sign_in_required') {
+        await Navigator.of(
+          context,
+        ).push(MaterialPageRoute(builder: (_) => const AuthScreen()));
+      }
       return;
     }
     if (!mounted) return;

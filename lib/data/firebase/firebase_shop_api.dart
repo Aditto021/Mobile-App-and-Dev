@@ -28,10 +28,20 @@ class FirebaseShopApi implements ShopBackend {
   /// queued after that and sends it when the phone is back online.
   final Duration writeTimeout;
 
+  /// How long checkout may take. Longer than other writes: the first
+  /// request after the app opens can take several seconds to connect, and
+  /// giving up early would refuse a good order.
+  final Duration checkoutTimeout;
+
+  /// How long to wait for Firebase to load a saved sign-in at start-up.
+  final Duration sessionRestoreTimeout;
+
   FirebaseShopApi({
     FirebaseAuth? auth,
     FirebaseFirestore? db,
     this.writeTimeout = const Duration(seconds: 8),
+    this.checkoutTimeout = const Duration(seconds: 30),
+    this.sessionRestoreTimeout = const Duration(seconds: 20),
   }) : auth = auth ?? FirebaseAuth.instance,
        db = db ?? FirebaseFirestore.instance;
 
@@ -69,14 +79,14 @@ class FirebaseShopApi implements ShopBackend {
     return '$digits@$phoneDomain';
   }
 
-  /// The signed-in user's id. Waits briefly for Firebase to restore a saved
-  /// session after the app starts.
+  /// The signed-in user's id. Waits for Firebase to restore a saved session
+  /// after the app starts (slow phones and browsers can take several
+  /// seconds). Firebase reports "no user" as soon as it knows; running out
+  /// of time only means it is still loading, so that counts as offline and
+  /// the shopper stays signed in.
   Future<String> _uid() async {
     var user = auth.currentUser;
-    user ??= await auth
-        .authStateChanges()
-        .first
-        .timeout(const Duration(seconds: 3), onTimeout: () => null);
+    user ??= await auth.authStateChanges().first.timeout(sessionRestoreTimeout);
     if (user == null) {
       throw const ApiException('Please sign in again.', status: 401);
     }
@@ -420,7 +430,9 @@ class FirebaseShopApi implements ShopBackend {
     final orderRef = _orders(uid).doc(id);
     // Name and login id on the order, so the admin dashboard can show who
     // ordered without reading every profile.
-    final profile0 = _json((await _userDoc(uid).get()).data());
+    final profile0 = _json(
+      (await _userDoc(uid).get().timeout(checkoutTimeout)).data(),
+    );
     final customerName = profile0['name'] as String? ?? '';
     final customerEmail = profile0['email'] as String? ?? '';
 
@@ -500,11 +512,11 @@ class FirebaseShopApi implements ShopBackend {
         'cart': {'items': <String, int>{}, 'coupon': null},
       }, SetOptions(merge: true));
       return data;
-    }, timeout: writeTimeout);
+    }, timeout: checkoutTimeout);
 
-    // Remember the address for next time.
-    final profile = await _userDoc(uid).get();
-    if (((profile.data() ?? const {})['address'] as String? ?? '').isEmpty) {
+    // Remember the address for next time (the order is already placed, so
+    // this never holds up the confirmation).
+    if ((profile0['address'] as String? ?? '').isEmpty) {
       unawaited(
         _userDoc(uid)
             .set({'address': addr}, SetOptions(merge: true))

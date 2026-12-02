@@ -1,13 +1,18 @@
 {
     "name": "feriWala",
     "short_name": "feriWala",
-    "start_url": ".",
+    "id": "/",
+    "start_url": "/",
+    "scope": "/",
     "display": "standalone",
     "background_color": "#0B0518",
-    "theme_color": "#7C3AED",
-    "description": "feriWala — premium e-commerce",
+    "theme_color": "#090812",
+    "description": "Phones, gadgets, fashion and beauty, delivered across Bangladesh.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
+    "categories": [
+        "shopping"
+    ],
     "icons": [
         {
             "src": "icons/Icon-192.png",

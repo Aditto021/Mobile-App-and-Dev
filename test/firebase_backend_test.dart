@@ -148,6 +148,34 @@ void main() {
     expect(shop.orders, isEmpty);
   });
 
+  test('guests must sign in to order, and phone-only orders from an older '
+      'version are not shown as real orders', () async {
+    // An order an older version kept on this device only.
+    SharedPreferences.setMockInitialValues({});
+    final old = Shop();
+    shops.add(old);
+    await old.load();
+    old.addToCart(old.products.firstWhere((p) => p.stock > 0));
+    final ghost = old.placeOrder('Cash on delivery');
+
+    final shop = Shop(api: FirebaseShopApi(auth: MockFirebaseAuth(), db: db));
+    shops.add(shop);
+    await shop.load();
+    shop.addToCart(shop.products.firstWhere((p) => p.stock > 0));
+    await expectLater(
+      shop.checkout('Cash on delivery'),
+      throwsA(
+        isA<ApiException>().having((e) => e.code, 'code', 'sign_in_required'),
+      ),
+    );
+    expect(shop.cart, isNotEmpty);
+
+    await shop.register('Rahim Uddin', 'rahim@example.com', password);
+    expect(shop.orders.map((o) => o.id), isNot(contains(ghost.id)));
+    final order = await shop.checkout('Cash on delivery');
+    expect(shop.orders.map((o) => o.id), [order.id]);
+  });
+
   test('a wrong password shows a clear message', () async {
     final shop = await device(WrongPasswordAuth());
     await expectLater(

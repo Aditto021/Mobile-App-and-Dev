@@ -65,3 +65,6 @@ build/
 
 # Firebase CLI deploy cache
 .firebase/
+
+# Kotlin compiler daemon session files
+android/.kotlin/

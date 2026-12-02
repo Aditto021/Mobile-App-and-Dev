@@ -45,7 +45,7 @@ node tool/seed_firestore.mjs                 # creates the owner account, upload
 ./scripts/deploy_firebase.ps1 -Only admin    # just the dashboard
 ```
 
-The web shop is served at https://feriwala-g10-shop.web.app. `lib/firebase_options.dart` and `android/app/google-services.json` hold the public client config (safe to commit; access is controlled by the rules).
+The web shop is served at https://feriwala-g10-shop.web.app and can be installed from the browser (it always loads the newest version). https://feriwala-g10-shop.web.app/get is the page to share: it downloads the newest Android APK (which then updates itself) or installs the web app. `lib/firebase_options.dart` and `android/app/google-services.json` hold the public client config (safe to commit; access is controlled by the rules).
 
 ## Google Play
 

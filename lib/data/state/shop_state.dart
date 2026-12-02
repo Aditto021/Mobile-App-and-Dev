@@ -213,8 +213,9 @@ class Shop extends ChangeNotifier {
   }
 
   /// Merges the server account into the device: profile from the server,
-  /// cart and wishlist joined (nothing added on either side is lost), all
-  /// orders. Then sends the merged cart and wishlist back.
+  /// cart and wishlist joined (nothing added on either side is lost),
+  /// orders as the shop has them. Then sends the merged cart and wishlist
+  /// back.
   Future<void> _pullAccount(ShopBackend api) async {
     final me = await api.me();
     userName = me.name;
@@ -244,15 +245,15 @@ class Shop extends ChangeNotifier {
 
     wishlist.addAll((await api.wishlist()).where((id) => byId(id) != null));
 
-    final fromServer = await api.orders();
-    final serverIds = {for (final o in fromServer) o.id};
-    final merged = [
-      ...fromServer,
-      ...orders.where((o) => !serverIds.contains(o.id)),
-    ]..sort((a, b) => b.date.compareTo(a.date));
+    // The account's orders are exactly what the shop has. An order that
+    // only exists on this device (from an older version, or placed with no
+    // backend) never reached the shop and will not be delivered, so it is
+    // not shown as if it were.
+    final fromServer = await api.orders()
+      ..sort((a, b) => b.date.compareTo(a.date));
     orders
       ..clear()
-      ..addAll(merged);
+      ..addAll(fromServer);
     _save();
     await _push(api);
   }
@@ -610,14 +611,24 @@ class Shop extends ChangeNotifier {
     }
   }
 
-  /// Places the order. With a server account the server checks stock and
-  /// works out the total; a refusal (e.g. sold out) throws an
-  /// [ApiException] and leaves the cart as it is. Guests, and everyone
-  /// while the server is unreachable, get the order saved on the device.
+  /// Places the order. The backend checks stock and works out the total; a
+  /// refusal (e.g. sold out) throws an [ApiException] and leaves the cart as
+  /// it is. Orders always go to the shop: guests are asked to sign in, and
+  /// when the shop cannot be reached the order is not placed (an order kept
+  /// only on the phone would never be delivered). Only the demo build with
+  /// no backend at all saves orders on the device.
   Future<Order> checkout(String payment) async {
     if (_cart.isEmpty) throw StateError('Your cart is empty');
     final api = this.api;
-    if (api == null || _token == null) return placeOrder(payment);
+    if (api == null) return placeOrder(payment);
+    if (_token == null) {
+      throw const ApiException(
+        'Sign in or create an account to place your order, so the shop can '
+        'deliver it and you can track it.',
+        status: 401,
+        code: 'sign_in_required',
+      );
+    }
     _pushTimer?.cancel();
     _pushTimer = null;
     final Order order;
@@ -631,7 +642,14 @@ class Shop extends ChangeNotifier {
     } on ApiException catch (e) {
       _failed(e);
       notifyListeners();
-      if (e.offline) return placeOrder(payment);
+      if (e.offline) {
+        throw const ApiException(
+          "Couldn't reach the shop, so the order was not placed. Your cart is "
+          'saved: check your connection and try again. (If it did go '
+          'through, it will show under My Orders.)',
+          offline: true,
+        );
+      }
       rethrow;
     }
     online = true;

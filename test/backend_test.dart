@@ -161,7 +161,7 @@ void main() {
   });
 
   test(
-    'with the server down the app still signs in and takes orders',
+    'with the server down the app still opens, but refuses orders the shop cannot see',
     () async {
       final shop = await device();
       adapter.down = true;
@@ -172,8 +172,14 @@ void main() {
       expect(shop.hasAccount, isFalse);
       expect(shop.userName, 'Rahim');
       shop.addToCart(shop.products.first);
-      final order = await shop.checkout('Cash on delivery');
-      expect(shop.orders.single.id, order.id);
+      await expectLater(
+        shop.checkout('Cash on delivery'),
+        throwsA(
+          isA<ApiException>().having((e) => e.code, 'code', 'sign_in_required'),
+        ),
+      );
+      expect(shop.orders, isEmpty);
+      expect(shop.cart, isNotEmpty, reason: 'the cart is kept');
       await shop.refresh();
       expect(shop.online, isFalse);
     },
