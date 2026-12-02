@@ -10,7 +10,7 @@
   },
   "hosting": [
     {
-      "site": "feriwala-g10-shop",
+      "site": "feriwala",
       "public": "build/web",
       "ignore": [
         "firebase.json",
@@ -101,6 +101,26 @@
               "value": "no-cache"
             }
           ]
+        }
+      ]
+    },
+    {
+      "site": "feriwala-g10-shop",
+      "public": "hosting/old-link",
+      "ignore": [
+        "firebase.json",
+        "**/.*"
+      ],
+      "redirects": [
+        {
+          "source": "/",
+          "destination": "https://feriwala.web.app/",
+          "type": 301
+        },
+        {
+          "source": "/:path*",
+          "destination": "https://feriwala.web.app/:path*",
+          "type": 301
         }
       ]
     }

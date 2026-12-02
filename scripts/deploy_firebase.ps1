@@ -34,13 +34,13 @@ try {
     }
     $targets = switch ($Only) {
         'all' { 'firestore,auth,hosting' }
-        'shop' { 'hosting:feriwala-g10-shop' }
+        'shop' { 'hosting:feriwala,hosting:feriwala-g10-shop' }
         'admin' { 'hosting:feriwala-admin' }
         'rules' { 'firestore,auth' }
     }
     & $Firebase deploy --only $targets --project feriwala-g10-shop --non-interactive
     if ($LASTEXITCODE) { throw 'Firebase deploy failed.' }
-    Write-Host 'Shop:  https://feriwala-g10-shop.web.app  (get the app: /get)'
+    Write-Host 'Shop:  https://feriwala.web.app  (get the app: /get)'
     Write-Host 'Admin: https://feriwala-admin.web.app'
 }
 finally { Pop-Location }

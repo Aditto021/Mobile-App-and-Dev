@@ -10,6 +10,14 @@ on:
       - 'docs/**'
       - 'store/**'
       - 'server/**'
+      # Web shop, admin dashboard and Firebase settings: not part of the APK.
+      - 'web/**'
+      - 'hosting/**'
+      - 'lib/admin/**'
+      - 'firebase.json'
+      - 'firestore.rules'
+      - 'firestore.indexes.json'
+      - 'scripts/deploy_firebase.ps1'
   workflow_dispatch:
 permissions:
   contents: write
