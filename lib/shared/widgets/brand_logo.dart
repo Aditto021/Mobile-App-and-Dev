@@ -1,8 +1,11 @@
-/// MODULE: Brand logo widgets — The cycle-vendor logo, the painted brand mark
-/// (also used to generate the launcher icon) and the word mark.
+/// MODULE: Brand logo widgets — The FeriWala logo (the walking feriwala with
+/// a basket of fresh goods), its emblem tile and the word mark.
 ///
-/// Contains: CycleVendorLogo, _CycleVendorLogoState, BrandMark,
-/// _BrandMarkState, BrandMarkPainter, BrandWordmark.
+/// The logo art is cream with dark line work, so it always sits on its own
+/// cream card on top of the dark space theme. All logo images are made from
+/// tool/brand/feriwala_logo.webp by tool/gen_icons_test.dart.
+///
+/// Contains: BrandLogoCard, _BrandLogoCardState, BrandMark, BrandWordmark.
 library;
 
 import 'dart:math' as math;
@@ -13,24 +16,30 @@ import '../../core/config/brand_config.dart';
 import '../../core/theme/app_theme.dart';
 import 'glass_widgets.dart';
 
-/// The FeriWala cycle vendor, gently gliding on the splash screen only.
-class CycleVendorLogo extends StatefulWidget {
+/// The logo's paper colour.
+const logoCream = Color(0xFFF9F5F0);
+
+/// The full logo (emblem + "Feriwala"), gently gliding on the splash screen.
+class BrandLogoCard extends StatefulWidget {
+  /// Full logo image, also precached by the splash screen.
+  static const image = ResizeImage(
+    AssetImage('assets/brand/logo_full.png'),
+    width: 780,
+  );
+
+  /// Width ÷ height of the logo image.
+  static const aspect = 780 / 869;
+
   final double width;
-  final double height;
   final double travel;
 
-  const CycleVendorLogo({
-    super.key,
-    required this.width,
-    required this.height,
-    this.travel = 7,
-  });
+  const BrandLogoCard({super.key, required this.width, this.travel = 3});
 
   @override
-  State<CycleVendorLogo> createState() => _CycleVendorLogoState();
+  State<BrandLogoCard> createState() => _BrandLogoCardState();
 }
 
-class _CycleVendorLogoState extends State<CycleVendorLogo>
+class _BrandLogoCardState extends State<BrandLogoCard>
     with SingleTickerProviderStateMixin {
   late final AnimationController _motion = AnimationController(
     vsync: this,
@@ -60,49 +69,49 @@ class _CycleVendorLogoState extends State<CycleVendorLogo>
 
   @override
   Widget build(BuildContext context) {
+    final w = widget.width;
+    final pad = w * 0.07;
     return Semantics(
       image: true,
-      label: 'FeriWala cycle vendor logo',
+      label: '${Brand.appName} logo',
       child: RepaintBoundary(
         child: AnimatedBuilder(
           animation: _motion,
           builder: (context, child) {
             final t = Curves.easeInOutSine.transform(_motion.value);
-            // One restrained arc per pass keeps the bicycle's glide calm and
-            // avoids the repeated bobble caused by a full sine wave.
+            // One calm arc per pass, like the vendor's unhurried stride.
             final bob = math.sin(t * math.pi);
             return Transform.translate(
-              offset: Offset((t - 0.5) * 2 * widget.travel, -bob * 1.4),
-              child: Transform.rotate(angle: -bob * 0.003, child: child),
+              offset: Offset((t - 0.5) * 2 * widget.travel, -bob * 2),
+              child: child,
             );
           },
-          child: SizedBox(
-            width: widget.width,
-            height: widget.height,
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                DecoratedBox(
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    gradient: RadialGradient(
-                      colors: [
-                        AppColors.magenta.withValues(alpha: 0.18),
-                        AppColors.cyan.withValues(alpha: 0.07),
-                        Colors.transparent,
-                      ],
-                      stops: const [0, 0.52, 1],
-                    ),
-                  ),
+          child: Container(
+            width: w,
+            padding: EdgeInsets.all(pad),
+            decoration: BoxDecoration(
+              color: logoCream,
+              borderRadius: BorderRadius.circular(w * 0.12),
+              boxShadow: [
+                BoxShadow(
+                  color: AppColors.violet.withValues(alpha: 0.45),
+                  blurRadius: 48,
+                  spreadRadius: 2,
                 ),
-                Image.asset(
-                  'assets/brand/feriwala_cycle_vendor.png',
-                  cacheWidth: 1024,
-                  fit: BoxFit.contain,
-                  filterQuality: FilterQuality.medium,
-                  excludeFromSemantics: true,
+                BoxShadow(
+                  color: AppColors.champagne.withValues(alpha: 0.18),
+                  blurRadius: 18,
                 ),
               ],
+            ),
+            child: AspectRatio(
+              aspectRatio: BrandLogoCard.aspect,
+              child: const Image(
+                image: BrandLogoCard.image,
+                fit: BoxFit.contain,
+                filterQuality: FilterQuality.medium,
+                excludeFromSemantics: true,
+              ),
             ),
           ),
         ),
@@ -111,229 +120,47 @@ class _CycleVendorLogoState extends State<CycleVendorLogo>
   }
 }
 
-/// The app mark: a glowing glass orb holding a shopping bag, circled by
-/// an orbit ring with a travelling "planet".
-class BrandMark extends StatefulWidget {
+/// The app mark: the feriwala emblem on a rounded cream tile, the same
+/// picture as the launcher icon.
+class BrandMark extends StatelessWidget {
   final double size;
-  final bool spin;
-  const BrandMark({super.key, this.size = 64, this.spin = false});
-
-  @override
-  State<BrandMark> createState() => _BrandMarkState();
-}
-
-class _BrandMarkState extends State<BrandMark>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _c = AnimationController(
-    vsync: this,
-    duration: const Duration(seconds: 6),
-  );
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (widget.spin &&
-        !MediaQuery.disableAnimationsOf(context) &&
-        !MediaQuery.accessibleNavigationOf(context)) {
-      if (!_c.isAnimating) _c.repeat();
-    } else {
-      _c.stop();
-    }
-  }
-
-  @override
-  void dispose() {
-    _c.dispose();
-    super.dispose();
-  }
+  const BrandMark({super.key, this.size = 64});
 
   @override
   Widget build(BuildContext context) {
-    return RepaintBoundary(
-      child: AnimatedBuilder(
-        animation: _c,
-        builder: (_, _) => CustomPaint(
-          size: Size.square(widget.size),
-          painter: BrandMarkPainter(_c.value),
-        ),
-      ),
-    );
-  }
-}
-
-class BrandMarkPainter extends CustomPainter {
-  final double t;
-  final bool background;
-  BrandMarkPainter(this.t, {this.background = false});
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final s = size.width;
-    final c = Offset(s / 2, s / 2);
-
-    if (background) {
-      final r = Offset.zero & size;
-      canvas.drawRect(
-        r,
-        Paint()
-          ..shader = const RadialGradient(
-            center: Alignment(-0.3, -0.4),
-            radius: 1.2,
-            colors: [Color(0xFF2A1260), Color(0xFF0B0518)],
-          ).createShader(r),
-      );
-    }
-
-    // Outer glow
-    canvas.drawCircle(
-      c,
-      s * 0.46,
-      Paint()
-        ..shader = RadialGradient(
-          colors: [
-            AppColors.violet.withValues(alpha: 0.55),
-            AppColors.violet.withValues(alpha: 0),
-          ],
-        ).createShader(Rect.fromCircle(center: c, radius: s * 0.46)),
-    );
-
-    // Orb
-    final orbR = s * 0.30;
-    final orbRect = Rect.fromCircle(center: c, radius: orbR);
-    canvas.drawCircle(
-      c,
-      orbR,
-      Paint()
-        ..shader = const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [Color(0xFF8B5CF6), Color(0xFFC026D3)],
-        ).createShader(orbRect),
-    );
-    // Specular highlight
-    canvas.drawCircle(
-      c + Offset(-orbR * 0.35, -orbR * 0.4),
-      orbR * 0.75,
-      Paint()
-        ..shader =
-            RadialGradient(
-              colors: [
-                Colors.white.withValues(alpha: 0.45),
-                Colors.white.withValues(alpha: 0),
-              ],
-            ).createShader(
-              Rect.fromCircle(
-                center: c + Offset(-orbR * 0.35, -orbR * 0.4),
-                radius: orbR * 0.75,
-              ),
+    final px = (size * MediaQuery.devicePixelRatioOf(context)).ceil();
+    return Semantics(
+      image: true,
+      label: '${Brand.appName} logo',
+      child: Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(
+          color: logoCream,
+          borderRadius: BorderRadius.circular(size * 0.28),
+          border: Border.all(
+            color: Colors.white.withValues(alpha: 0.6),
+            width: size > 60 ? 1.5 : 1,
+          ),
+          boxShadow: [
+            BoxShadow(
+              color: AppColors.violet.withValues(alpha: 0.40),
+              blurRadius: size * 0.35,
+              offset: Offset(0, size * 0.06),
             ),
-    );
-    canvas.drawCircle(
-      c,
-      orbR,
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = s * 0.012
-        ..color = Colors.white.withValues(alpha: 0.35),
-    );
-
-    // Shopping bag glyph
-    final bw = orbR * 0.95, bh = orbR * 0.82;
-    final bag = RRect.fromRectAndRadius(
-      Rect.fromCenter(
-        center: c + Offset(0, orbR * 0.14),
-        width: bw,
-        height: bh,
+          ],
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: Image.asset(
+          'assets/brand/logo_emblem.png',
+          cacheWidth: px.clamp(48, 512),
+          fit: BoxFit.cover,
+          filterQuality: FilterQuality.medium,
+          excludeFromSemantics: true,
+        ),
       ),
-      Radius.circular(s * 0.035),
     );
-    final white = Paint()..color = Colors.white;
-    canvas.drawRRect(bag, white);
-    final handle = Path()
-      ..addArc(
-        Rect.fromCenter(
-          center: c + Offset(0, -bh * 0.30),
-          width: bw * 0.52,
-          height: bh * 0.62,
-        ),
-        math.pi,
-        math.pi,
-      );
-    canvas.drawPath(
-      handle,
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeCap = StrokeCap.round
-        ..strokeWidth = s * 0.03
-        ..color = Colors.white,
-    );
-    // Smile on the bag
-    final smile = Path()
-      ..addArc(
-        Rect.fromCenter(
-          center: c + Offset(0, orbR * 0.12),
-          width: bw * 0.42,
-          height: bh * 0.34,
-        ),
-        0.15,
-        math.pi - 0.3,
-      );
-    canvas.drawPath(
-      smile,
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeCap = StrokeCap.round
-        ..strokeWidth = s * 0.028
-        ..color = const Color(0xFF9333EA),
-    );
-
-    // Orbit ring (tilted ellipse)
-    canvas.save();
-    canvas.translate(c.dx, c.dy);
-    canvas.rotate(-0.42);
-    final ring = Rect.fromCenter(
-      center: Offset.zero,
-      width: s * 0.86,
-      height: s * 0.30,
-    );
-    final ringPaint = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = s * 0.016
-      ..shader = const SweepGradient(
-        colors: [
-          Color(0x00FFFFFF),
-          Color(0xCCF0ABFC),
-          Color(0xFFFFFFFF),
-          Color(0x00FFFFFF),
-        ],
-      ).createShader(ring);
-    // Back half of ring (behind orb would need layering; draw full ring
-    // with the lower arc on top to fake depth)
-    canvas.drawArc(ring, 0, math.pi, false, ringPaint);
-    final a = t * math.pi * 2;
-    final planet = Offset(
-      math.cos(a) * ring.width / 2,
-      math.sin(a) * ring.height / 2,
-    );
-    if (math.sin(a) >= 0) {
-      canvas.drawCircle(planet, s * 0.045, Paint()..color = Colors.white);
-      canvas.drawCircle(
-        planet,
-        s * 0.09,
-        Paint()
-          ..shader = RadialGradient(
-            colors: [
-              AppColors.magenta.withValues(alpha: 0.8),
-              AppColors.magenta.withValues(alpha: 0),
-            ],
-          ).createShader(Rect.fromCircle(center: planet, radius: s * 0.09)),
-      );
-    }
-    canvas.restore();
   }
-
-  @override
-  bool shouldRepaint(covariant BrandMarkPainter old) => old.t != t;
 }
 
 /// Word mark: [Brand.wordmarkMain] + [Brand.wordmarkSuffix].

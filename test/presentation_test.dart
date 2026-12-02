@@ -16,6 +16,7 @@ import 'package:feriwala/features/products/product_detail_screen.dart';
 import 'package:feriwala/features/search/search_screen.dart';
 import 'package:feriwala/features/splash/splash_screen.dart';
 import 'package:feriwala/features/wishlist/wishlist_screen.dart';
+import 'package:feriwala/shared/widgets/brand_logo.dart';
 import 'package:feriwala/shared/widgets/space_background.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -120,10 +121,7 @@ void main() {
         if (screen == 'splash') {
           await tester.runAsync(
             () => precacheImage(
-              const ResizeImage(
-                AssetImage('assets/brand/feriwala_cycle_vendor.png'),
-                width: 1024,
-              ),
+              BrandLogoCard.image,
               tester.element(find.byType(SplashScreen)),
             ),
           );

@@ -120,7 +120,7 @@ class _Header extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(20, 4, 16, 14),
       child: Row(
         children: [
-          const BrandMark(size: 40, spin: false),
+          const BrandMark(size: 40),
           const SizedBox(width: 8),
           Expanded(
             child: Column(
