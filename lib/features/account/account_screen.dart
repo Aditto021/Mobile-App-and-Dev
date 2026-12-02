@@ -269,7 +269,7 @@ class AccountScreen extends StatelessWidget {
               ),
             ),
           ).entrance(i, baseMs: 150),
-        // The subtle animated background is on by default and can be disabled.
+        // The animated space scene is on by default and can be switched off.
         GlassTile(
           radius: 20,
           padding: const EdgeInsets.fromLTRB(14, 6, 6, 6),
@@ -297,7 +297,9 @@ class AccountScreen extends StatelessWidget {
                 style: TextStyle(fontWeight: FontWeight.w600),
               ),
               subtitle: Text(
-                live ? 'On · gentle 30 fps drift' : 'Off · static space theme',
+                live
+                    ? 'On · drifting nebula and shooting stars'
+                    : 'Off · still space scene',
                 style: Txt.small.copyWith(
                   color: AppColors.textDim,
                   fontWeight: FontWeight.w400,

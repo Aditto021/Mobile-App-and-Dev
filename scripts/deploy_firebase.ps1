@@ -15,6 +15,11 @@ try {
     if ($Only -in 'all', 'shop') {
         flutter build web --release --no-wasm-dry-run
         if ($LASTEXITCODE) { throw 'Web shop build failed.' }
+        # Privacy policy and account-deletion pages (the links Google Play
+        # asks for), served at /legal/... from the pages in docs/.
+        $legal = Join-Path $projectRoot 'build\web\legal'
+        New-Item -ItemType Directory -Force $legal | Out-Null
+        Copy-Item (Join-Path $projectRoot 'docs\*.html'), (Join-Path $projectRoot 'docs\style.css') $legal
     }
     if ($Only -in 'all', 'admin') {
         flutter build web --release --no-wasm-dry-run -t lib/admin/admin_main.dart -o build/admin
@@ -30,7 +35,9 @@ try {
         $json = [IO.File]::ReadAllText($manifest).Replace('"feriWala"', '"feriWala Admin"')
         [IO.File]::WriteAllText($manifest, $json, (New-Object Text.UTF8Encoding $false))
         # The "get the app" page belongs to the shop site only.
-        Remove-Item -LiteralPath (Join-Path $projectRoot 'build\admin\get.html') -ErrorAction SilentlyContinue
+        foreach ($page in 'get.html', 'get.css') {
+            Remove-Item -LiteralPath (Join-Path $projectRoot "build\admin\$page") -ErrorAction SilentlyContinue
+        }
     }
     $targets = switch ($Only) {
         'all' { 'firestore,auth,hosting' }

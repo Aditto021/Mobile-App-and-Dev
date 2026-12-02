@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="bg-void">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,61 +8,63 @@
   <title>Get feriWala</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/png" href="favicon.png">
-  <style>
-    :root { --bg: #090812; --card: #1b192b; --line: rgba(182,197,255,.17); --text: #f5f3ff; --dim: #cdd0dd; --violet: #7955c7; --violet2: #a78bfa; --mint: #34d399; }
-    * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--text);
-      background: radial-gradient(120% 80% at 20% 0%, #2a2050 0%, var(--bg) 60%); display: flex; justify-content: center; padding: 32px 16px; }
-    main { width: 100%; max-width: 440px; }
-    .logo { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
-    .logo img { width: 56px; height: 56px; border-radius: 16px; }
-    h1 { font-size: 28px; margin: 0; }
-    p.lead { color: var(--dim); margin: 8px 0 24px; line-height: 1.5; }
-    .card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 20px; margin-bottom: 14px; }
-    .card h2 { font-size: 17px; margin: 0 0 6px; }
-    .card p { color: var(--dim); margin: 0 0 14px; font-size: 14px; line-height: 1.5; }
-    .btn { display: block; width: 100%; text-align: center; text-decoration: none; border: 0; cursor: pointer; font: inherit; font-weight: 600;
-      color: #fff; background: linear-gradient(135deg, #7052b6, #9670c7); padding: 14px; border-radius: 14px; }
-    .btn.ghost { background: transparent; border: 1px solid var(--line); color: var(--text); }
-    .btn[aria-disabled="true"] { opacity: .55; pointer-events: none; }
-    .small { font-size: 12.5px; color: var(--dim); margin-top: 10px; }
-    ol { margin: 0; padding-left: 20px; color: var(--dim); font-size: 14px; line-height: 1.7; }
-    .ok { color: var(--mint); }
-    footer { color: #a9afc2; font-size: 12px; text-align: center; margin-top: 20px; }
-    footer a { color: var(--violet2); }
-  </style>
+  <!-- Built with Tailwind CSS from tool/tailwind (see tailwind.config.js). -->
+  <link rel="stylesheet" href="get.css">
 </head>
-<body>
-<main>
-  <div class="logo"><img src="icons/Icon-192.png" alt=""><h1>feriWala</h1></div>
-  <p class="lead">Phones, gadgets, fashion and beauty, delivered across Bangladesh. Your account, cart and orders stay in sync on every device.</p>
+<body class="min-h-screen overflow-x-hidden font-sans text-violet-50 antialiased">
 
-  <section class="card" id="android">
-    <h2>Android app</h2>
-    <p>The full app. It updates itself: when a new version is out, it offers the update when you open it.</p>
-    <a class="btn" id="apk" href="https://github.com/Aditto021/Mobile-App-and-Dev/releases/latest" aria-disabled="false">Download for Android</a>
-    <div class="small" id="apk-info">Android 7.0 or later. After the download, open the file and allow installing from your browser if Android asks.</div>
+<!-- Animated deep-space background. Paused when the phone asks for less motion. -->
+<div aria-hidden="true" class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+  <div class="absolute inset-0 bg-[radial-gradient(120%_80%_at_20%_0%,#2a2050_0%,#090812_60%)]"></div>
+  <div class="absolute -left-1/4 -top-1/4 h-[70vmax] w-[70vmax] rounded-full bg-violet-600/30 blur-3xl animate-drift motion-reduce:animate-none"></div>
+  <div class="absolute -bottom-1/3 -right-1/4 h-[65vmax] w-[65vmax] rounded-full bg-fuchsia-600/20 blur-3xl animate-drift-slow motion-reduce:animate-none"></div>
+  <div class="absolute left-1/3 top-1/2 h-[40vmax] w-[40vmax] rounded-full bg-cyan-500/10 blur-3xl animate-drift motion-reduce:animate-none [animation-delay:-9s]"></div>
+  <div class="starfield-far absolute inset-x-0 top-0 h-[200%] opacity-60 animate-stars motion-reduce:animate-none"></div>
+  <div class="starfield absolute inset-x-0 top-0 h-[200%] animate-stars-fast motion-reduce:animate-none">
+    <div class="h-full w-full starfield animate-twinkle-slow motion-reduce:animate-none"></div>
+  </div>
+  <span class="absolute right-[8%] top-[12%] h-px w-28 bg-gradient-to-l from-transparent via-white to-white opacity-0 animate-shoot motion-reduce:hidden"></span>
+  <span class="absolute right-[38%] top-[4%] h-px w-20 bg-gradient-to-l from-transparent via-violet-200 to-white opacity-0 animate-shoot motion-reduce:hidden [animation-delay:4.5s]"></span>
+  <div class="absolute inset-0 bg-gradient-to-b from-void/10 via-void/40 to-void/70"></div>
+</div>
+
+<main class="mx-auto flex w-full max-w-md flex-col px-4 py-8 sm:py-12">
+  <header class="mb-2 flex items-center gap-3 animate-rise">
+    <img src="icons/Icon-192.png" alt="" class="h-14 w-14 rounded-2xl shadow-lg shadow-violet-900/60 animate-float motion-reduce:animate-none">
+    <h1 class="bg-gradient-to-r from-white via-violet-100 to-fuchsia-200 bg-clip-text text-3xl font-extrabold tracking-tight text-transparent">feriWala</h1>
+  </header>
+  <p class="mb-6 leading-relaxed text-slate-300 animate-rise [animation-delay:80ms]">
+    Phones, gadgets, fashion and beauty, delivered across Bangladesh. Your account, cart and orders stay in sync on every device.
+  </p>
+
+  <section id="android" class="mb-3.5 rounded-3xl border border-white/10 bg-card/70 p-5 shadow-xl shadow-black/30 backdrop-blur-xl animate-rise [animation-delay:160ms]">
+    <h2 class="mb-1.5 text-lg font-semibold">Android app</h2>
+    <p class="mb-3.5 text-sm leading-relaxed text-slate-300">The full app. It updates itself: when a new version is out, it offers the update when you open it.</p>
+    <a id="apk" href="https://github.com/Aditto021/Mobile-App-and-Dev/releases/latest" aria-disabled="false"
+       class="block w-full rounded-2xl bg-gradient-to-br from-violet-700 to-fuchsia-600 px-4 py-3.5 text-center font-semibold text-white shadow-lg shadow-violet-900/50 transition hover:brightness-110 active:scale-[0.98] aria-disabled:pointer-events-none aria-disabled:opacity-50">Download for Android</a>
+    <div id="apk-info" class="mt-2.5 text-[12.5px] text-slate-400">Android 7.0 or later. After the download, open the file and allow installing from your browser if Android asks.</div>
   </section>
 
-  <section class="card" id="pwa">
-    <h2>Install from the browser</h2>
-    <p>Works on any phone or computer. It opens like an app and always loads the newest version.</p>
-    <button class="btn" id="install" hidden>Install feriWala</button>
+  <section id="pwa" class="mb-3.5 rounded-3xl border border-white/10 bg-card/70 p-5 shadow-xl shadow-black/30 backdrop-blur-xl animate-rise [animation-delay:240ms]">
+    <h2 class="mb-1.5 text-lg font-semibold">Install from the browser</h2>
+    <p class="mb-3.5 text-sm leading-relaxed text-slate-300">Works on any phone or computer. It opens like an app and always loads the newest version.</p>
+    <button id="install" hidden
+            class="w-full rounded-2xl bg-gradient-to-br from-violet-700 to-fuchsia-600 px-4 py-3.5 text-center font-semibold text-white shadow-lg shadow-violet-900/50 transition hover:brightness-110 active:scale-[0.98]">Install feriWala</button>
     <div id="install-help">
-      <ol>
-        <li><b>Android (Chrome):</b> tap ⋮ then <b>Add to Home screen</b> / <b>Install app</b>.</li>
-        <li><b>iPhone (Safari):</b> tap the Share button then <b>Add to Home Screen</b>.</li>
-        <li><b>Computer (Chrome/Edge):</b> click the install icon in the address bar.</li>
+      <ol class="list-decimal space-y-1 pl-5 text-sm leading-relaxed text-slate-300">
+        <li><b class="text-violet-50">Android (Chrome):</b> tap ⋮ then <b class="text-violet-50">Add to Home screen</b> / <b class="text-violet-50">Install app</b>.</li>
+        <li><b class="text-violet-50">iPhone (Safari):</b> tap the Share button then <b class="text-violet-50">Add to Home Screen</b>.</li>
+        <li><b class="text-violet-50">Computer (Chrome/Edge):</b> click the install icon in the address bar.</li>
       </ol>
     </div>
-    <div class="small ok" id="installed" hidden>Installed. Open feriWala from your home screen.</div>
+    <div id="installed" hidden class="mt-2.5 text-[12.5px] text-mint">Installed. Open feriWala from your home screen.</div>
   </section>
 
-  <a class="btn ghost" href="/">Open the shop in this browser</a>
+  <a href="/" class="block w-full rounded-2xl border border-white/15 bg-white/5 px-4 py-3.5 text-center font-semibold backdrop-blur transition hover:bg-white/10 active:scale-[0.98] animate-rise [animation-delay:320ms]">Open the shop in this browser</a>
 
-  <footer>
-    <a href="https://aditto021.github.io/Mobile-App-and-Dev/privacy-policy.html">Privacy policy</a> ·
-    <a href="https://aditto021.github.io/Mobile-App-and-Dev/delete-account.html">Delete account</a>
+  <footer class="mt-5 text-center text-xs text-slate-400 animate-rise [animation-delay:400ms]">
+    <a class="text-violet-300 underline-offset-2 hover:underline" href="/legal/privacy-policy">Privacy policy</a> ·
+    <a class="text-violet-300 underline-offset-2 hover:underline" href="/legal/delete-account">Delete account</a>
   </footer>
 </main>
 <script>

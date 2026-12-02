@@ -92,7 +92,10 @@ class Shop extends ChangeNotifier {
       _prefs = await SharedPreferences.getInstance();
       final p = _prefs!;
       onboarded = p.getBool('onboarded') ?? false;
-      liveNebula.value = p.getBool('liveBackground') ?? false;
+      // The animated space scene is on unless the shopper switched it off
+      // (a new setting: the old one saved "off" for everyone).
+      liveNebula.value = p.getBool('animatedSpace') ?? true;
+      p.remove('liveBackground');
       userName = p.getString('userName');
       if (userName?.trim().isEmpty ?? false) userName = null;
       userEmail = p.getString('userEmail');
@@ -144,7 +147,7 @@ class Shop extends ChangeNotifier {
     final p = _prefs;
     if (p == null) return;
     p.setBool('onboarded', onboarded);
-    p.setBool('liveBackground', liveNebula.value);
+    p.setBool('animatedSpace', liveNebula.value);
     if (userName != null) p.setString('userName', userName!);
     if (userEmail != null) p.setString('userEmail', userEmail!);
     if (_token == null) {

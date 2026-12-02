@@ -45,7 +45,7 @@ node tool/seed_firestore.mjs                 # creates the owner account, upload
 ./scripts/deploy_firebase.ps1 -Only admin    # just the dashboard
 ```
 
-The web shop is served at https://feriwala.web.app and can be installed from the browser (it always loads the newest version). https://feriwala.web.app/get is the page to share: it downloads the newest Android APK (which then updates itself) or installs the web app. The old address feriwala-g10-shop.web.app forwards there. `lib/firebase_options.dart` and `android/app/google-services.json` hold the public client config (safe to commit; access is controlled by the rules).
+The web shop is served at https://feriwala.web.app (privacy policy and account deletion pages at `/legal/...`, copied from `docs/` on deploy) and can be installed from the browser (it always loads the newest version). https://feriwala.web.app/get is the page to share: it downloads the newest Android APK (which then updates itself) or installs the web app. The old address feriwala-g10-shop.web.app forwards there. The /get page is styled with Tailwind CSS: after editing `web/get.html`, rebuild `web/get.css` with the command at the top of `tool/tailwind/tailwind.config.js`. `lib/firebase_options.dart` and `android/app/google-services.json` hold the public client config (safe to commit; access is controlled by the rules).
 
 ## Google Play
 

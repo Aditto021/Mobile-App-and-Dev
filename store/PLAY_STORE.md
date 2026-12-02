@@ -49,8 +49,8 @@ Everything Play Console asks for, in the order it asks. Files in this folder:
 
 - App category: **Shopping**
 - Contact email: the address in `Brand.supportEmail` (must be a real inbox)
-- Website: `https://aditto021.github.io/Mobile-App-and-Dev`
-- Privacy policy: `https://aditto021.github.io/Mobile-App-and-Dev/privacy-policy.html`
+- Website: `https://feriwala.web.app`
+- Privacy policy: `https://feriwala.web.app/legal/privacy-policy`
 
 ## 4. App content (Policy → App content)
 
@@ -72,7 +72,7 @@ Everything Play Console asks for, in the order it asks. Files in this folder:
 |---|---|
 | Collects or shares required user data types? | **Yes** (collects; shares nothing) |
 | Encrypted in transit? | **Yes** (https only in release builds) |
-| Way to request deletion? | **Yes** — in the app (Account → Delete account) and `https://aditto021.github.io/Mobile-App-and-Dev/delete-account.html` |
+| Way to request deletion? | **Yes** — in the app (Account → Delete account) and `https://feriwala.web.app/legal/delete-account` |
 | Personal info → Name | Collected, not shared, **optional**, purpose *Account management* |
 | Personal info → Email address | Collected, not shared, optional, *Account management* |
 | Personal info → Phone number | Collected (if used to sign up), optional, *Account management* |
@@ -83,7 +83,7 @@ Everything Play Console asks for, in the order it asks. Files in this folder:
 
 Data is not processed ephemerally (it is saved), it is not used for ads or analytics, and nothing is shared with third parties. Google Firebase stores it as a service provider, which Play does not count as sharing.
 
-**Account deletion URL** (asked separately): `https://aditto021.github.io/Mobile-App-and-Dev/delete-account.html`
+**Account deletion URL** (asked separately): `https://feriwala.web.app/legal/delete-account`
 
 ## 5. Testing before production
 
@@ -91,7 +91,7 @@ New personal developer accounts must run a **closed test with at least 12 tester
 
 ## 6. Before you press "Publish"
 
-- [ ] Enable GitHub Pages: repository **Settings → Pages → Deploy from a branch → `main` / `/docs`**. Check that the privacy and delete-account links open.
+- [x] Privacy policy and delete-account pages are live on the shop site (`/legal/...`, copied from `docs/` by `scripts/deploy_firebase.ps1`).
 - [ ] Put a real support inbox in `lib/core/config/brand_config.dart` (`supportEmail`) and in `docs/*.html`, then rebuild.
 - [ ] Firestore rules deployed (`./scripts/deploy_firebase.ps1 -Only rules`) and the admin dashboard reachable at https://feriwala-admin.web.app.
 - [ ] Product photos and seller names come from real marketplace listings, and some photos carry that marketplace's sale banners. Play can remove apps for using other companies' images or brands without permission (Intellectual Property and Impersonation policies). For a public release, use photos you have the right to use, or keep the release to closed testing for the course.

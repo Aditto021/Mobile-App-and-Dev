@@ -42,7 +42,7 @@ class Brand {
   static const supportEmail = 'support@feriwala.com';
 
   /// Public pages (GitHub Pages, from docs/ in the repository).
-  static const website = 'https://aditto021.github.io/Mobile-App-and-Dev';
+  static const website = 'https://feriwala.web.app';
   static const privacyPolicyUrl = '$website/privacy-policy.html';
   static const deleteAccountUrl = '$website/delete-account.html';
   static const orderPrefix = 'FW';
