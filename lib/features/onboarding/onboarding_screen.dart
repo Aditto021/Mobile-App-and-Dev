@@ -265,126 +265,129 @@ class _OrbitIllustrationState extends State<OrbitIllustration>
     return LayoutBuilder(
       builder: (context, box) {
         final s = math.min(box.maxWidth, box.maxHeight) * 0.92;
-        return SizedBox.square(
-          dimension: s,
-          child: AnimatedBuilder(
-            animation: _c,
-            builder: (_, _) {
-              final items = <(double depth, Widget w)>[];
-              final n = p.orbit.length;
-              for (var i = 0; i < n; i++) {
-                final a = (_c.value + i / n) * math.pi * 2;
-                final x = math.cos(a) * s * 0.42;
-                final z = math.sin(a); // -1 back .. 1 front
-                final y = z * s * 0.13 - x * 0.18;
-                final scale = 0.7 + 0.35 * (z + 1) / 2;
-                items.add((
-                  z,
-                  Transform.translate(
-                    offset: Offset(x, y),
-                    child: Transform.scale(
-                      scale: scale,
-                      child: Opacity(
-                        opacity: 0.45 + 0.55 * (z + 1) / 2,
-                        child: Glass(
-                          radius: 20,
-                          blur: 8,
-                          opacity: 0.12,
-                          child: SizedBox.square(
-                            dimension: 58,
-                            child: Icon(
-                              p.orbit[i],
-                              color: Color.lerp(Colors.white, p.accent, 0.5),
-                              size: 26,
+        // Own layer: the orbit repaints without the page's text and buttons.
+        return RepaintBoundary(
+          child: SizedBox.square(
+            dimension: s,
+            child: AnimatedBuilder(
+              animation: _c,
+              builder: (_, _) {
+                final items = <(double depth, Widget w)>[];
+                final n = p.orbit.length;
+                for (var i = 0; i < n; i++) {
+                  final a = (_c.value + i / n) * math.pi * 2;
+                  final x = math.cos(a) * s * 0.42;
+                  final z = math.sin(a); // -1 back .. 1 front
+                  final y = z * s * 0.13 - x * 0.18;
+                  final scale = 0.7 + 0.35 * (z + 1) / 2;
+                  items.add((
+                    z,
+                    Transform.translate(
+                      offset: Offset(x, y),
+                      child: Transform.scale(
+                        scale: scale,
+                        child: Opacity(
+                          opacity: 0.45 + 0.55 * (z + 1) / 2,
+                          child: Glass(
+                            radius: 20,
+                            blur: 8,
+                            opacity: 0.12,
+                            child: SizedBox.square(
+                              dimension: 58,
+                              child: Icon(
+                                p.orbit[i],
+                                color: Color.lerp(Colors.white, p.accent, 0.5),
+                                size: 26,
+                              ),
                             ),
                           ),
                         ),
                       ),
                     ),
-                  ),
-                ));
-              }
-              items.sort((a, b) => a.$1.compareTo(b.$1));
-              final back = items.where((e) => e.$1 < 0).map((e) => e.$2);
-              final front = items.where((e) => e.$1 >= 0).map((e) => e.$2);
-              return Stack(
-                alignment: Alignment.center,
-                children: [
-                  // glow
-                  Container(
-                    width: s * 0.8,
-                    height: s * 0.8,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      gradient: RadialGradient(
-                        colors: [
-                          p.accent.withValues(alpha: 0.35),
-                          Colors.transparent,
-                        ],
-                      ),
-                    ),
-                  ),
-                  // ring
-                  Transform.rotate(
-                    angle: -0.2,
-                    child: Container(
-                      width: s * 0.92,
-                      height: s * 0.3,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.all(
-                          Radius.elliptical(s * 0.46, s * 0.15),
-                        ),
-                        border: Border.all(
-                          color: Colors.white.withValues(alpha: 0.12),
-                        ),
-                      ),
-                    ),
-                  ),
-                  ...back,
-                  // planet
-                  Transform.translate(
-                    offset: Offset(0, math.sin(_c.value * math.pi * 4) * 6),
-                    child: Container(
-                      width: s * 0.38,
-                      height: s * 0.38,
+                  ));
+                }
+                items.sort((a, b) => a.$1.compareTo(b.$1));
+                final back = items.where((e) => e.$1 < 0).map((e) => e.$2);
+                final front = items.where((e) => e.$1 >= 0).map((e) => e.$2);
+                return Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    // glow
+                    Container(
+                      width: s * 0.8,
+                      height: s * 0.8,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        gradient: LinearGradient(
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
+                        gradient: RadialGradient(
                           colors: [
-                            Color.lerp(p.accent, Colors.white, 0.25)!,
-                            AppColors.violet,
-                            const Color(0xFF3B0764),
+                            p.accent.withValues(alpha: 0.35),
+                            Colors.transparent,
                           ],
                         ),
-                        boxShadow: [
-                          BoxShadow(
-                            color: p.accent.withValues(alpha: 0.6),
-                            blurRadius: 60,
-                            spreadRadius: 4,
-                          ),
-                          BoxShadow(
-                            color: Colors.white.withValues(alpha: 0.25),
-                            blurRadius: 2,
-                            offset: const Offset(-2, -2),
-                          ),
-                        ],
-                        border: Border.all(
-                          color: Colors.white.withValues(alpha: 0.35),
-                        ),
-                      ),
-                      child: Icon(
-                        p.center,
-                        size: s * 0.15,
-                        color: Colors.white,
                       ),
                     ),
-                  ),
-                  ...front,
-                ],
-              );
-            },
+                    // ring
+                    Transform.rotate(
+                      angle: -0.2,
+                      child: Container(
+                        width: s * 0.92,
+                        height: s * 0.3,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.all(
+                            Radius.elliptical(s * 0.46, s * 0.15),
+                          ),
+                          border: Border.all(
+                            color: Colors.white.withValues(alpha: 0.12),
+                          ),
+                        ),
+                      ),
+                    ),
+                    ...back,
+                    // planet
+                    Transform.translate(
+                      offset: Offset(0, math.sin(_c.value * math.pi * 4) * 6),
+                      child: Container(
+                        width: s * 0.38,
+                        height: s * 0.38,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          gradient: LinearGradient(
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
+                            colors: [
+                              Color.lerp(p.accent, Colors.white, 0.25)!,
+                              AppColors.violet,
+                              const Color(0xFF3B0764),
+                            ],
+                          ),
+                          boxShadow: [
+                            BoxShadow(
+                              color: p.accent.withValues(alpha: 0.6),
+                              blurRadius: 60,
+                              spreadRadius: 4,
+                            ),
+                            BoxShadow(
+                              color: Colors.white.withValues(alpha: 0.25),
+                              blurRadius: 2,
+                              offset: const Offset(-2, -2),
+                            ),
+                          ],
+                          border: Border.all(
+                            color: Colors.white.withValues(alpha: 0.35),
+                          ),
+                        ),
+                        child: Icon(
+                          p.center,
+                          size: s * 0.15,
+                          color: Colors.white,
+                        ),
+                      ),
+                    ),
+                    ...front,
+                  ],
+                );
+              },
+            ),
           ),
         );
       },

@@ -7,6 +7,7 @@
 /// _SpinLoopState.
 library;
 
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/gestures.dart';
@@ -77,7 +78,21 @@ class _Tilt3DState extends State<Tilt3D> {
   }
 
   void _rest() {
+    _press?.cancel();
+    _press = null;
     if (_target != Offset.zero) setState(() => _target = Offset.zero);
+  }
+
+  /// A touch tilts the card only once it is clearly a press: a finger that
+  /// starts moving is a scroll, and tilting under it would add work to
+  /// every frame of the scroll for nothing.
+  Timer? _press;
+  Offset _downAt = Offset.zero;
+
+  @override
+  void dispose() {
+    _press?.cancel();
+    super.dispose();
   }
 
   @override
@@ -87,10 +102,19 @@ class _Tilt3DState extends State<Tilt3D> {
       onHover: (e) => _aim(e.localPosition),
       onExit: (_) => _rest(),
       child: Listener(
-        // Touch tilts toward where the finger lands; moves are ignored so a
-        // scroll that starts on a card doesn't make it wobble.
+        // Touch tilts toward where the finger rests; a scroll that starts on
+        // a card leaves it still.
         onPointerDown: (e) {
-          if (e.kind == PointerDeviceKind.touch) _aim(e.localPosition);
+          if (e.kind != PointerDeviceKind.touch) return;
+          _downAt = e.localPosition;
+          _press?.cancel();
+          _press = Timer(kPressTimeout, () => _aim(_downAt));
+        },
+        onPointerMove: (e) {
+          if (e.kind == PointerDeviceKind.touch &&
+              (e.localPosition - _downAt).distance > kTouchSlop) {
+            _rest();
+          }
         },
         onPointerUp: (e) {
           if (e.kind == PointerDeviceKind.touch) _rest();
@@ -122,25 +146,31 @@ class _Tilt3DState extends State<Tilt3D> {
                   child!,
                   if (widget.glare)
                     Positioned.fill(
-                      child: IgnorePointer(
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(widget.radius),
-                          child: DecoratedBox(
-                            decoration: BoxDecoration(
-                              gradient: RadialGradient(
-                                center: Alignment(t.dx, t.dy),
-                                radius: 1.1,
-                                colors: [
-                                  Colors.white.withValues(
-                                    alpha: 0.22 * strength,
+                      // At rest the glare is invisible, so nothing is drawn
+                      // (no clip or gradient for every card in a grid).
+                      child: strength < 0.001
+                          ? const SizedBox.shrink()
+                          : IgnorePointer(
+                              child: ClipRRect(
+                                borderRadius: BorderRadius.circular(
+                                  widget.radius,
+                                ),
+                                child: DecoratedBox(
+                                  decoration: BoxDecoration(
+                                    gradient: RadialGradient(
+                                      center: Alignment(t.dx, t.dy),
+                                      radius: 1.1,
+                                      colors: [
+                                        Colors.white.withValues(
+                                          alpha: 0.22 * strength,
+                                        ),
+                                        Colors.white.withValues(alpha: 0),
+                                      ],
+                                    ),
                                   ),
-                                  Colors.white.withValues(alpha: 0),
-                                ],
+                                ),
                               ),
                             ),
-                          ),
-                        ),
-                      ),
                     ),
                 ],
               ),
@@ -192,6 +222,8 @@ class _SpinLoopState extends State<_SpinLoop>
   }
 
   @override
-  Widget build(BuildContext context) =>
-      RotationTransition(turns: _c, child: widget.child);
+  // Its own layer: the spin repaints only this ring, not the screen.
+  Widget build(BuildContext context) => RepaintBoundary(
+    child: RotationTransition(turns: _c, child: widget.child),
+  );
 }

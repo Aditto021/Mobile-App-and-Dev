@@ -163,44 +163,47 @@ class _OrderCard extends StatelessWidget {
                 for (var i = 0; i < _steps.length; i++) ...[
                   Column(
                     children: [
-                      AnimatedContainer(
-                            duration: const Duration(milliseconds: 500),
-                            width: 36,
-                            height: 36,
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              gradient: i <= s ? AppColors.brandGradient : null,
-                              color: i <= s
-                                  ? null
-                                  : Colors.white.withValues(alpha: 0.06),
-                              boxShadow: i == s
-                                  ? [
-                                      BoxShadow(
-                                        color: AppColors.magenta.withValues(
-                                          alpha: 0.7,
-                                        ),
-                                        blurRadius: 16,
-                                      ),
-                                    ]
-                                  : null,
-                            ),
-                            child: Icon(
-                              _steps[i].$1,
-                              size: 17,
-                              color: i <= s
-                                  ? Colors.white
-                                  : AppColors.textFaint,
-                            ),
-                          )
-                          .animate(
-                            target: i == s && s < 3 ? 1 : 0,
-                            onPlay: (c) => c.repeat(reverse: true),
-                          )
-                          .scaleXY(
-                            end: 1.12,
-                            duration: 900.ms,
-                            curve: Curves.easeInOut,
-                          ),
+                      // Own layer: the pulse repaints only this dot.
+                      RepaintBoundary(
+                        child: AnimatedContainer(
+                                duration: const Duration(milliseconds: 500),
+                                width: 36,
+                                height: 36,
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  gradient: i <= s ? AppColors.brandGradient : null,
+                                  color: i <= s
+                                      ? null
+                                      : Colors.white.withValues(alpha: 0.06),
+                                  boxShadow: i == s
+                                      ? [
+                                          BoxShadow(
+                                            color: AppColors.magenta.withValues(
+                                              alpha: 0.7,
+                                            ),
+                                            blurRadius: 16,
+                                          ),
+                                        ]
+                                      : null,
+                                ),
+                                child: Icon(
+                                  _steps[i].$1,
+                                  size: 17,
+                                  color: i <= s
+                                      ? Colors.white
+                                      : AppColors.textFaint,
+                                ),
+                              )
+                              .animate(
+                                target: i == s && s < 3 ? 1 : 0,
+                                onPlay: (c) => c.repeat(reverse: true),
+                              )
+                              .scaleXY(
+                                end: 1.12,
+                                duration: 900.ms,
+                                curve: Curves.easeInOut,
+                              ),
+                      ),
                       const SizedBox(height: 5),
                       Text(
                         _steps[i].$2,

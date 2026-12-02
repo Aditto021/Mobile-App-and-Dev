@@ -754,16 +754,19 @@ class _SlideToPayState extends State<SlideToPay>
               Center(
                 child: Opacity(
                   opacity: _busy ? 0 : 1 - pct,
-                  child:
-                      Text(
-                            widget.label,
-                            style: const TextStyle(
-                              fontWeight: FontWeight.w700,
-                              fontSize: 15,
-                            ),
-                          )
-                          .animate(onPlay: (c) => c.repeat())
-                          .shimmer(duration: 1800.ms, color: Colors.white),
+                  // Own layer: the looping shimmer repaints only the label.
+                  child: RepaintBoundary(
+                    child:
+                        Text(
+                              widget.label,
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w700,
+                                fontSize: 15,
+                              ),
+                            )
+                            .animate(onPlay: (c) => c.repeat())
+                            .shimmer(duration: 1800.ms, color: Colors.white),
+                  ),
                 ),
               ),
               if (_busy)

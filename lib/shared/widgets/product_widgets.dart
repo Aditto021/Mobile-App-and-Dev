@@ -2,7 +2,8 @@
 /// rating, discount chip, heart button, product card and add button.
 ///
 /// Contains: ProductImage, ShimmerBox, PriceTag, RatingRow, DiscountChip,
-/// HeartButton, ProductCard, _ProductCardState, AddButton, Entrance.
+/// HeartButton, ProductCard, _ProductCardState, AddButton, Entrance,
+/// scrolledAway.
 library;
 
 import 'package:cached_network_image/cached_network_image.dart';
@@ -413,12 +414,16 @@ class AddButton extends StatelessWidget {
   }
 }
 
-/// Staggered entrance used for grid/list items.
+/// Staggered entrance used for grid/list items. It plays when a screen
+/// opens. Items that appear because the shopper scrolled are shown as they
+/// are: animating every card that scrolls in would cost frames mid-fling
+/// (and replay each time a card comes back into view).
 extension Entrance on Widget {
   Widget entrance(int index, {int baseMs = 0}) => Builder(
     builder: (context) {
       if (MediaQuery.disableAnimationsOf(context) ||
-          MediaQuery.accessibleNavigationOf(context)) {
+          MediaQuery.accessibleNavigationOf(context) ||
+          scrolledAway(context)) {
         return this;
       }
       // A short 3D rise: the item swings up from a slight backward tilt.
@@ -443,4 +448,21 @@ extension Entrance on Widget {
           );
     },
   );
+}
+
+/// True when any list this [context] sits in has been scrolled from its
+/// start, i.e. the widget is being built because the shopper scrolled to
+/// it rather than because the screen just opened.
+bool scrolledAway(BuildContext context) {
+  var scrollable = Scrollable.maybeOf(context);
+  while (scrollable != null) {
+    final position = scrollable.position;
+    if (position.hasPixels &&
+        position.hasContentDimensions &&
+        position.pixels > position.minScrollExtent + 1) {
+      return true;
+    }
+    scrollable = Scrollable.maybeOf(scrollable.context);
+  }
+  return false;
 }
