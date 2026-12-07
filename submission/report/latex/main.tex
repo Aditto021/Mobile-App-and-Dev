@@ -1,0 +1,200 @@
+% CSE 464 Mobile App Development -- Final Project Report, Group G-10 (FeriWala)
+% Build: pdflatex main && pdflatex main && pdflatex main   (or upload the folder to Overleaf, compiler pdfLaTeX)
+\documentclass[11pt,a4paper,oneside]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{textcomp}
+\usepackage[a4paper,margin=1in,headheight=15pt]{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{setspace}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage[font=small,labelfont=bf,skip=6pt]{caption}
+\usepackage{subcaption}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,shapes.multipart,fit,calc,trees}
+\usepackage{pgfgantt}
+\usepackage{titlesec}
+\titleformat{\chapter}[display]{\normalfont\bfseries}{\large\chaptertitlename\ \thechapter}{4pt}{\LARGE}
+\titlespacing*{\chapter}{0pt}{-18pt}{14pt}
+\titlespacing*{\section}{0pt}{1.0ex plus .5ex}{0.6ex}
+\titlespacing*{\subsection}{0pt}{0.9ex plus .4ex}{0.4ex}
+\titlespacing*{\subsubsection}{0pt}{0.8ex plus .3ex}{0.3ex}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\hypersetup{pdftitle={FeriWala: Final Project Report, CSE 464, Group G-10},pdfauthor={Group G-10: Mohammad Abrar Akhtar Aman, Tanvir Ahmed Aditto, Zarin Tabassum Medha},pdfsubject={Mobile App Development (CSE 464)}}
+
+\setstretch{1.08}
+\setlength{\parskip}{0.3em}
+\setlist{itemsep=0.2em,topsep=0.35em}
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.08}\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}\setcounter{totalnumber}{4}
+\raggedbottom
+\setlength{\LTpre}{0.5em}\setlength{\LTpost}{0.5em}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+
+% Black-and-white code listings
+\lstset{basicstyle=\ttfamily\scriptsize,frame=single,columns=fullflexible,keepspaces=true,
+  breaklines=true,numbers=left,numberstyle=\tiny,xleftmargin=1.6em,framexleftmargin=1.4em,
+  keywordstyle=\bfseries,commentstyle=\itshape,showstringspaces=false,
+  morekeywords={final,var,await,async,class,extends,return,if,else,for,throw,const,void,int,String,bool},
+  literate={৳}{Tk}1}
+\renewcommand{\lstlistingname}{Code}
+
+% Diagram styles (black and white)
+\tikzset{
+  box/.style={draw,rounded corners=2pt,align=center,font=\small,inner sep=4pt,minimum height=0.8cm},
+  sbox/.style={draw,align=center,font=\footnotesize,inner sep=3pt},
+  arr/.style={-{Stealth[length=2.2mm]},thick},
+  darr/.style={-{Stealth[length=2.2mm]},thick,dashed},
+  ent/.style={draw,rectangle split,rectangle split parts=2,align=left,font=\footnotesize,inner sep=3pt,rectangle split part fill={black!8,white}},
+}
+\newcommand{\actor}[3]{% name, position, label
+  \begin{scope}[shift={#2}]
+    \draw (0,0.55) circle (0.15); \draw (0,0.4) -- (0,0); \draw (-0.25,0.28) -- (0.25,0.28);
+    \draw (0,0) -- (-0.18,-0.32); \draw (0,0) -- (0.18,-0.32);
+    \node[font=\footnotesize,align=center] (#1) at (0,-0.78) {#3};
+  \end{scope}}
+
+% Running header: section number and title in slanted capitals; footer "Page N of M"
+\renewcommand{\chaptermark}[1]{\markboth{\thechapter.\ \MakeUppercase{#1}}{\thechapter.\ \MakeUppercase{#1}}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection.\ \MakeUppercase{#1}}}
+\fancypagestyle{main}{\fancyhf{}\fancyhead[L]{\slshape\MakeUppercase{\rightmark}}\fancyfoot[C]{Page \thepage\ of \pageref*{LastPage}}\renewcommand{\headrulewidth}{0.4pt}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{Page \thepage\ of \pageref*{LastPage}}\renewcommand{\headrulewidth}{0pt}}
+\fancypagestyle{front}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+\newcommand{\frontchapter}[1]{\chapter*{#1}\addcontentsline{toc}{chapter}{#1}\thispagestyle{front}}
+\newcommand{\phone}[2]{\begin{subfigure}[t]{0.205\linewidth}\centering\includegraphics[width=\linewidth]{figures/#1}\caption{#2}\end{subfigure}}
+\newcommand{\phonew}[3]{\begin{subfigure}[t]{#3\linewidth}\centering\includegraphics[width=\linewidth]{figures/#1}\caption{#2}\end{subfigure}}
+
+\begin{document}
+
+% ---------------- title page ----------------
+\begin{titlepage}
+\begin{center}
+\includegraphics[width=4.2cm]{iub-logo.png}\par\vspace{0.8em}
+{\Large\bfseries INDEPENDENT UNIVERSITY, BANGLADESH\par}\vspace{1.2em}
+{\large A Final Project Report on\par}\vspace{0.6em}
+{\LARGE\bfseries FeriWala: Design and Development of a Cross-Platform E-commerce Mobile Application with Flutter and Firebase\par}\vspace{1.4em}
+{\large\bfseries Course: Mobile App Development (CSE 464)\par}\vspace{1.2em}
+{\large Submitted by\par}\vspace{0.3em}
+{\large\bfseries Group G-10\par}\vspace{0.6em}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|c|}
+\hline
+\textbf{Name} & \textbf{Student ID}\\ \hline
+Mohammad Abrar Akhtar Aman & 2110660\\ \hline
+Tanvir Ahmed Aditto & 2110457\\ \hline
+Zarin Tabassum Medha & 2222497\\ \hline
+\end{tabular}\par\vspace{1.4em}
+{\large Submitted to\par}\vspace{0.3em}
+{\Large\bfseries Md. Abu Kaoser\par}\vspace{0.2em}
+{\large Course Instructor\par}
+{\large Department of Computer Science \& Engineering\\ Independent University, Bangladesh\par}\vspace{1.4em}
+{\Large\bfseries Autumn, 2026\par}\vspace{0.5em}
+{\large Date of Submission: December 2026\par}
+\end{center}
+\end{titlepage}
+
+% ---------------- front matter ----------------
+\pagenumbering{roman}
+\pagestyle{front}
+
+\frontchapter{Attestation}
+We, the members of Group G-10, declare that this report, ``FeriWala: Design and Development of a Cross-Platform E-commerce Mobile Application with Flutter and Firebase'', is our own account of the final project we carried out for the course Mobile App Development (CSE 464) at Independent University, Bangladesh, in the Autumn 2026 semester, between October and December 2026.
+
+The application, diagrams, measurements and screenshots in this report come from our project. Where we relied on the work of other people, for example open-source packages, vendor documentation, product data and photographs from public online listings, or published studies, the source is named and cited. No part of this report has been submitted for any other course.
+
+\vspace{2em}
+\noindent\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{@{}p{0.42\linewidth}p{0.18\linewidth}p{0.3\linewidth}@{}}
+\textbf{Name} & \textbf{ID} & \textbf{Signature}\\
+Mohammad Abrar Akhtar Aman & 2110660 & \rule{\linewidth}{0.4pt}\\
+Tanvir Ahmed Aditto & 2110457 & \rule{\linewidth}{0.4pt}\\
+Zarin Tabassum Medha & 2222497 & \rule{\linewidth}{0.4pt}\\
+\end{tabular}
+
+\frontchapter{Acknowledgement}
+First of all we thank the Almighty for giving us the health and patience to finish this project. We are grateful to our families, who supported us through a busy semester and many late nights of building and testing.
+
+We are sincerely thankful to our course instructor, Md. Abu Kaoser, for the hands-on way he taught Mobile App Development. The course repository, with one branch per topic from Dart basics to state management with Provider, gave us the foundation on which FeriWala was built, and his insistence on validation, clean structure and every member contributing shaped how we organised the work.
+
+We also thank our classmates who installed early versions of the app on their phones and told us what felt slow or confusing, and Independent University, Bangladesh, for the courses that prepared us to take an idea to a working, published product. Finally, we thank the people who build and share open-source tools such as Flutter, Dart, Firebase and the many packages we used.
+
+\frontchapter{Letter of Transmittal}
+{\setlength{\parskip}{0.5em}
+December 2026\\
+Md. Abu Kaoser\\
+Course Instructor, Mobile App Development (CSE 464)\\
+Department of Computer Science \& Engineering, School of Engineering, Technology \& Sciences\\
+Independent University, Bangladesh\\
+\textbf{Subject}: Submission of the final project report for CSE 464
+
+\vspace{0.8em}
+
+Respected Sir,
+
+\indent With due respect, we submit our final project report, ``FeriWala: Design and Development of a Cross-Platform E-commerce Mobile Application with Flutter and Firebase''. FeriWala is our own shopping application for Bangladesh, designed and built by our three-member team, Group G-10, as the final project of the course.
+
+\indent We built the Android application and the web shop from one Flutter code base, a Firebase backend for accounts, carts and orders, a separate web dashboard where the shop team confirms and ships orders, and an optional REST server written in Dart. The app was tested with 82 automated tests and live end-to-end checks, and it is released through GitHub, with an in-app updater that offers new versions to installed phones, and a Google Play bundle.
+
+\indent The report explains the background, planning, analysis and design, implementation and testing, the results, and the lessons we learned. We would be happy to give any further explanation you need. Thank you for your guidance throughout the semester.
+
+\vspace{0.8em}
+
+\noindent Yours sincerely,
+
+\vspace{1.4em}
+\noindent\begin{tabular}{@{}lll@{}}
+Mohammad Abrar Akhtar Aman & \hspace{1em} & ID: 2110660\\
+Tanvir Ahmed Aditto & & ID: 2110457\\
+Zarin Tabassum Medha & & ID: 2222497\\
+\end{tabular}\\[0.4em]
+Group G-10, Department of Computer Science \& Engineering\\
+Independent University, Bangladesh
+}
+
+\chapter*{\centering Abstract}\addcontentsline{toc}{chapter}{Abstract}\thispagestyle{front}
+Online shopping in Bangladesh happens mostly on phones, and shoppers expect cash on delivery, mobile wallets and clear order tracking. This report presents FeriWala, a cross-platform e-commerce application that Group G-10 designed, built, tested and released for the course Mobile App Development (CSE 464). One Flutter 3.47 code base produces the Android app and the web shop. The catalogue holds 210 real products in 14 categories. Shoppers can browse, search, save a wishlist, apply a voucher, and check out by cash on delivery or with demonstration bKash, Nagad and card payments, then follow each order through the stages placed, confirmed, shipped and delivered. State is managed with Provider and kept on the device with shared preferences, so the app keeps working offline and syncs later. The backend is Google Firebase: Authentication for accounts and Cloud Firestore for products, profiles and orders, protected by security rules that let shoppers touch only their own data. Checkout runs as one Firestore transaction that checks and lowers stock. A separate Flutter web dashboard lets the shop team watch orders live, move them through their stages, and manage products, customers and admins. An optional REST server written in Dart is also included. The interface uses a glass design with 3D motion, an animated space background with an automatic economy mode, high refresh rate support and two themes. The project passes 82 automated Flutter tests and 17 server tests as well as live end-to-end checks. A GitHub Actions pipeline publishes every change as a signed release that installed phones are offered automatically, and a signed Google Play bundle is ready. The report also discusses sustainability, ethics and the lessons we learned.
+
+\vspace{1em}
+\noindent\textbf{\textit{Keywords}}--- Mobile application, Flutter, Dart, Firebase, Cloud Firestore, e-commerce, Provider, offline-first, security rules, continuous delivery, software testing
+
+\cleardoublepage
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+\tableofcontents\thispagestyle{front}
+\listoffigures\thispagestyle{front}
+\listoftables\thispagestyle{front}
+
+% ---------------- body ----------------
+\cleardoublepage
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{Page \thepage\ of \pageref*{LastPage}}\renewcommand{\headrulewidth}{0pt}}
+\pagenumbering{arabic}
+\pagestyle{main}
+\input{chapters/ch1}
+\input{chapters/ch2}
+\input{chapters/ch3}
+\input{chapters/ch4}
+\input{chapters/ch5}
+\input{chapters/ch6}
+\input{chapters/ch7}
+\input{chapters/ch8}
+\input{chapters/ch9}
+
+% ---------------- bibliography ----------------
+\cleardoublepage
+\markboth{BIBLIOGRAPHY}{BIBLIOGRAPHY}
+\renewcommand{\bibname}{Bibliography}
+\input{chapters/references}
+
+\end{document}

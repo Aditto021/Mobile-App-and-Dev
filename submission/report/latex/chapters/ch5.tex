@@ -1,0 +1,566 @@
+\chapter{Body of the Project}
+
+\section{Work Description}
+
+FeriWala was built in five increments, each released to phones as soon as it worked:
+
+\begin{enumerate}
+  \item \textbf{Look and skeleton} (early November): brand configuration, the violet deep-space theme, glass widgets, the cycle-vendor splash, onboarding, sign in and sign up, and the bottom navigation.
+  \item \textbf{Shopping} (November): home, categories, product listing with sort and filter, product page, search, wishlist, cart with voucher, checkout with a 3D card preview, order success and orders.
+  \item \textbf{Data and release}: the 210-product catalogue, offline storage with Provider and shared preferences, the Dart REST server, the GitHub Actions release pipeline, the in-app updater and the Google Play build (first automatic release, version 1.3.12, on 12 November).
+  \item \textbf{Cloud and admin} (late November): the Firebase backend with security rules, the checkout transaction and the admin dashboard.
+  \item \textbf{Going live and polish} (early December): live end-to-end testing and fixes, the download page, privacy and account deletion pages, the animated background with economy mode, 120~Hz tuning, the new logo, and the light theme (version 1.3.19).
+\end{enumerate}
+
+\section{Requirement Analysis}
+
+\subsubsection*{Rich Picture}
+
+Figure~\ref{fig:rich} places FeriWala among the people and systems around it: shoppers on phones and browsers, the shop team on the admin dashboard, Firebase in the cloud, GitHub, which builds and hosts releases, and the public listings that supplied the catalogue.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\node[box,very thick,text width=3.0cm,minimum height=1.3cm] (sys) at (0,0) {\textbf{FeriWala}\\Flutter app (Android, web)};
+\node[box,text width=3.4cm] (fb) at (0,2.5) {Firebase\\Auth, Firestore, Hosting};
+\node[box,text width=2.6cm] (listings) at (-4.6,2.5) {Public listings\\(catalogue source)};
+\node[box,text width=2.9cm] (gh) at (0,-2.4) {GitHub\\code, CI, releases};
+\node[box,text width=2.4cm] (dash) at (4.4,0) {Admin dashboard\\(Flutter web)};
+\actor{shop}{(-5.2,0.15)}{Shopper\\(phone or browser)}
+\actor{adm}{(7.3,0.15)}{Shop team\\(admins)}
+\draw[arr] (-4.75,0.25) -- node[above,font=\scriptsize]{browse, buy, track} (sys.west);
+\draw[arr] (sys) -- node[right,font=\scriptsize]{accounts, carts, orders} (fb);
+\draw[arr] (gh) -- node[right,font=\scriptsize]{tested, signed updates} (sys);
+\draw[darr] (listings) -- node[above,font=\scriptsize,sloped]{210 products} (sys.north west);
+\draw[arr] (6.85,0.25) -- (dash.east);
+\draw[arr] (dash.north) |- node[above,font=\scriptsize,pos=0.75]{confirm, ship, deliver} (fb.east);
+\end{tikzpicture}
+\caption{Rich picture of FeriWala and its surroundings}\label{fig:rich}
+\end{figure}
+
+\subsubsection*{Stakeholders}
+
+{\small\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{|p{0.2\linewidth}|p{0.36\linewidth}|p{0.36\linewidth}|}
+\caption{Stakeholders and their interests}\label{tab:stake}\\
+\hline
+\textbf{Stakeholder} & \textbf{Role} & \textbf{Main interest}\\ \hline
+\endfirsthead
+\hline
+\textbf{Stakeholder} & \textbf{Role} & \textbf{Main interest}\\ \hline
+\endhead
+Shoppers & Browse, buy and track orders & Fast, trustworthy app; cash on delivery; clear prices and status\\ \hline
+Shop team (admins) & Confirm, ship, deliver or cancel orders; manage products & See new orders at once; accurate stock; simple tools\\ \hline
+Shop owner & Owns the catalogue and grants admin access & Control over who can run the shop; data safety\\ \hline
+Course instructor & Evaluates the project & Course topics applied well; working, tested, explained app\\ \hline
+Development team (G-10) & Builds and maintains the app & Clear structure, automated tests, painless releases\\ \hline
+Platform providers & Google (Firebase, Play), GitHub & Use within their policies and quotas\\ \hline
+\end{longtable}}
+
+\subsubsection*{Functional and Non-Functional Requirements}
+
+{\small\renewcommand{\arraystretch}{1.1}
+\begin{longtable}{|c|p{0.82\linewidth}|}
+\caption{Functional requirements}\label{tab:fr}\\
+\hline
+\textbf{ID} & \textbf{Requirement}\\ \hline
+\endfirsthead
+\hline
+\textbf{ID} & \textbf{Requirement}\\ \hline
+\endhead
+FR1 & A shopper can sign up and sign in with an email address or a Bangladeshi mobile number and a password, reset the password, or continue as a guest to browse.\\ \hline
+FR2 & The app shows the catalogue by category, with deals, top-rated products and promotional banners on the home screen.\\ \hline
+FR3 & A shopper can search by name or brand, and sort and filter the results by popularity, price, rating and discount.\\ \hline
+FR4 & The product page shows photos, price, discount, rating, seller, delivery and return information, colour and quantity.\\ \hline
+FR5 & A shopper can keep a wishlist and a cart, change quantities and apply the voucher FERIWALA10.\\ \hline
+FR6 & Checkout collects the delivery address and a payment method (cash on delivery, or demo bKash, Nagad or card) and requires a signed-in account.\\ \hline
+FR7 & An order is accepted only if every item is in stock; stock is lowered in the same step.\\ \hline
+FR8 & A shopper sees each order's status: placed, confirmed, shipped, delivered or cancelled.\\ \hline
+FR9 & Admins see every order live and can move it through its stages; cancelling restores the stock.\\ \hline
+FR10 & Admins can add, edit and delete products, view customers and grant or remove admin access.\\ \hline
+FR11 & The Account screen offers dark mode, the animated background, app updates, the privacy policy, sign out and account deletion.\\ \hline
+FR12 & Installed Android apps are offered new versions and install them after verification.\\ \hline
+\end{longtable}}
+
+{\small\renewcommand{\arraystretch}{1.1}
+\begin{longtable}{|c|p{0.18\linewidth}|p{0.62\linewidth}|}
+\caption{Non-functional requirements}\label{tab:nfr}\\
+\hline
+\textbf{ID} & \textbf{Quality} & \textbf{Requirement}\\ \hline
+\endfirsthead
+\hline
+\textbf{ID} & \textbf{Quality} & \textbf{Requirement}\\ \hline
+\endhead
+NFR1 & Performance & Scrolling and animations stay smooth on 60--120~Hz screens; the background drops to an economy mode by itself if frames are late.\\ \hline
+NFR2 & Availability & The app works offline with the catalogue and saved data, and syncs when a connection returns.\\ \hline
+NFR3 & Security & Shoppers can read and change only their own data; only admins change order status or products; HTTPS only in release builds.\\ \hline
+NFR4 & Usability & Screens fit compact phones at 140\% text size; reduced-motion settings are respected; touch targets are large enough.\\ \hline
+NFR5 & Portability & One code base runs on Android 7.0 or later and in modern browsers.\\ \hline
+NFR6 & Maintainability & Feature-first folders, module headers, brand strings in one file, analysis without warnings.\\ \hline
+NFR7 & Reliability & A checkout never sells more than the stock and never leaves an order only on the phone when a backend exists.\\ \hline
+NFR8 & Privacy & A privacy policy is shown in the app and online, and shoppers can delete their account.\\ \hline
+\end{longtable}}
+
+\subsubsection*{Use Case Diagram}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[uc/.style={draw,ellipse,font=\scriptsize,align=center,minimum width=3.0cm,minimum height=0.62cm,inner sep=1pt}]
+\draw (-2.2,-6.6) rectangle (6.4,1.2); \node[font=\small\bfseries] at (2.1,0.9) {FeriWala};
+\actor{s}{(-4.0,-2.2)}{Shopper}
+\actor{g}{(-4.0,-5.0)}{Guest}
+\actor{a}{(8.3,-2.6)}{Admin}
+\actor{o}{(8.3,-5.4)}{Owner}
+\node[uc] (u1) at (0,0.2) {Sign up / sign in};
+\node[uc] (u2) at (0,-0.65) {Browse and search};
+\node[uc] (u3) at (0,-1.5) {View product};
+\node[uc] (u4) at (0,-2.35) {Manage wishlist};
+\node[uc] (u5) at (0,-3.2) {Manage cart, voucher};
+\node[uc] (u6) at (0,-4.05) {Check out};
+\node[uc] (u7) at (0,-4.9) {Track orders};
+\node[uc] (u8) at (0,-5.75) {Settings, delete account};
+\node[uc] (a1) at (4.2,-1.0) {Move order through stages};
+\node[uc] (a2) at (4.2,-2.0) {Manage products};
+\node[uc] (a3) at (4.2,-3.0) {View customers};
+\node[uc] (a4) at (4.2,-4.0) {View sales overview};
+\node[uc] (a5) at (4.2,-5.4) {Grant or remove admins};
+\foreach \u in {u1,u2,u3,u4,u5,u6,u7,u8} \draw (-3.6,-2.2) -- (\u.west);
+\foreach \u in {u2,u3} \draw (-3.6,-5.0) -- (\u.west);
+\foreach \u in {a1,a2,a3,a4} \draw (7.9,-2.6) -- (\u.east);
+\draw (7.9,-5.4) -- (a5.east);
+\draw[-{Triangle[open]}] (8.3,-4.6) -- (8.3,-3.5);
+\end{tikzpicture}
+\caption{Use case diagram (the owner is an admin who can also manage admins)}\label{fig:usecase}
+\end{figure}
+
+\section{System Analysis}
+
+\subsection{Six Element Analysis}
+
+{\small\renewcommand{\arraystretch}{1.1}
+\begin{longtable}{|p{0.2\linewidth}|p{0.72\linewidth}|}
+\caption{Six element analysis}\label{tab:six}\\
+\hline
+\textbf{Element} & \textbf{FeriWala}\\ \hline
+\endfirsthead
+\hline
+\textbf{Element} & \textbf{FeriWala}\\ \hline
+\endhead
+Human & Shoppers, admins, the shop owner, the development team.\\ \hline
+Non-computing hardware & Delivery by courier and cash collection on delivery, both outside the software.\\ \hline
+Computing hardware & Android phones (7.0 or later), computers with modern browsers, Google's cloud servers, GitHub's build machines.\\ \hline
+Software & Flutter app and admin dashboard, Firebase Authentication and Firestore, security rules, Dart REST server, GitHub Actions pipeline.\\ \hline
+Database & Firestore collections \texttt{products}, \texttt{users}, \texttt{users/\{uid\}/orders}, \texttt{admins}; on-device shared preferences; JSON store for the REST server.\\ \hline
+Network and communication & HTTPS to Firebase and to remote image servers; live Firestore listeners; GitHub Releases feed for updates.\\ \hline
+\end{longtable}}
+
+\subsection{Feasibility Analysis}
+
+\textbf{Technical.} Every part of the stack is mature and documented, the course taught Flutter and Provider, and Firebase removes the need to run servers. A spike in the first week confirmed that Flutter web and Android could share all screens.
+\textbf{Operational.} Shoppers use familiar mobile-shopping patterns; admins need only a browser.
+\textbf{Economic.} All tools are free and the services fit in free plans (Table~\ref{tab:cost}).
+\textbf{Schedule.} The critical path of 35 days fitted the five and a half weeks available (Chapter~3).
+\textbf{Legal and ethical.} Product data and photos come from public online listings and are used only for an academic demonstration; payments are clearly marked as demonstrations; a privacy policy and account deletion are provided (Chapter~7).
+
+\subsection{Problem Solution Analysis}
+
+{\small\renewcommand{\arraystretch}{1.1}
+\begin{longtable}{|p{0.42\linewidth}|p{0.5\linewidth}|}
+\caption{Problems and the solutions FeriWala offers}\label{tab:probsol}\\
+\hline
+\textbf{Problem} & \textbf{Solution in FeriWala}\\ \hline
+\endfirsthead
+\hline
+\textbf{Problem} & \textbf{Solution in FeriWala}\\ \hline
+\endhead
+Shoppers distrust paying in advance & Cash on delivery on every order; wallets offered as options\\ \hline
+Two shoppers may buy the last unit at once & Stock checked and lowered inside one Firestore transaction\\ \hline
+Mobile internet in Bangladesh is unreliable & Offline-first state on the device with later sync\\ \hline
+Shoppers do not know where their order is & Status timeline that the admin updates live\\ \hline
+Small team cannot run servers & Firebase for auth, data and hosting; rules for security\\ \hline
+Updating sideloaded apps is hard & In-app updater fed by automatic GitHub releases\\ \hline
+\end{longtable}}
+
+\subsection{Effect and Constraints Analysis}
+
+\textbf{Effects.} Shoppers get one account across phone and web, admins see orders as they arrive, and every fix reaches installed phones without reinstalling. \textbf{Constraints.} No real payment gateway or courier is connected; product photos load from remote servers and need internet; Firestore's free quotas cap daily use; the sideloaded APK uses the original debug certificate, so it must stay the same for updates to install; and Google Play requires a closed test with at least twelve testers for fourteen days before a new personal account can publish \cite{playtest}.
+
+\section{System Design}\label{sec:design}
+
+\subsubsection*{Architecture}
+
+FeriWala follows a layered, feature-first architecture (Figure~\ref{fig:arch}). Screens read and change one \texttt{Shop} state object through Provider. \texttt{Shop} keeps a copy of everything in shared preferences and talks to a backend through one interface, \texttt{ShopBackend}, which has three implementations chosen at build time: Firebase (default), the REST client, or none (device only).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=0.45cm]
+\node[box,text width=11.5cm] (ui) {\textbf{Presentation} -- \texttt{features/}: splash, onboarding, auth, home, categories, products, search, wishlist, cart, checkout, orders, notifications, account, shell \;|\; \texttt{shared/widgets/}: glass, 3D motion, space background, brand mark};
+\node[box,text width=11.5cm,below=of ui] (state) {\textbf{State} -- \texttt{Shop} (\texttt{ChangeNotifier} via Provider): catalogue, cart, wishlist, orders, user, settings; offline copy in shared preferences};
+\node[box,text width=11.5cm,below=of state] (api) {\textbf{Data} -- \texttt{ShopBackend} interface \quad models: Product, Category, CartItem, Order, Review};
+\node[box,text width=3.4cm,below left=0.55cm and -3.7cm of api] (fb) {FirebaseShopApi\\(Auth + Firestore)};
+\node[box,text width=3.4cm,below=0.55cm of api] (rest) {RestShopApi\\(Dio $\rightarrow$ Dart server)};
+\node[box,text width=3.4cm,below right=0.55cm and -3.7cm of api] (off) {Offline\\(device only)};
+\node[box,text width=11.5cm,below=1.9cm of api] (cloud) {\textbf{Cloud} -- Firebase Authentication, Cloud Firestore + security rules, Firebase Hosting (shop, admin, legal pages) \;|\; GitHub Actions + Releases (APK and update feed)};
+\draw[arr] (ui) -- (state); \draw[arr] (state) -- (api);
+\draw[arr] (api) -- (fb); \draw[arr] (api) -- (rest); \draw[arr] (api) -- (off);
+\draw[arr] (fb) -- (fb |- cloud.north);
+\end{tikzpicture}
+\caption{Layered architecture of the FeriWala app}\label{fig:arch}
+\end{figure}
+
+\subsubsection*{UML Diagrams}
+
+Figure~\ref{fig:class} shows the main domain classes, Figure~\ref{fig:seq} the checkout sequence, and Figure~\ref{fig:state} the life cycle of an order.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=0.6cm and 1.0cm]
+\node[ent,text width=3.6cm] (shop) {\textbf{Shop} (ChangeNotifier)\nodepart{two}products, cart, wishlist, orders\\user, lightMode, animatedSpace\\+ addToCart(), checkout()\\+ toggleWishlist(), load(), save()};
+\node[ent,text width=3.3cm,right=of shop] (prod) {\textbf{Product}\nodepart{two}id, title, brand, category\\price, discount, stock\\rating, soldCount, seller\\thumbnail, images};
+\node[ent,text width=3.0cm,below=of shop] (cart) {\textbf{CartItem}\nodepart{two}product, qty, colour};
+\node[ent,text width=3.3cm,below=of prod] (order) {\textbf{Order}\nodepart{two}id (FW + 8 digits), date\\lines, total, payment\\address, status};
+\node[ent,text width=2.6cm,right=of order] (st) {\textbf{OrderStatus}\nodepart{two}placed, confirmed\\shipped, delivered\\cancelled};
+\node[ent,text width=2.6cm,right=of prod] (cat) {\textbf{Category}\nodepart{two}id, name, bangla\\icon, colour};
+\draw[arr] (shop) -- node[above,font=\scriptsize]{1..*} (prod);
+\draw[arr] (shop) -- node[left,font=\scriptsize]{0..*} (cart);
+\draw[arr] (cart) -- node[above,font=\scriptsize]{1} (prod);
+\draw[arr] (shop.south east) -- node[above,font=\scriptsize,pos=0.6]{0..*} (order.west);
+\draw[arr] (order) -- (st);
+\draw[arr] (prod) -- node[above,font=\scriptsize]{1} (cat);
+\end{tikzpicture}
+\caption{Class diagram of the main domain classes}\label{fig:class}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=-0.62cm,font=\scriptsize]
+\foreach \x/\n in {0/Shopper,2.9/Checkout screen,5.8/Shop state,8.7/Firestore,12.9/Admin dashboard} {
+  \node[draw,fill=black!8,minimum width=2.1cm] at (\x,0) {\n}; \draw[dashed] (\x,0.6) -- (\x,12.6); }
+\draw[arr] (0,1.3) -- node[above]{Place order} (2.9,1.3);
+\draw[arr] (2.9,2.3) -- node[above]{checkout()} (5.8,2.3);
+\draw[arr] (5.8,3.3) -- node[above]{runTransaction} (8.7,3.3);
+\draw[arr] (8.7,4.2) -- ++(0.4,0) -- node[right]{read and check stock} ++(0,0.9) -- ++(-0.4,0);
+\draw[arr] (8.7,6.1) -- ++(0.4,0) -- node[right]{write order, lower stock} ++(0,0.9) -- ++(-0.4,0);
+\draw[darr] (8.7,8.0) -- node[above]{order FW\ldots} (5.8,8.0);
+\draw[darr] (5.8,9.0) -- node[above]{success} (2.9,9.0);
+\draw[darr] (8.7,10.0) -- node[above]{live listener: new order} (12.9,10.0);
+\draw[arr] (12.9,11.2) -- node[above]{set status ``confirmed''} (8.7,11.2);
+\draw[darr] (8.7,12.2) -- node[above]{new status} (5.8,12.2);
+\end{tikzpicture}
+\caption{Sequence diagram of checkout and order confirmation}\label{fig:seq}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[st/.style={draw,rounded corners=8pt,font=\small,minimum width=2cm,minimum height=0.7cm},node distance=1.2cm]
+\node[circle,fill=black,inner sep=2.5pt] (start) {};
+\node[st,right=1.3cm of start] (p) {Placed};
+\node[st,right=of p] (c) {Confirmed};
+\node[st,right=of c] (s) {Shipped};
+\node[st,right=of s] (d) {Delivered};
+\node[st,below=1.3cm of c] (x) {Cancelled};
+\draw[arr] (start) -- node[above,font=\scriptsize]{checkout} (p);
+\draw[arr] (p) -- node[above,font=\scriptsize]{admin} (c);
+\draw[arr] (c) -- node[above,font=\scriptsize]{admin} (s);
+\draw[arr] (s) -- node[above,font=\scriptsize]{admin} (d);
+\draw[arr] (p) |- (x);
+\draw[arr] (c) -- (x); \draw[arr] (s) |- (x);
+\node[font=\scriptsize,below=0.1cm of x] {admin cancels; stock is restored};
+\end{tikzpicture}
+\caption{State diagram of an order}\label{fig:state}
+\end{figure}
+
+\subsubsection*{Data Flow Diagram}
+
+Figure~\ref{fig:dfd} shows the main processes, the people outside the system and the three data stores.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=0.8cm and 2.2cm, proc/.style={draw,circle,align=center,font=\scriptsize,minimum size=1.9cm,inner sep=1pt}, ext/.style={draw,font=\scriptsize,align=center,minimum height=0.8cm,minimum width=1.9cm}, store/.style={draw,font=\scriptsize,minimum width=2.6cm,minimum height=0.6cm,path picture={\draw (path picture bounding box.north west) -- (path picture bounding box.south west);}}]
+\node[proc] (p1) {1.0\\Browse and\\cart};
+\node[proc,right=of p1] (p2) {2.0\\Check out};
+\node[proc,right=of p2] (p3) {3.0\\Manage\\orders};
+\node[ext,above=1.0cm of p1] (shopper) {Shopper};
+\node[ext,above=1.0cm of p3] (admin) {Admin};
+\node[store,below=1.0cm of p1] (dp) {D1 products};
+\node[store,below=1.0cm of p2] (du) {D2 users (cart, wishlist)};
+\node[store,below=1.0cm of p3] (do) {D3 orders};
+\draw[arr] (shopper) -- node[left,font=\tiny]{search, add} (p1);
+\draw[arr] (dp) -- node[left,font=\tiny]{catalogue} (p1);
+\draw[arr] (p1) -- node[above,font=\tiny]{cart} (p2);
+\draw[arr] (p2) -- node[right,font=\tiny]{empty cart} (du);
+\draw[arr] (p2) -- node[above,font=\tiny,sloped]{lower stock} (dp);
+\draw[arr] (p2) -- node[above,font=\tiny,sloped]{new order} (do);
+\draw[arr] (do) -- node[right,font=\tiny]{orders} (p3);
+\draw[arr] (admin) -- node[right,font=\tiny]{status} (p3);
+\draw[arr] (p3) -- node[above,font=\tiny,sloped]{status to shopper} (shopper);
+\end{tikzpicture}
+\caption{Level-1 data flow diagram}\label{fig:dfd}
+\end{figure}
+
+\subsubsection*{Database Design}
+
+Firestore stores documents in collections. FeriWala uses four (Figure~\ref{fig:erd}); orders live under each user so that the security rules can tie them to their owner, and a collection-group query lets admins read all orders at once.
+
+\begin{figure}[htbp]
+\centering
+\hyphenpenalty=10000
+\begin{tikzpicture}[node distance=0.8cm and 1.6cm]
+\node[ent,text width=3.7cm] (users) {\textbf{users/\{uid\}}\nodepart{two}name, email, address\\cart (map: id $\rightarrow$ qty)\\wishlist (list of ids)\\createdAt};
+\node[ent,text width=5.0cm,right=of users] (orders) {\textbf{users/\{uid\}/orders/\{FW\ldots\}}\nodepart{two}id, userId, date, status\\lines: productId, title,\\\quad thumbnail, price, qty\\subtotal, delivery, discount\\total, payment, address\\updatedAt};
+\node[ent,text width=3.7cm,below=1.1cm of users] (admins) {\textbf{admins/\{uid\}}\nodepart{two}name, email\\addedBy, addedAt};
+\node[ent,text width=5.0cm,below=of orders] (products) {\textbf{products/\{id\}}\nodepart{two}title, brand, category\\price, discount, stock, sold\\rating, seller, location\\thumbnail, images};
+\draw[arr] (users) -- node[above,font=\scriptsize]{1 : 0..*} (orders);
+\draw[arr] (orders) -- node[right,font=\scriptsize]{lines refer to} (products);
+\draw[darr] (admins) -- node[right,font=\scriptsize]{same uid} (users);
+\end{tikzpicture}
+\caption{Firestore data model}\label{fig:erd}
+\end{figure}
+
+{\small\renewcommand{\arraystretch}{1.08}
+\begin{longtable}{|p{0.16\linewidth}|p{0.14\linewidth}|p{0.6\linewidth}|}
+\caption{Data dictionary of an order document}\label{tab:dict}\\
+\hline
+\textbf{Field} & \textbf{Type} & \textbf{Meaning and rule}\\ \hline
+\endfirsthead
+\hline
+\textbf{Field} & \textbf{Type} & \textbf{Meaning and rule}\\ \hline
+\endhead
+id & string & ``FW'' followed by eight digits; equal to the document ID\\ \hline
+userId & string & Owner's Firebase uid; must match the signed-in user\\ \hline
+status & string & placed, confirmed, shipped, delivered or cancelled; created as ``placed''\\ \hline
+lines & list & 1--100 items with product ID, title, thumbnail, price and quantity\\ \hline
+total & integer & Amount in Taka after delivery charge and voucher; not negative\\ \hline
+payment & string & One of bKash, Nagad, Credit / Debit card, Cash on delivery\\ \hline
+address & string & Delivery address entered at checkout\\ \hline
+updatedAt & timestamp & Set when an admin changes the status\\ \hline
+\end{longtable}}
+
+\subsubsection*{API Design}
+
+The optional REST server (\texttt{server/}, Dart shelf, port 8090) exposes the same operations as the Firebase backend, so the app can switch between them with \texttt{-{}-dart-define=BACKEND=rest}.
+
+{\small\renewcommand{\arraystretch}{1.08}
+\begin{longtable}{|p{0.36\linewidth}|p{0.55\linewidth}|}
+\caption{REST API of the Dart server}\label{tab:api}\\
+\hline
+\textbf{Endpoint} & \textbf{Purpose}\\ \hline
+\endfirsthead
+\hline
+\textbf{Endpoint} & \textbf{Purpose}\\ \hline
+\endhead
+GET /health, /categories, /products, /products/\{id\} & Health check and catalogue\\ \hline
+POST /auth/register, /auth/login, /auth/logout & Accounts and session tokens\\ \hline
+GET, PATCH, DELETE /me & Profile, address, delete account\\ \hline
+GET, PUT /cart; POST, PATCH, DELETE /cart/items & Cart and quantities\\ \hline
+POST, DELETE /cart/coupon; POST /coupons/validate & Voucher\\ \hline
+GET, PUT /wishlist; PUT, DELETE /wishlist/\{id\} & Wishlist\\ \hline
+GET /orders, /orders/\{id\}; POST /orders & Order history and checkout\\ \hline
+\end{longtable}}
+
+\subsubsection*{Security Design}
+
+\begin{itemize}
+  \item \textbf{Authentication:} Firebase Authentication with email and password; mobile numbers sign in as \texttt{<number>@phone.feriwala.app} behind the scenes. Passwords are never stored by the app.
+  \item \textbf{Authorisation:} Firestore security rules \cite{rules} let anyone read the catalogue, let a shopper read and write only \texttt{users/\{own uid\}} and its orders, allow an order to be created only as ``placed'' with a valid ID, payment and total, and let a checkout only \emph{lower} stock (by at most 99, with ``sold'' raised by the same amount). Only admins (the owner account or anyone in \texttt{admins}) may change an order's status or edit products; admins cannot remove themselves. Everything else is denied.
+  \item \textbf{Transport and builds:} HTTPS only in release builds (clear text only in the debug manifest); the Play build contains no self-updater and no install-packages permission.
+  \item \textbf{Updates:} a downloaded APK is installed only after its size, SHA-256 checksum, package name, version code and signing certificate are verified, and Android still asks the user to confirm.
+  \item \textbf{Secrets:} signing keys and passwords are kept outside Git; the pipeline reads the keystore from an encrypted repository secret.
+\end{itemize}
+
+\subsubsection*{User Interface Design}
+
+The interface uses glass surfaces over an animated deep-space background, Poppins typography, rounded cards and gentle 3D tilt on touch. Two themes share one set of role-named colours (\texttt{AppColors}): the default dark ``space'' look in violet and champagne, and a light look in the cream and terracotta of the logo (Figure~\ref{fig:themes}). The app always opens in the dark look; the Dark mode switch under Account changes it until the app is closed.
+
+\begin{figure}[htbp]
+\centering
+\phone{m04-home.jpg}{Dark (default)}\hfill
+\phone{m05-home-light.jpg}{Light}\hfill
+\phone{m14-account.jpg}{Account}\hfill
+\phone{m15-account-light.jpg}{Dark mode switch}
+\caption{The two themes and the Dark mode switch in Account settings}\label{fig:themes}
+\end{figure}
+
+\section{Implementation}
+
+\subsection{Project Structure}
+
+The app has about 16,200 lines of Dart in \texttt{lib/}, organised as shown below; every file opens with a \texttt{/// MODULE:} header.
+
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[numbers=none,language={}]
+lib/
+  main.dart, app.dart     entry point, MaterialApp, theme
+  core/                   brand_config, theme (AppColors), validators, formatters, services
+  data/api/               ShopBackend interface, REST client (Dio)
+  data/firebase/          FirebaseShopApi (Auth + Firestore)
+  data/models/            Product, Category, CartItem, Order, Review
+  data/state/             Shop: all app state (Provider + shared_preferences + sync)
+  features/<name>/        14 screen groups: splash ... account, shell
+  shared/widgets/         glass, motion_3d, space_background, brand mark, web stage
+  admin/                  admin dashboard web app (admin_main.dart, pages/, data/)
+server/                   optional Dart REST server; firestore.rules, firebase.json
+\end{lstlisting}
+\end{minipage}
+
+\subsection{Shopping App}
+
+\textbf{Start, onboarding and accounts.} The splash shows the hand-drawn cycle vendor and requests the phone's highest refresh rate after the first frame. Three onboarding pages introduce the shop, and the sign-in screen accepts an email or a mobile number, validated by the same \texttt{Validators} class used in our earlier course assignments (Figure~\ref{fig:impl-start}).
+
+\begin{figure}[htbp]
+\centering
+\phone{m02-onboarding.jpg}{Onboarding}\hfill
+\phone{m03-signin.jpg}{Sign in}\hfill
+\phone{m07-categories.jpg}{Categories}\hfill
+\phone{m08-search.jpg}{Search results}
+\caption{Onboarding, sign in, categories and search}\label{fig:impl-start}
+\end{figure}
+
+\textbf{Browsing.} Home combines a search bar, auto-scrolling banners, category shortcuts and rows of deals and top-rated products. Categories show the 14 groups beside a product grid; product lists and search results sort by popularity, price, rating and discount. Product cards tilt in 3D under the finger (\texttt{Tilt3D}), and photos are cached and decoded near their displayed size.
+
+\textbf{Cart and checkout.} The product page shows photos, price and saving, seller, colour, quantity, delivery and return information. The cart shows the progress towards free delivery (over Tk~2,000) and accepts the voucher. Checkout has three steps, address, payment and summary, and a card payment shows a live 3D card preview (Figure~\ref{fig:impl-buy}).
+
+\begin{figure}[htbp]
+\centering
+\phone{m09-list.jpg}{Product list}\hfill
+\phone{m10-cart.jpg}{Cart}\hfill
+\phone{m11-checkout.jpg}{Checkout}\hfill
+\phone{m12-card3d.jpg}{3D card preview}
+\caption{Product list, cart, checkout and the 3D card preview}\label{fig:impl-buy}
+\end{figure}
+
+\textbf{State and offline use.} \texttt{Shop} holds the catalogue, cart, wishlist, orders, user and settings. Every change is shown at once, saved to shared preferences and sent to the backend; when the app starts it restores the saved state and then syncs. Corrupt saved data is ignored rather than crashing the app.
+
+\textbf{Checkout transaction.} Code~\ref{lst:tx} shows the core of the Firebase checkout. All reads and writes happen in one transaction, so two shoppers cannot both buy the last unit; if any item is short, the whole order is refused with a clear message. The order is written only when the transaction succeeds; there is no silent ``phone only'' fallback when a backend exists.
+
+\begin{lstlisting}[float=htbp,caption={Checkout as one Firestore transaction (shortened from \texttt{firebase\_shop\_api.dart})},label={lst:tx}]
+final order = await db.runTransaction<Map<String, dynamic>>((tx) async {
+  for (final e in wanted.entries) {               // product id -> quantity
+    final ref = _products.doc('${e.key}');
+    final snap = await tx.get(ref);
+    if (!snap.exists) throw const ApiException('A product in your cart is no longer sold.', status: 404);
+    final p = Product.fromJson({..._json(snap.data()), 'id': e.key});
+    if (e.value > p.stock) {
+      throw ApiException('Only ${p.stock} left of "${p.title}".', status: 409, code: 'out_of_stock');
+    }
+    stockLeft[ref] = p.stock - e.value;
+    subtotal += p.price * e.value;
+  }
+  // ... delivery charge, voucher, then in the same transaction:
+  // tx.set(orderRef, {...'status': 'placed'}); tx.update(each product, stock and sold);
+  // tx.update(userRef, {'cart': {}});
+});
+\end{lstlisting}
+
+\textbf{Motion and performance.} The background is a GLSL fragment shader (\texttt{shaders/nebula.frag}) drawn at low resolution 30 times a second, with twinkling stars and shooting stars on top. If more than a quarter of recent frames are late, it switches itself to an economy mode with baked stars. Looping animations sit behind repaint boundaries, inactive tabs pause their tickers, and touch input is resampled on screens faster than 61~Hz.
+
+\textbf{Orders, wishlist and account.} The Orders screen shows each order's items, total, payment and a four-step timeline that updates live as the admin moves the order on (Figure~\ref{fig:impl-account}). The Account screen gathers orders, address, wishlist, vouchers, help, privacy policy, Dark mode, the animated background, App updates, sign out and Delete account.
+
+\begin{figure}[htbp]
+\centering
+\phone{m13-wishlist.jpg}{Wishlist}\hfill
+\phone{m16-orders.jpg}{Orders}\hfill
+\phone{w03-get-mobile.jpg}{Download page}\hfill
+\begin{subfigure}[t]{0.3\linewidth}\centering\includegraphics[width=\linewidth]{figures/w01-get.jpg}\caption{Download page on a computer}\end{subfigure}
+\caption{Wishlist, order tracking and the download page}\label{fig:impl-account}
+\end{figure}
+
+\subsection{Admin Dashboard}
+
+The admin dashboard (\texttt{lib/admin/}, entry \texttt{admin\_main.dart}) is a separate Flutter web app at \url{https://feriwala-admin.web.app}. Its Overview shows revenue, orders waiting for confirmation, customers, low stock, a 14-day revenue chart and orders by status, all live from Firestore. The Orders page filters and searches every shopper's orders and moves an order to confirmed, shipped, delivered or cancelled (cancelling restores the stock). The Products page searches, adds, edits and deletes products; Customers lists accounts with their orders and lets the owner make someone an admin; Admins shows and removes access (Figure~\ref{fig:admin}).
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}[t]{0.49\linewidth}\centering\includegraphics[width=\linewidth]{figures/a02-overview.jpg}\caption{Overview}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.49\linewidth}\centering\includegraphics[width=\linewidth]{figures/a03-orders.jpg}\caption{Orders}\end{subfigure}\\[0.5em]
+\begin{subfigure}[t]{0.49\linewidth}\centering\includegraphics[width=\linewidth]{figures/a04-products.jpg}\caption{Products}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.49\linewidth}\centering\includegraphics[width=\linewidth]{figures/w02-shop-desktop.jpg}\caption{Web shop on a wide screen}\end{subfigure}
+\caption{Admin dashboard and the web shop on a computer}\label{fig:admin}
+\end{figure}
+
+\subsection{Release and Deployment}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=0.35cm and 0.45cm]
+\node[sbox,text width=1.6cm] (push) {git push to main};
+\node[sbox,text width=1.7cm,right=of push] (test) {analyze and 82 tests};
+\node[sbox,text width=1.9cm,right=of test] (build) {build, sign, verify APK};
+\node[sbox,text width=1.8cm,right=of build] (rel) {GitHub Release v1.3.\textit{n} + update feed};
+\node[sbox,text width=1.8cm,right=of rel] (phone) {phones offered the update};
+\draw[arr] (push) -- (test); \draw[arr] (test) -- (build); \draw[arr] (build) -- (rel); \draw[arr] (rel) -- (phone);
+\end{tikzpicture}
+\caption{Release pipeline from a commit to installed phones}\label{fig:pipeline}
+\end{figure}
+
+Every push to \texttt{main} that changes the app runs the GitHub Actions workflow (Figure~\ref{fig:pipeline}). It numbers the build itself (version 1.3.\textit{run}), runs the analysis and tests, builds the signed direct-download APK, verifies it, and publishes the APK with a JSON update feed. The first line of the commit message becomes the update note. Installed apps check the feed when the shop opens or resumes (at most every 15 minutes) and offer the update; Account $\rightarrow$ App updates checks at once. The web shop, admin dashboard, Firestore rules and indexes are deployed to Firebase by one script, with no-cache headers on HTML, scripts and icons so that browsers always load the newest version. The Google Play bundle is built by \texttt{scripts/build\_play.ps1} and signed with a separate upload key.
+
+\section{Testing}
+
+\subsubsection*{Input and Output}
+
+Inputs to testing were the requirements of Tables~\ref{tab:fr} and~\ref{tab:nfr}, valid and invalid form values, carts with stock above and below the requested quantity, saved data in good and corrupt form, and screen sizes from compact phones to desktop at text scales of 100\% and 140\%. Outputs were pass or fail results, screenshots of every screen in \texttt{build/qa}, and live screenshots of the real system.
+
+\subsubsection*{Designing Test Cases}
+
+{\small\renewcommand{\arraystretch}{1.08}
+\begin{longtable}{|c|p{0.38\linewidth}|p{0.35\linewidth}|c|}
+\caption{Selected test cases}\label{tab:tests}\\
+\hline
+\textbf{ID} & \textbf{Test} & \textbf{Expected result} & \textbf{Result}\\ \hline
+\endfirsthead
+\hline
+\textbf{ID} & \textbf{Test} & \textbf{Expected result} & \textbf{Result}\\ \hline
+\endhead
+TC1 & Sign up with an invalid email or a mobile number not of the form 01XXXXXXXXX & Field error shown, no account created & Pass\\ \hline
+TC2 & Add products, change quantity, apply FERIWALA10 & Totals, delivery charge and 10\% discount correct & Pass\\ \hline
+TC3 & Restart the app & Cart, wishlist and orders restored; corrupt data ignored & Pass\\ \hline
+TC4 & Check out more than the stock & Order refused with ``Only N left'' message; stock unchanged & Pass\\ \hline
+TC5 & Check out within stock (Firebase, fake Firestore) & Order ``placed''; stock lowered; cart emptied & Pass\\ \hline
+TC6 & REST server: register, cart, checkout, orders (real server in-process) & Correct status codes and JSON & Pass\\ \hline
+TC7 & Admin moves an order to confirmed, shipped, delivered; cancels another & Status saved; cancelled stock restored & Pass\\ \hline
+TC8 & Guest taps checkout (live) & Asked to sign in first & Pass\\ \hline
+TC9 & Place a real order and confirm it in the dashboard (live) & Shopper's Orders screen shows ``Confirmed'' & Pass\\ \hline
+TC10 & Update feed with a wrong checksum or older version & Update refused & Pass\\ \hline
+TC11 & 13 screens on a compact phone at 100\% and 140\% text & No overflow; screenshot saved & Pass\\ \hline
+TC12 & App opened with an old ``light mode'' preference saved & Opens dark; switch in Account toggles the look & Pass\\ \hline
+TC13 & Performance settings on a 120~Hz display & Touch resampling on; looping animations isolated & Pass\\ \hline
+TC14 & 3D tilt at rest & Transform is the plain identity (no stacked perspective) & Pass\\ \hline
+\end{longtable}}
+
+\subsubsection*{Test Results}
+
+All automated tests pass: \textbf{82 Flutter tests} in twelve test files and \textbf{17 tests} for the REST server (Table~\ref{tab:suite}). They run in the release pipeline before every build, so no failing build has reached a phone.
+
+{\small\renewcommand{\arraystretch}{1.08}
+\begin{longtable}{|p{0.3\linewidth}|p{0.62\linewidth}|}
+\caption{Automated test suites}\label{tab:suite}\\
+\hline
+\textbf{Test file} & \textbf{What it checks}\\ \hline
+\endfirsthead
+\hline
+\textbf{Test file} & \textbf{What it checks}\\ \hline
+\endhead
+validators\_test & Email, mobile number, password and address rules\\ \hline
+shop\_test & Cart, voucher, wishlist, persistence, malformed saved data\\ \hline
+backend\_test & App against the real REST server through Dio\\ \hline
+firebase\_backend\_test & Sign-in, checkout transaction, stock, orders with fake Firestore\\ \hline
+admin\_dashboard\_test & Overview figures, order status changes, products, admins\\ \hline
+app\_updates\_test & Update feed parsing and verification\\ \hline
+presentation\_test & 13 screens at normal and 140\% text size, screenshots\\ \hline
+theme\_test, theme\_setting\_test & Dark start, light colours, Dark mode switch in Account\\ \hline
+performance\_test, motion\_3d\_test, web\_stage\_test & 120~Hz settings, repaint boundaries, 3D transforms, wide-screen frame\\ \hline
+server/test/api\_test & 17 REST endpoint tests\\ \hline
+\end{longtable}}
+
+Live end-to-end testing with a headless browser against the real Firebase project found one serious fault: when the network was slow, an order could be saved only on the phone. It was fixed (Chapter~8) and the full journey then passed (Figure~\ref{fig:e2e}).
+
+\begin{figure}[htbp]
+\centering
+\phonew{e01-guest-signin.jpg}{Guest asked to sign in}{0.185}\hfill
+\phonew{e02-order-placed.jpg}{Order placed}{0.185}\hfill
+\phonew{e03-admin-new.jpg}{Admin sees it}{0.185}\hfill
+\phonew{e04-admin-confirmed.jpg}{Admin confirms}{0.185}\hfill
+\phonew{e05-customer-confirmed.jpg}{Shopper sees it}{0.185}
+\caption{Live end-to-end test of order FW89297202}\label{fig:e2e}
+\end{figure}

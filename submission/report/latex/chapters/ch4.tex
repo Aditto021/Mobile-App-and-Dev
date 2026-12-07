@@ -1,0 +1,62 @@
+\chapter{Methodology}
+
+\section{Process Model}
+
+We followed an iterative and incremental process in the spirit of agile development \cite{agile2001,sommerville2015}. Each iteration took one slice of the app (for example ``catalogue and product page'' or ``Firebase checkout''), designed it, built it, tested it and released it, and then gathered feedback from the team and from classmates who had the app installed (Figure~\ref{fig:process}). Because the release pipeline publishes every change, a finished slice reached real phones the same day, and problems found there fed into the next iteration.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=0.6cm and 0.9cm]
+\node[box,text width=2.2cm] (plan) {Plan the slice};
+\node[box,text width=2.2cm,right=of plan] (design) {Design (UI, data)};
+\node[box,text width=2.2cm,right=of design] (build) {Build in Flutter};
+\node[box,text width=2.2cm,below=1.1cm of build] (test) {Test (automated and live)};
+\node[box,text width=2.2cm,left=of test] (release) {Release (CI to phones and web)};
+\node[box,text width=2.2cm,left=of release] (feedback) {Feedback};
+\draw[arr] (plan) -- (design); \draw[arr] (design) -- (build); \draw[arr] (build) -- (test);
+\draw[arr] (test) -- (release); \draw[arr] (release) -- (feedback); \draw[arr] (feedback) -- (plan);
+\end{tikzpicture}
+\caption{The iterative process used for each slice of FeriWala}\label{fig:process}
+\end{figure}
+
+\section{Requirement Gathering}
+
+Requirements came from four sources: (1) the course brief and the instructor's comments on our proposal and Login and Home UI designs (17 November); (2) a study of how Chaldal, Pickaboo, Rokomari and other Bangladeshi shops present products, carts and orders; (3) the literature on Bangladeshi online shoppers (Chapter~2), which stresses cash on delivery, wallets and tracking; and (4) feedback from classmates who used early builds. Requirements were written as short user stories, grouped into the functional and non-functional requirements of Chapter~5.
+
+\section{Technology Selection}
+
+Table~\ref{tab:tech} lists the main technologies and why each was chosen.
+
+{\small\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{|p{0.22\linewidth}|p{0.25\linewidth}|p{0.45\linewidth}|}
+\caption{Technology selection}\label{tab:tech}\\
+\hline
+\textbf{Concern} & \textbf{Choice} & \textbf{Reason}\\ \hline
+\endfirsthead
+\hline
+\textbf{Concern} & \textbf{Choice} & \textbf{Reason}\\ \hline
+\endhead
+Framework and language & Flutter 3.47.7, Dart 3.13 \cite{flutter,dart} & Taught in the course; one code base for Android and web; fast hot reload; strong typing.\\ \hline
+State management & Provider \cite{provider} & Recommended in the course; simple \texttt{ChangeNotifier} model fits one shop state.\\ \hline
+Local storage & shared\_preferences & Saves cart, wishlist, orders and settings on the device for offline use.\\ \hline
+Backend & Firebase Authentication and Cloud Firestore \cite{firebaseauth,firestore} & No server to run; offline cache; live listeners for the dashboard; security rules; free plan.\\ \hline
+Alternative backend & Dart shelf REST server, Dio client & Shows a classic REST design; tests run the real server in-process.\\ \hline
+Hosting & Firebase Hosting & Serves the web shop, the admin dashboard and the legal pages over HTTPS.\\ \hline
+Animation and UI & flutter\_animate, animations, a GLSL fragment shader & Smooth entrance and page motion, 3D tilt, and the nebula background drawn on the GPU.\\ \hline
+Images & cached\_network\_image & Product photos are cached and decoded near their displayed size.\\ \hline
+Version control and CI & Git, GitHub, GitHub Actions \cite{ghactions} & Every push is tested, built, signed and released automatically.\\ \hline
+Store build & Android App Bundle \cite{aab} & Format required by Google Play.\\ \hline
+Download page & HTML with Tailwind CSS & A light page to download the APK or install the web app.\\ \hline
+\end{longtable}}
+
+\section{Data Preparation}
+
+The catalogue in \texttt{assets/data/products.json} holds 210 real products in 14 categories: phones, laptops, gadgets, tablets, watches, smartwatches, fragrance, beauty, skin care, men's and women's fashion, bags, jewellery and shoes. A Node.js script, \texttt{tool/build\_catalogue.mjs}, built the file from saved public search results. It removes duplicates and off-topic results, mixes sellers and tidies titles, and keeps each product's price in Taka, discount, rating, number of ratings, units sold, seller, ship-from city, highlights and photo address. When the source site showed a bot check after about fifty requests, the script stopped, as it is designed to; we respected the check rather than work around it. A second script, \texttt{tool/seed\_firestore.mjs}, uploads the catalogue to Firestore and creates the shop owner's admin account.
+
+\section{Version Control and Collaboration}
+
+All code lives in one Git repository on GitHub (\url{https://github.com/Aditto021/Mobile-App-and-Dev}). The code is organised feature-first so that members could work on separate folders with few conflicts: \texttt{core/} for configuration, theme and services, \texttt{data/} for models, state and backends, \texttt{features/<name>/} for each screen group, \texttt{shared/widgets/} for reusable widgets, and \texttt{admin/} for the dashboard. Every Dart file starts with a \texttt{/// MODULE:} header that names the module and its classes. Commit subjects are written for shoppers, because the first line of each commit becomes the update note shown on phones.
+
+\section{Quality Assurance}
+
+Quality was assured at four levels: (1) static analysis with \texttt{flutter analyze} and the recommended lints; (2) automated unit, widget and integration tests run locally and in the pipeline before any release; (3) live end-to-end checks against the real Firebase project with a headless browser; and (4) installation and update tests on our own phones. A release is published only if the analysis and all tests pass and the signed package passes its checks.

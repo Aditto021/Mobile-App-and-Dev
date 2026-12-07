@@ -1,0 +1,41 @@
+\chapter{Project as Engineering Problem Analysis}
+
+\section{Sustainability of the Project}
+
+\textbf{Technical sustainability.} The code is organised by feature, every file states its purpose, brand names and prices live in one configuration file, and 99 automated tests guard against regressions. A new member can run the app with three commands and change the backend with one build setting. The release pipeline means maintenance does not depend on any one person's computer.
+
+\textbf{Economic sustainability.} The system runs at no monthly cost inside Firebase's free plan; if use grows, cost grows with it under the pay-as-you-go plan instead of jumping to a fixed fee. All tools are free and open source.
+
+\textbf{Energy.} Animation is the main energy cost of a mobile interface. The space background is rendered at low resolution, limited to 30 frames a second, paused on inactive tabs and replaced by baked stars when the phone struggles; shoppers can also turn it off in Account. Product photos are decoded near their displayed size to save memory and battery.
+
+\section{Social and Environmental Effects}
+
+\textbf{Social.} FeriWala shows how a small local team can build a shop with the features Bangladeshi shoppers trust: cash on delivery, familiar wallets, prices in Taka and clear tracking. Its Bangla tagline and cycle-vendor identity connect online shopping to a familiar street figure. Accessibility settings (larger text, reduced motion) are respected, and every screen was tested at 140\% text size.
+
+\textbf{Environmental.} Online ordering can replace individual trips to markets with grouped deliveries, although packaging and delivery also have costs. The software itself has a small footprint: it needs no dedicated server, and updates reach phones over the network instead of on new media.
+
+\section{Ethical Issues}
+
+The ACM Code of Ethics \cite{acm2018} asks computing professionals to avoid harm, be honest and respect privacy and the work of others. Table~\ref{tab:ethics} lists the ethical questions the project raised and how we handled them.
+
+{\small\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{|p{0.2\linewidth}|p{0.33\linewidth}|p{0.38\linewidth}|}
+\caption{Ethical issues and how they were addressed}\label{tab:ethics}\\
+\hline
+\textbf{Issue} & \textbf{Risk} & \textbf{Measure taken}\\ \hline
+\endfirsthead
+\hline
+\textbf{Issue} & \textbf{Risk} & \textbf{Measure taken}\\ \hline
+\endhead
+Privacy & Shoppers' names, addresses and orders could be exposed & Security rules restrict each shopper to their own data; privacy policy in the app and online; account deletion in the app and on a web page\\ \hline
+Honesty about payments & Shoppers might think they paid by bKash, Nagad or card & Checkout states that payments are demonstrations and that no money is collected\\ \hline
+Use of others' content & Product data and photos belong to the original sellers & Used only for an academic demonstration, credited, photos loaded from the original source; a commercial launch would need licensed photos\\ \hline
+Automated data collection & Scraping could overload or breach a site's terms & Saved search results were used, requests were slow, and the script stopped at the source site's bot check, which we respected\\ \hline
+Security of updates & A fake update could harm phones & Updates verified by checksum, package, version and signing certificate; Android asks the user\\ \hline
+Accessibility & People with low vision or motion sensitivity excluded & Text scaling to 140\% tested; reduced-motion settings honoured; good contrast in both themes\\ \hline
+Fair contribution & One member's work credited to another & Responsibilities recorded (Table~\ref{tab:roles}); every member presents their own part\\ \hline
+\end{longtable}}
+
+\section{Complexity of the Engineering Problem}
+
+The project meets several attributes of a complex engineering problem: it required in-depth knowledge from several areas (mobile UI, state management, databases, security, networking and release engineering); it involved conflicting requirements, such as rich animation versus battery life and offline use versus a single source of truth for stock; it had no single obvious solution, as shown by the three interchangeable backends; and it had to work with real users, real data and external platforms whose rules (Firestore quotas, Google Play policies, a source site's bot check) we could not change.

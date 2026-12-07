@@ -1,0 +1,58 @@
+\chapter{Literature Review}
+
+\section{Relationship with Undergraduate Studies}
+
+FeriWala drew on many of the courses we took at IUB. The most important were these:
+
+\begin{itemize}
+  \item \textbf{CSE 464 (Mobile App Development):} the base of the whole project. The course branches on Dart basics, advanced Dart, Flutter basics, UI design, navigation and forms with validation, and state management with Provider map directly onto the app's widgets, screens, validators and the \texttt{Shop} state class.
+  \item \textbf{CSE 203 and CSE 211 (Data Structures and Algorithms):} maps from product ID to quantity for the cart, sets for the wishlist, sorting and filtering of search results, and keeping the work done for each frame small.
+  \item \textbf{CSE 303 (Database Management):} modelling entities and relationships, keys and constraints, and transactions. Although Firestore is a document database, the checkout follows the same ACID idea: read stock, check it, write the order and lower stock as one unit.
+  \item \textbf{CSE 307 (System Analysis and Design):} stakeholder analysis, use cases, data-flow diagrams, feasibility study and the six element analysis in Chapter~5.
+  \item \textbf{CSE 309 (Web Application and Internet):} the client-server model, HTTP, JSON and REST, used for the Dart REST server, and HTML and CSS for the download page and the web hosting.
+  \item \textbf{CSE 451 (Software Engineering):} process models, requirements, testing levels, version control and project management, used for our iterative process, the work breakdown and the test strategy.
+\end{itemize}
+
+\section{Related works}
+
+\subsubsection*{E-commerce apps in Bangladesh}
+
+\textbf{Chaldal} \cite{chaldal} specialises in groceries with fast delivery in Dhaka, \textbf{Pickaboo} \cite{pickaboo} in phones and electronics, and \textbf{Rokomari} \cite{rokomari} in books. From these apps we noted the features that Bangladeshi shoppers expect: cash on delivery, bKash and Nagad, prices in Taka with the discount shown, clear delivery charges and order tracking. FeriWala's interface, space theme and features are our own design.
+
+\subsubsection*{Online shopping and payment behaviour}
+
+Studies of Bangladeshi online shoppers keep returning to trust, payment safety and delivery. Rahman and Sloan found that mobile money was widely used but that low trust held back mobile commerce \cite{rahman2015}. Saha, Zhuang and Li showed that delivery efficiency strongly affects satisfaction and willingness to pay \cite{saha2020}. These findings led to three design decisions: cash on delivery for every order, wallets offered next to it, and an orders screen that always shows the charges, the payment method and the delivery stage.
+
+\subsubsection*{Cross-platform frameworks}
+
+Flutter \cite{flutter} draws its own widgets with a rendering engine, so one Dart code base gives the same look on Android, iOS and the web. Its declarative widgets, hot reload and strong typing suited a small team on a short schedule, and the course was taught in it. State management followed the Provider package \cite{provider}, which the course recommends for apps of this size.
+
+\subsubsection*{Mobile backends}
+
+Firebase \cite{firestore,firebaseauth} provides authentication, a document database with offline caching and real-time updates, hosting and security rules \cite{rules} without running a server. Real-time listeners suit the admin dashboard, where new orders must appear without refreshing. A conventional REST API \cite{fielding2000}, by contrast, gives full control of the server. We built both: Firebase is the default, and a small Dart REST server is kept as an alternative.
+
+\subsubsection*{Engineering literature}
+
+Stock handling follows the transaction theory of Gray and Reuter \cite{gray1992}: reading stock and writing it back in separate steps allows a lost update, so checkout reads and writes inside one transaction \cite{fstx}. The interface was checked against Nielsen's heuristics \cite{nielsen1993}, Material Design 3 \cite{material3} and WCAG 2.1 \cite{wcag21}, and security against the OWASP Mobile Top 10 \cite{owaspmobile}.
+
+\subsubsection*{Summary of the comparison}
+
+Table~\ref{tab:compare} compares FeriWala with the apps above. FeriWala is far smaller than a commercial marketplace; its value lies in showing the complete technical stack of such an app, with open source code, its own admin dashboard and a documented release process.
+
+{\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{|p{0.28\linewidth}|p{0.15\linewidth}|p{0.15\linewidth}|p{0.15\linewidth}|p{0.17\linewidth}|}
+\caption{Comparison of FeriWala with e-commerce apps in Bangladesh}\label{tab:compare}\\
+\hline
+\textbf{Criterion} & \textbf{Chaldal} & \textbf{Pickaboo} & \textbf{Rokomari} & \textbf{FeriWala}\\ \hline
+\endfirsthead
+\hline
+\textbf{Criterion} & \textbf{Chaldal} & \textbf{Pickaboo} & \textbf{Rokomari} & \textbf{FeriWala}\\ \hline
+\endhead
+Focus & Groceries & Electronics & Books & General (14 categories)\\ \hline
+Cash on delivery & Yes & Yes & Yes & Yes\\ \hline
+Mobile wallets & Yes & Yes & Yes & Demo\\ \hline
+Android app and web shop & Yes & Yes & Yes & Yes, one code base\\ \hline
+Order tracking & Yes & Yes & Yes & Yes, live\\ \hline
+Source code available & No & No & No & Yes (GitHub)\\ \hline
+Real payments and courier & Yes & Yes & Yes & No (academic)\\ \hline
+\end{longtable}}

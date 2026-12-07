@@ -1,0 +1,67 @@
+\chapter{Introduction}
+
+\section{Overview}
+
+Bangladesh's online shoppers mostly buy from their phones. They expect to pay in cash when the parcel arrives or with a mobile wallet such as bKash or Nagad, and they want to see where their order is. Large national marketplaces meet these needs at scale, but building such an app is also a demanding exercise in everything a mobile developer must learn: screens and navigation, forms and validation, state management, persistence, networking, a cloud backend, security, testing and release.
+
+For the final project of Mobile App Development (CSE 464), our group, G-10, chose to build such an application from scratch. We named it \textbf{FeriWala}, after the travelling cycle vendor (\textit{feriwala}) who brings goods to the doorstep in Bangladeshi towns. Its logo is a hand-drawn feriwala with a basket, and its Bangla tagline reads ``your choice, at your door''.
+
+FeriWala consists of four parts that work together (Figure~\ref{fig:intro-overview}):
+
+\begin{itemize}
+  \item \textbf{The shopping app}, written once in Flutter and Dart and built for Android and the web. It has fourteen screen groups, from the splash and onboarding to the catalogue, product pages, cart, checkout, orders and account.
+  \item \textbf{A Firebase backend}: Firebase Authentication for accounts and Cloud Firestore for products, profiles, carts, wishlists and orders, guarded by security rules.
+  \item \textbf{An admin dashboard}, a separate Flutter web app at \url{https://feriwala-admin.web.app}, where the shop team sees orders arrive live and moves them through their stages.
+  \item \textbf{A release system}: a GitHub Actions pipeline that tests, builds, signs and publishes every change, an in-app updater that offers the new version to installed phones, a download page at \url{https://feriwala.web.app/get}, and a Google Play bundle.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\phone{m01-splash.jpg}{Splash}\hfill
+\phone{m04-home.jpg}{Home}\hfill
+\phone{m06-product.jpg}{Product}\hfill
+\phone{m16-orders.jpg}{Order tracking}
+\caption{FeriWala on a phone: the cycle-vendor splash, the home screen, a product page and order tracking}\label{fig:intro-overview}
+\end{figure}
+
+The live shop at \url{https://feriwala.web.app} and the Android app share the same accounts, carts and orders, so a shopper can start on one device and finish on another.
+
+\section{Objectives}
+
+The project had the following objectives:
+
+\begin{enumerate}
+  \item Build a complete shopping app in Flutter that runs on Android and the web from one code base, using what the course taught: widgets and layout, navigation, forms with validation, and state management with Provider.
+  \item Offer a realistic catalogue: 210 real products in 14 categories, with prices in Taka, discounts, ratings, sellers and photos.
+  \item Support the full purchase journey: search, wishlist, cart, voucher, checkout with cash on delivery and demonstration bKash, Nagad and card payments, and order tracking.
+  \item Store accounts and orders in the cloud with Firebase, keep the app usable offline, and protect each shopper's data with security rules.
+  \item Give the shop team an admin dashboard to manage orders, products, customers and admins.
+  \item Deliver a polished, modern interface (glass surfaces, 3D motion, animated background, dark and light themes) that stays smooth on high refresh rate phones.
+  \item Verify the system with automated tests and live end-to-end checks, and ship it as a signed, self-updating Android release and a Google Play bundle.
+\end{enumerate}
+
+\section{Scopes}
+
+\textbf{In scope.} The Android app and the web shop; sign up and sign in by email or mobile number; the catalogue, categories, search with sorting and filters; product details; wishlist; cart with a voucher (FERIWALA10, 10\% off the first order); checkout with delivery address and four payment choices; orders with live status; notifications; account settings including dark mode, animated background, app updates, privacy policy and account deletion; the admin dashboard; the optional Dart REST server; automated tests; continuous delivery and the Google Play build.
+
+\textbf{Out of scope.} Real payment processing (bKash, Nagad and card payments are demonstrations and no money is charged), courier integration, sellers adding their own shops (FeriWala is single-vendor), an iOS release, and push notifications. These are discussed as future work in Chapter~9.
+
+\textbf{Team and responsibilities.} All three members took part in planning, design reviews and testing. The main responsibilities were divided as shown in Table~\ref{tab:roles}.
+
+{\small\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|p{0.27\linewidth}|p{0.66\linewidth}|}
+\caption{Main responsibilities of the team members}\label{tab:roles}\\
+\hline
+\textbf{Member} & \textbf{Main responsibilities}\\ \hline
+\endfirsthead
+\hline
+\textbf{Member} & \textbf{Main responsibilities}\\ \hline
+\endhead
+Mohammad Abrar Akhtar Aman (2110660) & Requirements, user interface and experience design, the shopping screens (home, catalogue, product, search, cart and checkout), the two themes, the logo and the 3D motion.\\ \hline
+Tanvir Ahmed Aditto (2110457) & Architecture, state management, the Firebase backend and security rules, the checkout transaction, the admin dashboard and the REST server.\\ \hline
+Zarin Tabassum Medha (2222497) & Testing and quality assurance, performance on high refresh rate phones, the release pipeline and in-app updates, the Google Play build, the web download page and documentation.\\ \hline
+\end{longtable}}
+
+\section{Structure of the Report}
+
+Chapter~2 relates the project to our undergraduate courses and to existing shopping apps. Chapter~3 covers project management and cost, and Chapter~4 the methodology. Chapter~5, the body of the report, presents the requirements, analysis, design, implementation and testing. Chapter~6 reports the results, Chapter~7 analyses the project as an engineering problem, Chapter~8 lists the problems we met and how we solved them, and Chapter~9 concludes with future work.

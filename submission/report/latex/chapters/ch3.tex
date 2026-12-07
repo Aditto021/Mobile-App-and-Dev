@@ -1,0 +1,137 @@
+\chapter{Project Management \& Financing}
+
+Three people, about five and a half weeks between choosing the topic on 31 October 2026 and the final presentation in December, and a proposal milestone on 17 November: those were the terms on which FeriWala was managed. This chapter covers the work breakdown, the schedule and its critical path, the Gantt chart, how people and tools were used, and what the system costs to build and run.
+
+\section{Work Breakdown Structure}
+
+A work breakdown structure (WBS) splits a project into deliverables small enough to estimate, assign and track \cite{pressman2019}. FeriWala's WBS has six top-level elements, each with its main work packages (Figure~\ref{fig:wbs}).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[w/.style={draw,font=\scriptsize,align=center,text width=2.15cm,inner sep=3pt,anchor=north,minimum height=1.55cm}]
+\node[draw,font=\small\bfseries,inner sep=5pt] (root) at (0,0) {FeriWala e-commerce app};
+\foreach \i/\t/\d in {0/1. Planning/{topic, roles, scope, proposal}, 1/2. Analysis \& design/{requirements, UI concept, architecture, data model}, 2/3. App development/{screens, state, catalogue, themes, motion}, 3/4. Backend \& admin/{Firebase, rules, checkout, dashboard, REST server}, 4/5. Testing \& QA/{unit, widget, backend, live end-to-end, performance}, 5/6. Release \& docs/{CI, updater, Play bundle, web, report, slides}} {
+  \node[w] (c\i) at ({-6.5+2.6*\i},-1.4) {\textbf{\t}\\[2pt]\d};
+  \draw ({-6.5+2.6*\i},-0.9) -- (c\i.north); }
+\draw (root.south) -- (0,-0.9); \draw (-6.5,-0.9) -- (6.5,-0.9);
+\end{tikzpicture}
+\caption{Work breakdown structure of FeriWala}\label{fig:wbs}
+\end{figure}
+
+\section{Process/Activity wise Time Distribution}
+
+The work packages were combined into fourteen activities and examined with the Critical Path Method (CPM). Each activity received a duration in days and its predecessors. The forward pass gives the earliest start (ES) and finish (EF); the backward pass gives the latest start (LS) and finish (LF); slack is LS $-$ ES. Activities with zero slack form the critical path (Table~\ref{tab:cpm}).
+
+{\small\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{|c|p{0.38\linewidth}|c|c|c|c|c|c|c|}
+\caption{Activities, durations and critical path analysis (days)}\label{tab:cpm}\\
+\hline
+\textbf{ID} & \textbf{Activity} & \textbf{Days} & \textbf{Pred.} & \textbf{ES} & \textbf{EF} & \textbf{LS} & \textbf{LF} & \textbf{Slack}\\ \hline
+\endfirsthead
+\hline
+\textbf{ID} & \textbf{Activity} & \textbf{Days} & \textbf{Pred.} & \textbf{ES} & \textbf{EF} & \textbf{LS} & \textbf{LF} & \textbf{Slack}\\ \hline
+\endhead
+A & Topic, planning and roles & 2 & -- & 0 & 2 & 0 & 2 & 0\\ \hline
+B & Requirements and UI concept & 3 & A & 2 & 5 & 2 & 5 & 0\\ \hline
+C & App skeleton, theme, navigation, splash & 4 & B & 5 & 9 & 5 & 9 & 0\\ \hline
+D & Shopping screens and validation & 8 & C & 9 & 17 & 9 & 17 & 0\\ \hline
+E & State, persistence and offline sync & 3 & C & 9 & 12 & 13 & 16 & 4\\ \hline
+F & Real catalogue (210 products) & 3 & C & 9 & 12 & 15 & 18 & 6\\ \hline
+G & REST server and API client & 2 & E & 12 & 14 & 16 & 18 & 4\\ \hline
+H & Release pipeline and in-app updater & 3 & E & 12 & 15 & 25 & 28 & 13\\ \hline
+I & Proposal and UI design submission & 1 & D & 17 & 18 & 17 & 18 & 0\\ \hline
+J & Firebase backend and security rules & 6 & F, G, I & 18 & 24 & 18 & 24 & 0\\ \hline
+K & Admin dashboard & 4 & J & 24 & 28 & 24 & 28 & 0\\ \hline
+L & Live end-to-end testing and fixes & 2 & H, K & 28 & 30 & 28 & 30 & 0\\ \hline
+M & Polish: logo, themes, performance & 2 & L & 30 & 32 & 30 & 32 & 0\\ \hline
+N & Report and presentation & 3 & M & 32 & 35 & 32 & 35 & 0\\ \hline
+\end{longtable}}
+
+The critical path is A--B--C--D--I--J--K--L--M--N, 35 days long. The catalogue, the state layer, the REST server and especially the release pipeline (13 days of slack) could slip without delaying the project, which is why the pipeline was built early and then left to run on every change.
+
+\section{Gantt Chart}
+
+Figure~\ref{fig:gantt} shows the schedule as a Gantt chart. Day 0 is 31 October 2026; the proposal milestone fell on day 17 (17 November) and the first live release on day 31 (1 December).
+
+\begin{figure}[htbp]
+\centering
+\begin{ganttchart}[
+  hgrid, vgrid={*6{draw=none}, *1{black!25, dashed}},
+  x unit=0.36cm, y unit chart=0.46cm, y unit title=0.5cm,
+  title height=1, bar height=0.55, bar/.append style={fill=black!25},
+  bar label font=\scriptsize, milestone label font=\scriptsize\itshape,
+  milestone/.append style={fill=black}, title label font=\scriptsize,
+  link/.style={-{Stealth[length=1.5mm]}, black!60}]{0}{34}
+\gantttitle{Week 1}{7}\gantttitle{Week 2}{7}\gantttitle{Week 3}{7}\gantttitle{Week 4}{7}\gantttitle{Week 5}{7}\\
+\ganttbar{A Planning}{0}{1}\\
+\ganttbar{B Requirements, UI}{2}{4}\\
+\ganttbar{C Skeleton, theme}{5}{8}\\
+\ganttbar{D Shopping screens}{9}{16}\\
+\ganttbar{E State, offline}{9}{11}\\
+\ganttbar{F Catalogue}{9}{11}\\
+\ganttbar{G REST server}{12}{13}\\
+\ganttbar{H Release pipeline}{12}{14}\\
+\ganttmilestone{I Proposal}{17}\\
+\ganttbar{J Firebase, rules}{18}{23}\\
+\ganttbar{K Admin dashboard}{24}{27}\\
+\ganttbar{L Live testing}{28}{29}\\
+\ganttbar{M Polish}{30}{31}\\
+\ganttbar{N Report, slides}{32}{34}
+\end{ganttchart}
+\caption{Gantt chart of the project (one column per day)}\label{fig:gantt}
+\end{figure}
+
+\section{Resource Allocation}
+
+Table~\ref{tab:raci} shows who was responsible (R) for each activity and who supported it (S). Every member took part in planning, reviews and testing so that everyone could explain the whole system.
+
+{\small\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{|p{0.45\linewidth}|c|c|c|}
+\caption{Resource allocation (R = responsible, S = supports)}\label{tab:raci}\\
+\hline
+\textbf{Activity} & \textbf{Aman} & \textbf{Tanvir} & \textbf{Medha}\\ \hline
+\endfirsthead
+\hline
+\textbf{Activity} & \textbf{Aman} & \textbf{Tanvir} & \textbf{Medha}\\ \hline
+\endhead
+A Planning and roles & S & R & S\\ \hline
+B Requirements and UI concept & R & S & S\\ \hline
+C App skeleton, theme, navigation & R & S & --\\ \hline
+D Shopping screens and validation & R & S & S\\ \hline
+E State, persistence and offline sync & S & R & --\\ \hline
+F Real catalogue & R & S & --\\ \hline
+G REST server and API client & -- & R & S\\ \hline
+H Release pipeline and updater & -- & S & R\\ \hline
+I Proposal and UI design submission & R & S & S\\ \hline
+J Firebase backend and rules & -- & R & S\\ \hline
+K Admin dashboard & S & R & --\\ \hline
+L Live end-to-end testing & S & S & R\\ \hline
+M Polish: logo, themes, performance & R & S & R\\ \hline
+N Report and presentation & S & S & R\\ \hline
+\end{longtable}}
+
+\textbf{Tools and equipment.} Flutter 3.47.7 with Dart 3.13, Visual Studio Code, Java 21 and the Android SDK (platform 36) on our own laptops; Git and GitHub for version control; GitHub Actions for builds; the Firebase console and command-line tools; headless Google Chrome for automated screenshots and live checks; and our own Android phones for installation tests.
+
+\section{Estimated Costing}
+
+All development tools are free and open source, and the cloud services run inside free plans (Table~\ref{tab:cost}). Firebase's free Spark plan allows, for example, 50,000 document reads and 20,000 writes per day in Firestore \cite{fbpricing}, far above what a course project uses. The only cash cost needed to go further is Google Play's one-time registration fee.
+
+{\small\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{|p{0.32\linewidth}|p{0.4\linewidth}|p{0.18\linewidth}|}
+\caption{Cost of building and running FeriWala}\label{tab:cost}\\
+\hline
+\textbf{Item} & \textbf{Notes} & \textbf{Cost}\\ \hline
+\endfirsthead
+\hline
+\textbf{Item} & \textbf{Notes} & \textbf{Cost}\\ \hline
+\endhead
+Flutter, Dart, VS Code, Git, Android SDK & Open source / free & BDT 0\\ \hline
+GitHub repository and Actions & Free for public repositories \cite{ghactions} & BDT 0\\ \hline
+Firebase Authentication, Firestore, Hosting & Spark (free) plan & BDT 0 per month\\ \hline
+Web addresses & feriwala.web.app and feriwala-admin.web.app (Firebase subdomains) & BDT 0\\ \hline
+Laptops and Android phones & Members' own devices & --\\ \hline
+Google Play developer account & One-time fee of USD 25 \cite{playfee}, needed for a store release & about BDT 3,000 (once)\\ \hline
+Development effort & 35 days on the critical path; about 70 person-days in total across three members & Student work (unpaid)\\ \hline
+\end{longtable}}
+
+If the shop grew beyond the free quotas, Firebase's pay-as-you-go Blaze plan charges per document read, write and gigabyte stored, so cost would rise with use rather than as a fixed monthly fee.

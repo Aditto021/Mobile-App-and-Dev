@@ -18,6 +18,8 @@ on:
       - 'firestore.rules'
       - 'firestore.indexes.json'
       - 'scripts/deploy_firebase.ps1'
+      # Final report and presentation: documents only, not part of the APK.
+      - 'submission/**'
   workflow_dispatch:
 permissions:
   contents: write

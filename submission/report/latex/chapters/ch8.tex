@@ -1,0 +1,29 @@
+\chapter{Lesson Learned}
+
+\section{Problems Faced and Their Solutions}
+
+Table~\ref{tab:problems} pairs each problem we met (P1--P9) with the solution we adopted (S1--S9).
+
+{\small\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{|p{0.43\linewidth}|p{0.49\linewidth}|}
+\caption{Problems faced during the project and their solutions}\label{tab:problems}\\
+\hline
+\textbf{Problem} & \textbf{Solution}\\ \hline
+\endfirsthead
+\hline
+\textbf{Problem} & \textbf{Solution}\\ \hline
+\endhead
+\textbf{P1 Orders saved only on the phone.} Live testing showed that on a slow connection the app could time out, keep the order locally and report success while the shop never saw it. & \textbf{S1} Checkout waits up to 30 seconds for the backend and never falls back to a local-only order when a backend exists; guests must sign in first; the session is restored before the shop opens. Re-tested live (Figure~\ref{fig:e2e}).\\ \hline
+\textbf{P2 Two shoppers, one item.} A read-then-write checkout could sell the last unit twice. & \textbf{S2} Checkout is one Firestore transaction, and the rules let a checkout only lower stock by the amount sold.\\ \hline
+\textbf{P3 Limited catalogue source.} The source site showed a bot check after about fifty search requests. & \textbf{S3} We respected it, built the catalogue from saved results with a slow script, and kept 210 good products in 14 categories.\\ \hline
+\textbf{P4 Pipeline build failures.} The Kotlin incremental compiler failed across two drives, and Gradle crashed with too much memory on an 8~GB laptop. & \textbf{S4} Temporary files and the package cache were moved to the project's drive, and Gradle's memory was set to 3~GB.\\ \hline
+\textbf{P5 Stale icons.} After the new logo, browsers kept the old icon for days because images were cached for a week. & \textbf{S5} Hosting sends no-cache headers for HTML, scripts, data and icons, and icon links carry a version number.\\ \hline
+\textbf{P6 3D motion glitches.} Tilted cards jumped or drew a doubled perspective; swapping widgets during animation lost state. & \textbf{S6} Resting transforms are the plain identity matrix and widget trees keep one structure; a test guards this.\\ \hline
+\textbf{P7 Theme switching.} Widgets built as constants kept the old colours. & \textbf{S7} Colours are read through getters in \texttt{AppColors}, and a theme change marks the whole tree for rebuilding.\\ \hline
+\textbf{P8 Dropped frames.} The live nebula background made scrolling stutter on modest phones. & \textbf{S8} Low-resolution rendering at 30 frames a second, repaint boundaries, and an automatic economy mode when over 25\% of frames are late.\\ \hline
+\textbf{P9 Sideloaded updates.} Phones that installed the APK outside Google Play could not learn about new versions. & \textbf{S9} The pipeline publishes every change as a signed release with an update feed, and the app offers verified updates on launch.\\ \hline
+\end{longtable}}
+
+\section{Lessons}
+
+Testing against the real system finds problems that local tests cannot, so it should start as early as possible. Writing one interface for the backend made the biggest change of the project, the move to Firebase, almost painless. Automating releases early turned shipping from a risky event into a routine. Finally, dividing the work by feature folders with clear responsibilities let three people work in parallel with few conflicts.

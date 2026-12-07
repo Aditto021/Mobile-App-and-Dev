@@ -2,6 +2,17 @@
 
 A refined Flutter shopping demo with a Bangladeshi cycle-vendor identity, quiet violet and champagne surfaces, and high-refresh-rate Android support.
 
+## Final submission (CSE 464, Group G-10)
+
+| What | Where |
+|---|---|
+| Final report (Word, editable) | [`submission/report/FeriWala_Final_Report_G-10.docx`](submission/report/FeriWala_Final_Report_G-10.docx) |
+| Report LaTeX source | [`submission/report/latex/`](submission/report/latex/) (`main.tex`, chapters, figures) |
+| Presentation (10 HTML slides) | [`submission/presentation/index.html`](submission/presentation/index.html): download the folder and open `index.html` in Chrome (F full screen, arrow keys, N speaker notes) |
+| Web shop | https://feriwala.web.app |
+| Android app download | https://feriwala.web.app/get |
+| Admin dashboard | https://feriwala-admin.web.app |
+
 ## Run and verify
 
 Use Flutter 3.47.7 / Dart 3.13.5 and Java 21. Run `flutter pub get`, `flutter analyze`, `flutter test`, then `flutter run`.
@@ -81,9 +92,9 @@ For manual publishing, authenticate with `GITHUB_TOKEN` (Contents: write), then 
 
 ## Product catalogue
 
-`assets/data/products.json` holds 210 real Daraz Bangladesh listings across 14 categories: phones, laptops, gadgets, tablets, watches, smartwatches, fragrance, beauty, skin care, men's and women's fashion, bags, jewellery and shoes. Each product keeps Daraz's price in Taka, discount, rating, number of ratings, units sold, seller, ship-from city, spec highlights and product photo (loaded from Daraz's image CDN).
+`assets/data/products.json` holds 210 real products across 14 categories: phones, laptops, gadgets, tablets, watches, smartwatches, fragrance, beauty, skin care, men's and women's fashion, bags, jewellery and shoes. Each product keeps its price in Taka, discount, rating, number of ratings, units sold, seller, ship-from city, spec highlights and product photo (loaded from a remote image server).
 
-`node tool/build_catalogue.mjs` rebuilds the file from saved Daraz search replies in `.catalogue-cache/` (not committed). It drops replicas and off-topic results, mixes sellers, and tidies the titles. With `--fetch` it can ask Daraz for missing searches, slowly, and it stops at once if Daraz asks for a bot check.
+`node tool/build_catalogue.mjs` rebuilds the file from saved public search results in `.catalogue-cache/` (not committed). It drops replicas and off-topic results, mixes sellers, and tidies the titles. With `--fetch` it can request missing searches, slowly, and it stops at once if the source site asks for a bot check.
 
 ## Design and validation
 
